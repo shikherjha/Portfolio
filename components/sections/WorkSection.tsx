@@ -66,7 +66,7 @@ export default function WorkSection() {
           <div className="body">
             {projects.map((p) =>
               p.caseStudy ? (
-                <Link key={p.slug} href={`/work/${p.slug}`} className="row reveal min-[900px]:grid-cols-12" data-tick aria-label={`${p.name} — read the case study`}>
+                <Link key={p.slug} href={`/work/${p.slug}`} className="row reveal min-[900px]:grid-cols-12" data-tick aria-label={`${p.name}, read the case study`}>
                   <Body p={p} />
                 </Link>
               ) : (

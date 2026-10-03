@@ -7,7 +7,7 @@ import type { HealEvent } from "@/lib/lattice/sim";
  *
  * Everything audible is a node graph the browser runs on its own audio thread, so
  * a busy main thread (scroll, layout, canvas) can't make the sound stutter. Notes
- * are created on demand and disposed when they end — no pooled state to leak.
+ * are created on demand and disposed when they end, no pooled state to leak.
  *
  *   plucks ─┬─ dry ───────────────┐
  *           ├─ reverb send ─ IR ──┤
@@ -94,7 +94,7 @@ export class AudioEngine {
     });
   }
 
-  /** a very small hover tick — only audible next to a quiet bed */
+  /** a very small hover tick, only audible next to a quiet bed */
   tick() {
     if (!this.running || !this.ctx) return;
     const ctx = this.ctx;
@@ -196,7 +196,7 @@ export class AudioEngine {
     lfo.connect(lfoGain).connect(lp.frequency);
     lfo.start();
 
-    // root, fifth, octave, third-up — detuned pairs for width
+    // root, fifth, octave, third-up, detuned pairs for width
     const spec: { ratio: number; type: OscillatorType; level: number; detune: number }[] = [
       { ratio: 1, type: "sine", level: 0.9, detune: -4 },
       { ratio: 1, type: "triangle", level: 0.35, detune: 5 },
@@ -303,7 +303,7 @@ export class AudioEngine {
     };
   }
 
-  /** the heartbeat — a soft thump on every beat, a touch more on the bar */
+  /** the heartbeat, a soft thump on every beat, a touch more on the bar */
   private thump(t: number, accent: boolean) {
     const ctx = this.ctx!;
     const osc = ctx.createOscillator();

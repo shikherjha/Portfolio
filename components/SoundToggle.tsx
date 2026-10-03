@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { soundStore, toggleSound } from "@/lib/audio/store";
 
 /**
- * Sound is opt-in. Nothing is downloaded or created until this is pressed — the
+ * Sound is opt-in. Nothing is downloaded or created until this is pressed, the
  * engine is a separate chunk behind a dynamic import inside the store.
  */
 export default function SoundToggle({ variant = "nav" }: { variant?: "nav" | "hero" }) {

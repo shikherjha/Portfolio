@@ -21,6 +21,11 @@ export default function NowSection() {
                     )}
                   </h3>
                   <p className="mono faint mt-3">{n.role}</p>
+                  {n.href && n.host ? (
+                    <a href={n.href} target="_blank" rel="noreferrer" className="nav-link mono mt-3 inline-block" data-tick>
+                      {n.host} ↗
+                    </a>
+                  ) : null}
                 </div>
                 <p className="muted max-w-[34rem] min-[900px]:col-span-6">{n.note}</p>
                 <p className="mono flex items-start gap-2 min-[900px]:col-span-2 min-[900px]:justify-end">

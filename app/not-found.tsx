@@ -12,7 +12,7 @@ export default function NotFound() {
       <p className="muted mt-8 max-w-[30rem]">Nothing lives at this address. The control loop would put it back, but there’s nothing to put back.</p>
       <div className="mt-10">
         <Link href="/" className="btn btn-solid">
-          Reconcile — go home
+          Reconcile and go home
         </Link>
       </div>
     </section>

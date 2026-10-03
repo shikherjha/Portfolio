@@ -14,7 +14,7 @@ export default function Nav() {
   return (
     <header className="nav no-print">
       <div className="wrap flex h-full items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-3" aria-label="Shikher Jha — home">
+        <Link href="/" className="flex items-center gap-3" aria-label="Shikher Jha, home">
           <span className="dot" data-live aria-hidden="true" />
           <span translate="no" className="display whitespace-nowrap text-[1.25rem] min-[420px]:text-[1.35rem]" style={{ letterSpacing: "-0.02em", lineHeight: 1 }}>
             Shikher Jha

@@ -78,7 +78,7 @@ export default function Lattice() {
     ro.observe(el);
     size();
 
-    // pointer — listened on window because text sits above the canvas
+    // pointer, listened on window because text sits above the canvas
     const onMove = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
       if (e.clientY < rect.top - 40 || e.clientY > rect.bottom + 40) {

@@ -1,6 +1,6 @@
 /**
  * A rating-history chart drawn as plain SVG on the server. No chart library, no
- * client JS, no layout shift — the geometry is computed once at render time.
+ * client JS, no layout shift, the geometry is computed once at render time.
  */
 export default function RatingChart({ history, handle }: { history: { t: number; r: number }[]; handle: string }) {
   if (history.length < 2) return null;

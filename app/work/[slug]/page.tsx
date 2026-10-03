@@ -16,11 +16,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const c = caseBySlug(slug);
   if (!c) return {};
   return {
-    title: `${c.title} — case study`,
+    title: `${c.title}: case study`,
     description: c.thesis,
     alternates: { canonical: `/work/${c.slug}` },
-    openGraph: { title: `${c.title} — ${c.thesis}`, description: c.summary, url: `/work/${c.slug}`, type: "article" },
-    twitter: { card: "summary_large_image", title: `${c.title} — ${c.thesis}` },
+    openGraph: { title: `${c.title}: ${c.thesis}`, description: c.summary, url: `/work/${c.slug}`, type: "article" },
+    twitter: { card: "summary_large_image", title: `${c.title}: ${c.thesis}` },
   };
 }
 
@@ -47,6 +47,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <em>{c.thesis}</em>
         </p>
         <p className="muted mt-10 max-w-[44rem] text-[1.12rem] leading-relaxed">{c.summary}</p>
+        {c.links[0] ? (
+          <div className="mt-8">
+            <a href={c.links[0].href} target="_blank" rel="noreferrer" className="btn btn-ghost" data-tick>
+              {c.links[0].label} <span className="arrow">↗</span>
+            </a>
+          </div>
+        ) : null}
 
         <dl className="m-0 mt-14 grid gap-0 border-t border-[var(--rule)] min-[760px]:grid-cols-4">
           {c.numbers.map((n) => (

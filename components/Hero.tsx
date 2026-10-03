@@ -43,7 +43,16 @@ export default function Hero() {
             <div key={n.org} className="flex items-start gap-3 py-3 min-[760px]:py-0">
               <span className="dot mt-[0.55rem]" data-s={n.state === "idle" ? "idle" : "ok"} aria-hidden="true" />
               <div>
-                <div className="text-[1.02rem] font-medium leading-snug">{n.org}</div>
+                <div className="text-[1.02rem] font-medium leading-snug">
+                  {n.href ? (
+                    <a href={n.href} target="_blank" rel="noreferrer" className="underline decoration-[var(--rule-2)] underline-offset-[5px] transition-colors hover:decoration-[var(--ok)]" data-tick>
+                      {n.org}
+                      <span className="sr-only"> (opens {n.host} in a new tab)</span>
+                    </a>
+                  ) : (
+                    n.org
+                  )}
+                </div>
                 <div className="mono faint mt-1">{n.role}</div>
               </div>
             </div>

@@ -3,7 +3,7 @@ import { pattern } from "@/lib/content";
 
 function LoopDiagram() {
   return (
-    <svg viewBox="0 0 220 220" className="block w-full max-w-[210px]" role="img" aria-label="A control loop: observe, diff, act — repeating.">
+    <svg viewBox="0 0 220 220" className="block w-full max-w-[210px]" role="img" aria-label="A control loop: observe, diff, act, repeating.">
       <circle cx="110" cy="110" r="78" fill="none" stroke="var(--rule-2)" strokeWidth="1" />
       <circle className="loop-ring" cx="110" cy="110" r="78" fill="none" stroke="var(--ok)" strokeWidth="1.2" strokeOpacity="0.7" />
       {[

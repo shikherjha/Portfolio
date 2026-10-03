@@ -1,5 +1,5 @@
 /**
- * A tiny deterministic lattice — every project gets its own "fingerprint" built from the
+ * A tiny deterministic lattice, every project gets its own "fingerprint" built from the
  * same motif as the hero: a grid in spec with a few nodes out of place. Server-rendered SVG.
  */
 function hash(s: string) {

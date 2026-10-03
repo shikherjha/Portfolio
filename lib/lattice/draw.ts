@@ -31,7 +31,7 @@ export function draw(ctx: CanvasRenderingContext2D, L: Lattice, dpr: number, pal
   const r = Math.max(1.2, L.spacing * 0.04);
   const thr = L.driftThreshold;
 
-  // controller band — the column group the loop is about to reconcile
+  // controller band, the column group the loop is about to reconcile
   if (playhead) {
     const stepW = L.width / 16;
     const x = L.cycleProgress * L.width;
@@ -47,7 +47,7 @@ export function draw(ctx: CanvasRenderingContext2D, L: Lattice, dpr: number, pal
     ctx.globalAlpha = 1;
   }
 
-  // 1 — idle nodes, one batched path
+  // 1, idle nodes, one batched path
   ctx.fillStyle = pal.dot;
   ctx.beginPath();
   for (let i = 0; i < L.n; i++) {
@@ -59,7 +59,7 @@ export function draw(ctx: CanvasRenderingContext2D, L: Lattice, dpr: number, pal
   }
   ctx.fill();
 
-  // 2 — drifted nodes: desired position (hollow), tether, observed position (solid)
+  // 2, drifted nodes: desired position (hollow), tether, observed position (solid)
   ctx.lineWidth = 1;
   for (let i = 0; i < L.n; i++) {
     const m = L.driftOf(i);
@@ -83,7 +83,7 @@ export function draw(ctx: CanvasRenderingContext2D, L: Lattice, dpr: number, pal
     ctx.fill();
   }
 
-  // 3 — freshly reconciled nodes glow green and settle
+  // 3, freshly reconciled nodes glow green and settle
   ctx.fillStyle = pal.ok;
   for (let i = 0; i < L.n; i++) {
     const f = L.flash[i];
@@ -94,7 +94,7 @@ export function draw(ctx: CanvasRenderingContext2D, L: Lattice, dpr: number, pal
     ctx.fill();
   }
 
-  // 4 — rings
+  // 4, rings
   ctx.strokeStyle = pal.ok;
   for (const ring of L.rings) {
     const t = ring.age / 0.9;

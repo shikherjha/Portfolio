@@ -31,23 +31,23 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "samora",
     title: "Samora",
-    thesis: "A voice agent has to know when to hand the phone to a person — and survive the hand-off.",
+    thesis: "A voice agent has to know when to hand the phone to a person, and survive the hand-off.",
     summary:
-      "Samora (YC W26) runs AI voice agents for businesses across voice, SMS, WhatsApp, email and web chat, and keeps a human operator one click from any conversation. I’m on the early engineering team, working on the layer where software hands a customer to a person — takeover, handback, escalation — and on the reliability and observability that make live calls dependable.",
+      "Samora (YC W26) runs AI voice agents for businesses across voice, SMS, WhatsApp, email and web chat, and keeps a human operator one click from any conversation. I’m on the early engineering team, working on the layer where software hands a customer to a person (takeover, handback, escalation) and on the reliability and observability that make live calls dependable.",
     role: "Founding engineer",
-    period: "2026 — now",
+    period: "2026 to now",
     numbers: [
-      { k: "Channels", v: "5 — voice, SMS, WhatsApp, email, web chat" },
+      { k: "Channels", v: "5: voice, SMS, WhatsApp, email, web chat" },
       { k: "Voice transports", v: "SIP · WebRTC · LiveKit" },
       { k: "Long-running work", v: "Temporal, idempotent transitions" },
       { k: "Platform scale", v: "1M+ calls, per samora.ai" }, // VERIFY: Samora's own public claim, attribute or drop
     ],
     problem: [
-      "An AI agent can handle the easy bulk of calls. The remainder is where a business needs a person — and where naive systems fall apart: the caller is on hold, the operator is mid-call elsewhere, the offer rings out, the transfer leg drops, and nobody knows.",
+      "An AI agent can handle the easy bulk of calls. The remainder is where a business needs a person, and where naive systems fall apart: the caller is on hold, the operator is mid-call elsewhere, the offer rings out, the transfer leg drops, and nobody knows.",
       "The job is to make “a person steps in” a first-class state of the system, with the same guarantees as everything else: it can be retried, recovered, observed and audited.",
     ],
     architecture: {
-      intro: "A simplified view of the parts I work in. Dashed borders are the recovery paths — they matter more than the happy path.",
+      intro: "A simplified view of the parts I work in. Dashed borders are the recovery paths. They matter more than the happy path.",
       diagram: {
         h: 440,
         nodes: [
@@ -84,7 +84,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "Make the teardown order explicit.",
-        body: "On hang-up, recordings and transcripts raced against media teardown. The fix wasn’t a retry; it was ordering — let egress settle, drain the transcript, then finalise artifacts durably.",
+        body: "On hang-up, recordings and transcripts raced against media teardown. The fix wasn’t a retry; it was ordering: let egress settle, drain the transcript, then finalise artifacts durably.",
         cost: "A slightly longer tail on every call, in exchange for never losing the last sentence.", // VERIFY
       },
       {
@@ -95,7 +95,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     story: {
       title: "One day, a run of reliability fixes.",
-      body: "Calls were occasionally finishing without their final transcript, or losing a transfer leg mid-hand-off. In a single day I shipped the teardown-path fixes together: durable call-artifact finalisation, egress settling before media teardown, transcript draining, and recovery of lost transfer legs. The common thread was ordering, not retries — and the lasting habit is to instrument the path end to end before changing it.", // VERIFY narrative framing
+      body: "Calls were occasionally finishing without their final transcript, or losing a transfer leg mid-hand-off. In a single day I shipped the teardown-path fixes together: durable call-artifact finalisation, egress settling before media teardown, transcript draining, and recovery of lost transfer legs. The common thread was ordering, not retries. The lasting habit is to instrument the path end to end before changing it.", // VERIFY narrative framing
     },
     stack: ["Go", "Python", "Temporal", "LiveKit", "SIP/WebRTC", "Postgres", "River", "AWS ECS & Lambda", "Datadog", "OpenTelemetry"],
     links: [{ label: "samora.ai", href: "https://samora.ai" }],
@@ -105,11 +105,11 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "storeos",
     title: "StoreOS",
-    thesis: "AI that edits a real store — without ever being allowed to break it.",
+    thesis: "AI that edits a real store, without ever being allowed to break it.",
     summary:
-      "StoreOS is the agentic operating system for ecommerce. A merchant says what to change; agents propose it; the merchant previews, approves and applies it — and can undo it. It also designs the storefront, keeps it online and migrates stores in. I’m building it as a founder, alongside the day job, and it’s in private beta.",
+      "StoreOS is the agentic operating system for ecommerce. A merchant says what to change; agents propose it; the merchant previews, approves and applies it, and can undo it. It also designs the storefront, keeps it online and migrates stores in. I’m building it as a founder, alongside the day job, and it’s in private beta.",
     role: "Founder",
-    period: "2026 — now",
+    period: "2026 to now",
     numbers: [
       { k: "Prototype", v: "10+ parallel provisions" },
       { k: "Success rate", v: ">99%, zero orphaned resources" },
@@ -118,7 +118,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     problem: [
       "Small merchants can’t afford an agency and shouldn’t trust a chatbot with a live, revenue-bearing store. The product problem is trust: an agent that can change checkout is a liability; an agent that can only propose is a colleague.",
-      "The engineering problem follows from it: every action must be previewable, reversible, attributable and safe to retry — and tenants must never see each other, even when a developer makes a mistake.",
+      "The engineering problem follows from it: every action must be previewable, reversible, attributable and safe to retry, and tenants must never see each other, even when a developer makes a mistake.",
     ],
     architecture: {
       intro: "The core is deliberately boring: one door, one ledger, one place where tenancy is enforced. The agents live outside it and can only knock.",
@@ -146,7 +146,7 @@ export const caseStudies: CaseStudy[] = [
       },
       notes: [
         { t: "The only door", d: "Every client and every agent goes through one Go API. Mutations are typed capabilities that produce a ChangeSet, and carry an idempotency key." },
-        { t: "ChangeSets are a state machine", d: "Propose, preview, approve, apply, undo — with risk classes, an audit ledger and an outbox. The riskiest class always needs a person." }, // VERIFY: wording of risk classes
+        { t: "ChangeSets are a state machine", d: "Propose, preview, approve, apply, undo, with risk classes, an audit ledger and an outbox. The riskiest class always needs a person." }, // VERIFY: wording of risk classes
         { t: "Tenancy is a database wall", d: "Forced row-level security on the workspace. A missing tenant returns zero rows, not everyone’s." },
         { t: "A namespace per store", d: "Each store runs its own Medusa and database in its own Kubernetes namespace; a controller reconciles every store toward its desired release." },
         { t: "Agents on a durable workflow engine", d: "One Temporal workflow per conversation: parallel design directions, then a build-and-review loop before a merchant sees anything." }, // VERIFY
@@ -160,7 +160,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "Agents propose; people dispose.",
-        body: "Every agent action is a ChangeSet that can be previewed, approved, applied and undone. It’s slower than letting the model just act — and it’s the only version a merchant will switch on.",
+        body: "Every agent action is a ChangeSet that can be previewed, approved, applied and undone. It’s slower than letting the model just act, and it’s the only version a merchant will switch on.",
         cost: "Latency on the happy path, in exchange for trust.", // VERIFY
       },
       {
@@ -171,12 +171,12 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "Replace the operator, not the idea.",
         body: "The prototype ran on a Python Kopf operator. Production needed stricter guarantees, so a Go controller is replacing it. The reconciliation model carried over untouched; only the implementation changed.",
-        cost: "A rewrite — paid for once, with the design already proven.",
+        cost: "A rewrite, paid for once, with the design already proven.",
       },
     ],
     story: {
       title: "Cleanup is the product.",
-      body: "StoreOS began as a provisioning prototype in April 2026: Kopf, Helm, Medusa and WooCommerce on a small k3s cluster, creating isolated stores on demand. Getting to 10+ parallel provisions at over 99% success with zero orphaned resources taught me that the create path is the easy half — the delete-and-recover path is where trust lives. That lesson became the spine of the rewrite.",
+      body: "StoreOS began as a provisioning prototype in April 2026: Kopf, Helm, Medusa and WooCommerce on a small k3s cluster, creating isolated stores on demand. Getting to 10+ parallel provisions at over 99% success with zero orphaned resources taught me that the create path is the easy half. The delete-and-recover path is where trust lives. That lesson became the spine of the rewrite.",
     },
     stack: ["Go", "Postgres 16 (RLS)", "Kubernetes", "Helm", "Temporal", "Pydantic AI", "Next.js", "Medusa", "AWS EKS"],
     links: [
@@ -191,7 +191,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Signal",
     thesis: "Most good jobs are never posted where you’d look. Signal finds them and keeps the feed quiet.",
     summary:
-      "Signal turns 50–70 unstructured hiring signals a day — screenshots, pasted text, links — into schema-validated jobs, then ranks them against your résumé. It serves 100+ concurrent users and is live at getsig.in.",
+      "Signal turns 50–70 unstructured hiring signals a day (screenshots, pasted text, links) into schema-validated jobs, then ranks them against your résumé. It serves 100+ concurrent users and is live at getsig.in.",
     role: "Co-builder",
     period: "2026",
     numbers: [
@@ -268,7 +268,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "relay",
     title: "Relay",
-    thesis: "Every return is a decision. Relay makes the best one — and can prove what happened to the item.",
+    thesis: "Every return is a decision. Relay makes the best one, and can prove what happened to the item.",
     summary:
       "Relay is an AI-powered second-life commerce platform. A Go decision engine routes each returned product across seven disposition channels, weighing value, carbon, demand and chain-of-custody; a multimodal model writes a “Condition Passport” for the item; and a hash of that passport is anchored on Polygon.",
     role: "Architect",
@@ -322,13 +322,13 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "Multi-objective, not a single score.",
-        body: "Value, carbon, demand and chain depth are separate inputs with guardrails — so the engine can explain why it chose a channel, not just which.",
+        body: "Value, carbon, demand and chain depth are separate inputs with guardrails, so the engine can explain why it chose a channel, not just which.",
         cost: "More parameters to tune and defend.", // VERIFY
       },
       {
         title: "Prevent the return where you can.",
         body: "Checkout-time return prevention and “reverse wishlists” (the Genie) match supply to stated demand before an item ever ships back.",
-        cost: "A feature that makes the platform’s own volume smaller — deliberately.", // VERIFY
+        cost: "A feature that makes the platform’s own volume smaller, deliberately.", // VERIFY
       },
     ],
     story: {

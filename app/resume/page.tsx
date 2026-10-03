@@ -3,7 +3,7 @@ import { resume as r } from "@/lib/resume";
 
 export const metadata: Metadata = {
   title: "Résumé",
-  description: "Shikher Jha — résumé. Founding engineer at Samora (YC W26), founder of StoreOS, incoming SDE at Amazon.",
+  description: "Shikher Jha, résumé. Founding engineer at Samora (YC W26), founder of StoreOS, incoming SDE at Amazon.",
   alternates: { canonical: "/resume" },
 };
 
@@ -11,7 +11,7 @@ export default function ResumePage() {
   return (
     <div className="resume-screen pb-24 pt-[calc(var(--nav-h)+40px)]">
       <div className="no-print wrap mb-8 flex flex-wrap items-center justify-between gap-4">
-        <p className="mono faint">Always current — generated from the same data as the site.</p>
+        <p className="mono faint">Always current. Generated from the same data as the site.</p>
         <div className="flex gap-3">
           <a href="/Shikher-Jha-Resume.pdf" className="btn btn-solid" download>
             Download PDF ↓
@@ -33,8 +33,8 @@ export default function ResumePage() {
           <section key={e.org} className="rs-block">
             <div className="rs-line">
               <span>
-                <strong>{e.org}</strong> — {e.role}
-                {e.place ? `, ${e.place}` : ""}
+                <strong>{e.org}</strong> | {e.role}
+                {e.place ? ` | ${e.place}` : ""}
               </span>
               <span className="rs-when">{e.when}</span>
             </div>
@@ -83,7 +83,7 @@ export default function ResumePage() {
         <h2>Education</h2>
         <div className="rs-line">
           <span>
-            <strong>{r.education.school}</strong> — {r.education.degree}
+            <strong>{r.education.school}</strong> | {r.education.degree}
           </span>
           <span className="rs-when">{r.education.when}</span>
         </div>

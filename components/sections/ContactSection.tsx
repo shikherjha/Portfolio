@@ -16,7 +16,7 @@ export default function ContactSection() {
 
         <div className="mt-14 grid gap-12 min-[900px]:grid-cols-12">
           <p className="muted max-w-[30rem] text-[1.1rem] min-[900px]:col-span-5">
-            I talk to founders, investors and teams building things that have to work when it counts. If that’s you, write — I read everything.
+            I talk to founders, investors and teams building things that have to work when it counts. If that’s you, write. I read everything.
           </p>
           <div className="min-[900px]:col-span-7">
             <a href={`mailto:${site.email}`} className="display block break-all text-[clamp(1.6rem,4vw,3.2rem)] underline decoration-[var(--rule-2)] underline-offset-[10px] transition-colors hover:decoration-[var(--ok)]" data-tick>
@@ -26,7 +26,7 @@ export default function ContactSection() {
               {[
                 ["LinkedIn", site.links.linkedin],
                 ["GitHub", site.links.github],
-                ["StoreOS", site.links.storeos],
+                ["storeos.in", site.links.storeos],
                 ["Codeforces", site.links.codeforces],
                 ["LeetCode", site.links.leetcode],
               ].map(([l, h]) => (

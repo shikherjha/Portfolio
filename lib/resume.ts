@@ -3,7 +3,7 @@ import { site } from "./content";
 /**
  * The résumé is data too. /resume renders it for screen and print; `npm run resume:pdf`
  * turns that same page into public/Shikher-Jha-Resume.pdf. VERIFY items are CV claims
- * I tightened to match the commit history — confirm they still read true to you.
+ * I tightened to match the commit history, confirm they still read true to you.
  */
 export const resume = {
   name: site.name,
@@ -28,7 +28,7 @@ export const resume = {
     {
       org: "StoreOS",
       role: "Founder",
-      place: "",
+      place: "storeos.in",
       when: "2026 – Present",
       bullets: [
         "Building the agentic operating system for ecommerce: Go core API, Postgres row-level-security tenancy, typed ChangeSets (propose, preview, approve, apply, undo), idempotent mutations.",
@@ -88,9 +88,9 @@ export const resume = {
     ["Reliability", "Datadog, OpenTelemetry, CloudWatch, Prometheus, Grafana, Sentry; idempotency and reconciliation patterns"],
   ] as [string, string][],
   achievements: [
-    "Amazon HackOn 6.0 National Finalist — 4th nationally among 70,000+ registrants; Top 7 at the finale.",
-    "Competitive programming — LeetCode Knight (2000, top 3%); Codeforces Expert; CodeChef 4★ (1846); TCS CodeVita R2 rank 895/20K; Meta Hacker Cup rank 1531.",
-    "Quant / research — Global rank 11/3,000+ in QuadEye Market Data Prediction; technical consultant at Snorkel AI (LLM benchmarking); problem curator at E-olymp.",
+    "Amazon HackOn 6.0 National Finalist: 4th nationally among 70,000+ registrants; Top 7 at the finale.",
+    "Competitive programming: LeetCode Knight (2000, top 3%); Codeforces Expert; CodeChef 4★ (1846); TCS CodeVita R2 rank 895/20K; Meta Hacker Cup rank 1531.",
+    "Quant / research: Global rank 11/3,000+ in QuadEye Market Data Prediction; technical consultant at Snorkel AI (LLM benchmarking); problem curator at E-olymp.",
   ],
   education: { school: "Guru Gobind Singh Indraprastha University, EDC", degree: "B.Tech, Computer Science · CGPA 9.01 / 10", when: "Aug 2023 – Jun 2027" },
 };

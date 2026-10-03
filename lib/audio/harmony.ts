@@ -13,7 +13,7 @@ const minorPent = [0, 3, 5, 7, 10] as const;
 const majorPent = [0, 2, 4, 7, 9] as const;
 
 /**
- * The page is a short chord progression — Dm → B♭ → Gm → F → Am → D — and the
+ * The page is a short chord progression, Dm → B♭ → Gm → F → Am → D, and the
  * section you are reading decides which chord the lattice is "in". Everything is
  * diatonic to the next chord, so scrolling never produces a wrong note.
  */

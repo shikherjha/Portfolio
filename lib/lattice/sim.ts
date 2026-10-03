@@ -1,5 +1,5 @@
 /**
- * The hero lattice — a tiny reconciliation loop you can play with.
+ * The hero lattice, a tiny reconciliation loop you can play with.
  *
  *   desired state  = every node sits on its home position
  *   observed state = where the node actually is
@@ -27,7 +27,7 @@ export type HealEvent = {
 };
 
 export const STEPS_PER_CYCLE = 16;
-const DAMPING = 4; // 1/s — drifted nodes glide to a stop and stay there
+const DAMPING = 4; // 1/s, drifted nodes glide to a stop and stay there
 const SNAP_K = 190;
 const SNAP_C = 2 * Math.sqrt(SNAP_K) * 0.96;
 const DRIFT_THRESHOLD = 0.12; // in spacings
@@ -107,7 +107,7 @@ export class Lattice {
     }
   }
 
-  /** Scatter a handful of drifted nodes without animating — used for reduced-motion. */
+  /** Scatter a handful of drifted nodes without animating, used for reduced-motion. */
   seedStatic(count: number) {
     for (let k = 0; k < count; k++) {
       const i = Math.floor(this.rng() * this.n);
@@ -134,7 +134,7 @@ export class Lattice {
     this.pointerSpeed = 0;
   }
 
-  /** Radial shock — used for taps on touch screens. */
+  /** Radial shock, used for taps on touch screens. */
   shock(px: number, py: number) {
     const R = this.spacing * 4.2;
     for (let i = 0; i < this.n; i++) {
@@ -158,7 +158,7 @@ export class Lattice {
     const dt = Math.min(dtMs, 48) / 1000;
     if (this.n === 0) return null;
 
-    // 1 — entropy: the world slowly drifts out of spec
+    // 1, entropy: the world slowly drifts out of spec
     if (this.entropy) {
       this.entropyTimer -= dtMs;
       if (this.entropyTimer <= 0) {
@@ -173,7 +173,7 @@ export class Lattice {
       }
     }
 
-    // 2 — pointer wake
+    // 2, pointer wake
     if (this.pointerX > -9000 && this.pointerSpeed > 12) {
       const R = this.spacing * 3.4;
       const gain = Math.min(this.pointerSpeed / 700, 1.6);
@@ -200,7 +200,7 @@ export class Lattice {
     }
     this.pointerSpeed *= Math.exp(-dt * 6);
 
-    // 3 — integrate
+    // 3, integrate
     const decay = Math.exp(-DAMPING * dt);
     const maxD = this.spacing * MAX_DISPLACEMENT;
     for (let i = 0; i < this.n; i++) {
@@ -243,7 +243,7 @@ export class Lattice {
       if (this.rings[k].age > 0.9) this.rings.splice(k, 1);
     }
 
-    // 4 — the controller: one discrete step per stepMs, shared clock with the audio
+    // 4, the controller: one discrete step per stepMs, shared clock with the audio
     const elapsed = now - this.t0;
     const stepIndex = Math.floor(elapsed / this.stepMs);
     this.cycleProgress = (((elapsed / this.stepMs) % STEPS_PER_CYCLE) + STEPS_PER_CYCLE) % STEPS_PER_CYCLE / STEPS_PER_CYCLE;

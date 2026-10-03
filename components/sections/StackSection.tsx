@@ -9,7 +9,7 @@ export default function StackSection() {
         <div className="cols">
           <div className="body">
             <p className="muted reveal mb-12 max-w-[36rem]">
-              Where a tool has a name beside it, that’s where I’ve used it in anger. Where it doesn’t, it’s something I’m comfortable picking up — not something I’ll claim.
+              Where a tool has a name beside it, that’s where I’ve used it in anger. Where it doesn’t, it’s something I’m comfortable picking up, not something I’ll claim.
             </p>
             <div className="grid gap-x-12 gap-y-14 min-[760px]:grid-cols-2">
               {stack.map((g) => (

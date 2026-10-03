@@ -23,7 +23,7 @@ async function getJson<T>(url: string, init?: RequestInit & { next?: { revalidat
 
 /**
  * Fetched on the server, cached for a day, never on the client. Each source fails
- * independently and falls back to a dated snapshot — the page never renders an
+ * independently and falls back to a dated snapshot, the page never renders an
  * empty box because someone else's API had a bad minute.
  */
 export async function getStats(): Promise<Stats> {

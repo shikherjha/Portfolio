@@ -2,7 +2,7 @@ import SectionHead from "../SectionHead";
 import { build } from "@/lib/content";
 
 export default function BuildSection() {
-  // evaluated on the server at build / revalidate time — this is a real receipt, not copy
+  // evaluated on the server at build / revalidate time, this is a real receipt, not copy
   const renderedAt = new Date().toISOString().replace(/\.\d+Z$/, "Z");
   const commit = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? "local";
   const region = process.env.VERCEL_REGION ?? "local";

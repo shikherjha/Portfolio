@@ -1,6 +1,6 @@
 /**
  * Single source of truth. The home page, case studies, printable résumé, share
- * cards and JSON-LD all read from here — change a line once, it changes everywhere.
+ * cards and JSON-LD all read from here, change a line once, it changes everywhere.
  *
  * Lines tagged VERIFY are claims I could not confirm from the CV or code and that
  * the owner should confirm before this goes in front of an investor.
@@ -11,7 +11,7 @@ export const site = {
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
-  title: "Shikher Jha — Software that keeps its promises",
+  title: "Shikher Jha | Software that keeps its promises",
   description:
     "Founding engineer at Samora (YC W26), founder of StoreOS, joining Amazon. I build the orchestrators, control planes and state machines that let products keep working when the real world doesn't.",
   email: "jhashikher@gmail.com",
@@ -29,15 +29,17 @@ export const site = {
 } as const;
 
 export const hero = {
-  eyebrow: "Shikher Jha · Product engineer",
+  eyebrow: "Shikher Jha · Systems and product engineer",
   headline: ["Software that", "keeps its", "promises."],
-  lede: "I’m a founding engineer at Samora (YC W26), the founder of StoreOS, and I’m joining Amazon. I build the unglamorous machinery — orchestrators, control planes, state machines — that lets a product keep working when the real world doesn’t.",
+  lede: "I’m a founding engineer at Samora (YC W26), the founder of StoreOS, and I’m joining Amazon. I build the unglamorous machinery (orchestrators, control planes, state machines) that lets a product keep working when the real world doesn’t.",
   legend: "Every dot is a resource. Move through the field and it drifts out of spec; the control loop sweeps across and reconciles it. Turn sound on to hear it play.",
 };
 
 export type Now = {
   org: string;
   href?: string;
+  /** shown as the visible link text */
+  host?: string;
   role: string;
   note: string;
   state: "ok" | "drift" | "idle";
@@ -48,6 +50,7 @@ export const now: Now[] = [
   {
     org: "Samora",
     href: "https://samora.ai",
+    host: "samora.ai",
     role: "Founding engineer · YC W26",
     note: "Voice-AI platform where human operators can step into any call. I work on the hand-off layer, the reliability of live calls and the observability underneath.",
     state: "ok",
@@ -56,8 +59,9 @@ export const now: Now[] = [
   {
     org: "StoreOS",
     href: "https://storeos.in",
+    host: "storeos.in",
     role: "Founder",
-    note: "The agentic operating system for ecommerce — AI that proposes changes to a real store, and people who approve, apply and undo them. Building it alongside the day job.",
+    note: "The agentic operating system for ecommerce. AI proposes changes to a real store; people approve, apply and undo them. Building it alongside the day job.",
     state: "ok",
     stateLabel: "In private beta",
   },
@@ -80,9 +84,9 @@ export const pattern = {
     {
       n: "01",
       rule: "State is a claim, not a fact.",
-      body: "Observe what is actually there, diff it against what should be, act on the difference — then do it again. Loops beat scripts.",
+      body: "Observe what is actually there, diff it against what should be, act on the difference, then do it again. Loops beat scripts.",
       proof: [
-        { where: "StoreOS", what: "Operators reconcile every tenant store toward its desired state — 10+ parallel provisions at >99% success with zero orphaned resources." },
+        { where: "StoreOS", what: "Operators reconcile every tenant store toward its desired state: 10+ parallel provisions at >99% success with zero orphaned resources." },
         { where: "Samora", what: "Reaper and reconciliation logic recovers stale jobs, abandoned sessions and half-finished workflows." },
       ],
     },
@@ -101,7 +105,7 @@ export const pattern = {
       body: "The interesting failures are at the seam between software and a person. Design the hand-off, not just the happy path.",
       proof: [
         { where: "Samora", what: "Operator takeover and handback mid-call, with a reaper that recovers hand-offs nobody answered." },
-        { where: "StoreOS", what: "Agents only propose. A person previews, approves, applies — and can undo." },
+        { where: "StoreOS", what: "Agents only propose. A person previews, approves and applies, and can always undo." },
       ],
     },
     {
@@ -141,7 +145,7 @@ export const projects: Project[] = [
     slug: "samora",
     name: "Samora",
     kind: "Voice AI infrastructure",
-    period: "2026 — now",
+    period: "2026 to now",
     role: "Founding engineer",
     line: "Omnichannel voice-AI platform with human operators in the loop. I own the hand-off layer, live-call reliability and the observability beneath it.",
     stack: ["Go", "Python", "Temporal", "LiveKit", "SIP/WebRTC", "AWS", "Datadog"],
@@ -156,9 +160,9 @@ export const projects: Project[] = [
     slug: "storeos",
     name: "StoreOS",
     kind: "Agentic ecommerce OS",
-    period: "2026 — now",
+    period: "2026 to now",
     role: "Founder",
-    line: "The agentic operating system for ecommerce: AI proposes changes to a live store; a person previews, approves, applies — and can undo.",
+    line: "The agentic operating system for ecommerce: AI proposes changes to a live store; a person previews, approves and applies it, and can undo it.",
     stack: ["Go", "Postgres RLS", "Kubernetes", "Temporal", "Next.js", "Medusa"],
     facts: [
       { k: "Tenancy", v: "Database-enforced, fails closed" },
@@ -188,7 +192,7 @@ export const projects: Project[] = [
     kind: "AI returns & recommerce",
     period: "2026",
     role: "Architect",
-    line: "Routes returned products to their best second life across seven channels — value, carbon, demand and chain-of-custody in one decision engine.",
+    line: "Routes returned products to their best second life across seven channels: value, carbon, demand and chain-of-custody in one decision engine.",
     stack: ["Go", "FastAPI", "Bedrock", "pgvector", "Celery", "Polygon"],
     facts: [
       { k: "Disposition channels", v: "7" },
@@ -204,7 +208,7 @@ export const projects: Project[] = [
     slug: "auric",
     name: "Auric AI",
     kind: "Geospatial ML pipeline",
-    period: "May — Jul 2026",
+    period: "May to Jul 2026",
     role: "SDE intern",
     line: "Owned the loop from satellite imagery to annotation to model to results.",
     stack: ["FastAPI", "Rasterio", "CVAT", "MongoDB"],
@@ -221,7 +225,7 @@ export const projects: Project[] = [
     slug: "tealbox",
     name: "Tealbox Digital",
     kind: "Backend & automation",
-    period: "May — Sep 2025",
+    period: "May to Sep 2025",
     role: "Backend & automation engineer",
     line: "Production FastAPI backend and Slack-native AI automations.",
     stack: ["FastAPI", "Redis", "PostgreSQL", "n8n", "LangGraph", "Playwright"],
@@ -241,7 +245,7 @@ export const projects: Project[] = [
     kind: "Adaptive education system",
     period: "2025",
     role: "Architect",
-    line: "Five LangGraph agents — Tutor, Planner, Evaluator, Memory, Wellbeing — behind one adaptive learning loop.",
+    line: "Five LangGraph agents (Tutor, Planner, Evaluator, Memory, Wellbeing) behind one adaptive learning loop.",
     stack: ["LangGraph", "FastAPI", "Pinecone", "React", "AWS"],
     facts: [
       { k: "Uptime", v: "99.9%" },
@@ -259,7 +263,7 @@ export const projects: Project[] = [
 export const alsoBuilt = [
   { name: "AirShare", note: "Real-time airport ride pooling: greedy-insertion matching under seat, luggage and detour limits.", href: "https://github.com/shikherjha/AirShare" },
   { name: "Ledger-Flow", note: "Referral rewards on an immutable ledger; rules are declarative, reversals are first-class.", href: "https://github.com/shikherjha/Ledger-Flow" },
-  { name: "Multi-time-frame trading", note: "A live bot that is the backtester on rolling data — parity over signal hype.", href: "https://github.com/shikherjha/Multi-time-frame-trading" },
+  { name: "Multi-time-frame trading", note: "A live bot that is the backtester on rolling data. Parity over signal hype.", href: "https://github.com/shikherjha/Multi-time-frame-trading" },
   { name: "Async ingestion pipeline", note: "Multi-user LLM ingestion with validation and fault tolerance.", href: "https://github.com/shikherjha/Async-Ingestion-Pipeline" },
   { name: "Host integrity client", note: "Windows research prototype scoring VM and remote-access evasion.", href: "https://github.com/shikherjha/Host-Integrity-Verification-Client" },
 ];
@@ -278,7 +282,7 @@ export type LogEntry = {
 export const log: LogEntry[] = [
   { when: "Upcoming", org: "Amazon", role: "Software Development Engineer", body: "Incoming.", state: "idle" },
   {
-    when: "2026 — now",
+    when: "2026 to now",
     org: "Samora AI (YC W26)",
     role: "Founding engineer",
     place: "Bengaluru",
@@ -286,14 +290,15 @@ export const log: LogEntry[] = [
     state: "ok",
   },
   {
-    when: "2026 — now",
+    when: "2026 to now",
     org: "StoreOS",
     role: "Founder",
+    place: "storeos.in",
     body: "Agentic operating system for ecommerce. Go core, tenant isolation in the database, agents on Temporal.",
     state: "ok",
   },
   {
-    when: "May — Jul 2026",
+    when: "May to Jul 2026",
     org: "Auric AI",
     role: "Software Development Engineer Intern",
     place: "Remote",
@@ -301,7 +306,7 @@ export const log: LogEntry[] = [
     state: "idle",
   },
   {
-    when: "May — Sep 2025",
+    when: "May to Sep 2025",
     org: "Tealbox Digital",
     role: "Backend & Automation Engineer Intern",
     place: "Remote",
@@ -309,7 +314,7 @@ export const log: LogEntry[] = [
     state: "idle",
   },
   {
-    when: "2023 — 2027",
+    when: "2023 to 2027",
     org: "GGSIPU, EDC",
     role: "B.Tech, Computer Science",
     place: "Delhi",
@@ -321,7 +326,7 @@ export const log: LogEntry[] = [
 // ── Proof ───────────────────────────────────────────────────────────────────
 
 export const achievements = [
-  { big: "4th", label: "Amazon HackOn 6.0", sub: "National finalist — 4th of 70,000+ registrants, Top 7 at the finale." },
+  { big: "4th", label: "Amazon HackOn 6.0", sub: "National finalist. 4th of 70,000+ registrants, Top 7 at the finale." },
   { big: "#11", label: "QuadEye Market Data Prediction", sub: "Global rank 11 of 3,000+ participants." },
   { big: "LLM", label: "Snorkel AI", sub: "Technical consultant on LLM benchmarking CLI tooling." },
   { big: "E-olymp", label: "Problem curator", sub: "Writing and vetting competitive-programming problems." },
@@ -428,9 +433,9 @@ export const build = {
   intro:
     "A portfolio is the one product where you can’t blame the roadmap. So this one is built the way I’d want a production surface built.",
   facts: [
-    { k: "Rendered on the server", v: "The HTML you received already contains every word on this page. JavaScript adds the lattice and the sound — nothing else." },
+    { k: "Rendered on the server", v: "The HTML you received already contains every word on this page. JavaScript adds the lattice and the sound, nothing else." },
     { k: "One canvas, one lazy engine", v: "A single client canvas that sleeps when off-screen. The audio engine is a separate chunk that doesn’t download until you press play, and never touches React." },
-    { k: "Live data without client fetches", v: "The rating chart is fetched on the server, cached for a day, and drawn as SVG — no chart library. If the API is down, it renders a dated snapshot instead of an empty box." },
+    { k: "Live data without client fetches", v: "The rating chart is fetched on the server, cached for a day, and drawn as SVG with no chart library. If the API is down, it renders a dated snapshot instead of an empty box." },
     { k: "One source of truth", v: "This page, the case studies, the printable résumé, the share cards and the structured data all read one typed content file." },
     { k: "Calm by default", v: "Sound is opt-in. Reduced-motion is respected. It works without JavaScript. Every control is keyboard reachable." },
   ],
@@ -440,7 +445,7 @@ export const build = {
     rows: [
       { k: "Lighthouse · mobile · throttled", v: "Performance 96 · Accessibility 100 · Best practices 100 · SEO 100" },
       { k: "Stability", v: "Layout shift 0 · Total blocking time 0 ms" },
-      { k: "Smoothness", v: "Steady 60 fps, p99 frame 18.6 ms, no long tasks — under sustained pointer input with sound running" },
+      { k: "Smoothness", v: "Steady 60 fps, p99 frame 18.6 ms, no long tasks, under sustained pointer input with sound running" },
       { k: "Payload (gzip)", v: "HTML 36 KB · first-load JS 178 KB (React + Next runtime) · fonts 106 KB · audio engine 2.6 KB, only after you press play" },
     ],
   },

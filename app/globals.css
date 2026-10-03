@@ -223,7 +223,7 @@ html[data-section="contact"] .nav-link[data-id="contact"]::after { transform: sc
   overflow: hidden;
   isolation: isolate;
 }
-/* server-rendered fallback field, same pitch as the canvas — painted before JS runs */
+/* server-rendered fallback field, same pitch as the canvas, painted before JS runs */
 .hero-field {
   position: absolute;
   inset: 0;
