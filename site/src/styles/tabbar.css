@@ -1,0 +1,135 @@
+/* phone: one bar at the bottom where the thumb is (Roof, Room, the call raised in the middle, Metro, Flat); cards rise as a sheet you swipe down */
+#tabbar {
+  display: none;
+}
+@media (max-width: 700px) {
+  #tabbar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 8;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 6px 6px max(8px, env(safe-area-inset-bottom));
+    background: #fbe8cf;
+    border-top: 1px solid rgba(58, 36, 24, 0.12);
+    box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.25);
+    font-family: 'Baloo 2', system-ui, sans-serif;
+  }
+  #tabbar button,
+  #tabbar a {
+    flex: 1 1 0;
+    min-height: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    background: none;
+    border: 0;
+    color: #6b4a34;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* clay icons rendered in Blender (blender/tab_icons.py) */
+  #tabbar i {
+    width: 34px;
+    height: 34px;
+    background: center / contain no-repeat;
+    filter: saturate(0.45) opacity(0.75);
+    transition:
+      transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1),
+      filter 0.2s;
+  }
+  #tabbar [data-tab='roofs'] i { background-image: url('/icons/tab_roofs.png'); }
+  #tabbar [data-tab='room'] i { background-image: url('/icons/tab_room.png'); }
+  #tabbar [data-tab='metro'] i { background-image: url('/icons/tab_metro.png'); }
+  #tabbar a i { background-image: url('/icons/tab_flat.png'); }
+  #tabbar .on {
+    color: #8a3b22;
+  }
+  #tabbar .on i {
+    filter: none;
+    transform: translateY(-3px) scale(1.12);
+  }
+  #tabbar .call {
+    flex: 0 0 auto;
+    margin: -26px 4px 0;
+    min-height: auto;
+  }
+  #tabbar .call b {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    overflow: hidden;
+    background:
+      url('/icons/head_call.png') 50% 28% / 122% no-repeat,
+      radial-gradient(circle at 40% 35%, #ff93ad, #ff6f8f 55%, #e0507a);
+    border: 4px solid #fbe8cf;
+    box-shadow:
+      0 8px 18px rgba(181, 18, 74, 0.45),
+      inset 0 -5px 0 rgba(0, 0, 0, 0.14);
+  }
+  #tabbar .call span {
+    color: #b5124a;
+  }
+  #nav .mline,
+  #nav #callme,
+  #nolite {
+    display: none !important;
+  }
+  #nav {
+    left: auto;
+    right: 10px;
+    justify-content: flex-end;
+  }
+  #cap {
+    bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+  }
+  #ride {
+    bottom: calc(84px + env(safe-area-inset-bottom)) !important;
+  }
+  #toast {
+    bottom: calc(86px + env(safe-area-inset-bottom)) !important;
+  }
+  #keys {
+    display: none !important;
+  }
+  #panel {
+    top: auto !important;
+    bottom: 0;
+    left: 0;
+    right: 0 !important;
+    width: auto;
+    max-height: 80vh;
+    border-radius: 22px 22px 0 0;
+    transform: translateY(110%);
+    z-index: 9;
+    padding-top: 18px;
+    touch-action: pan-y;
+  }
+  #panel.open {
+    transform: translateY(0);
+  }
+  #panel:before {
+    content: '';
+    position: sticky;
+    display: block;
+    top: 0;
+    margin: -10px auto 4px;
+    width: 44px;
+    height: 5px;
+    border-radius: 3px;
+    background: rgba(58, 36, 24, 0.35);
+    z-index: 3;
+  }
+  #panel .card {
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+}

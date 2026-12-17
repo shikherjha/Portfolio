@@ -1,0 +1,108 @@
+/* Switching between riding and walking: footprints or the train cross the screen. */
+#mode {
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  pointer-events: none;
+  overflow: hidden;
+  visibility: hidden;
+}
+#mode.on {
+  visibility: visible;
+}
+#mode:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 46% at 50% 52%, rgba(20, 8, 2, 0.86), rgba(20, 8, 2, 0.34));
+  animation: mfade 1.5s both;
+}
+#mode p {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  margin: 0;
+  text-align: center;
+  transform: translateY(-50%);
+  font:
+    800 clamp(38px, 7vw, 104px)/1 'Baloo 2',
+    var(--ui);
+  letter-spacing: -0.03em;
+  color: #fff4dc;
+  text-shadow: 0 8px 34px rgba(30, 10, 0, 0.7);
+  animation: mword 1.5s cubic-bezier(0.2, 1.2, 0.3, 1) both;
+}
+#mode p small {
+  display: block;
+  font: 600 clamp(15px, 1.5vw, 21px)/1.3 var(--ui);
+  letter-spacing: 0;
+  margin-top: 8px;
+}
+#mode img {
+  position: absolute;
+}
+#mode .ft {
+  height: clamp(70px, 13vh, 130px);
+  animation: step 1s both;
+}
+#mode .tr {
+  height: clamp(120px, 24vh, 230px);
+  top: calc(50% + 70px);
+  left: 0;
+  animation: train 1.45s cubic-bezier(0.45, 0, 0.4, 1) both;
+}
+@keyframes mfade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  14%,
+  78% {
+    opacity: 1;
+  }
+}
+@keyframes mword {
+  0% {
+    opacity: 0;
+    transform: translateY(-20%) scale(0.8);
+  }
+  22%,
+  76% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-80%) scale(1.05);
+  }
+}
+@keyframes step {
+  0% {
+    opacity: 0;
+    transform: var(--r) scale(1.7);
+  }
+  16% {
+    opacity: 1;
+    transform: var(--r) scale(1);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: var(--r) scale(1);
+  }
+}
+@keyframes train {
+  0% {
+    transform: translateX(-40vw) rotate(-3deg);
+  }
+  45%,
+  55% {
+    transform: translateX(calc(50vw - 50%)) rotate(0);
+  }
+  100% {
+    transform: translateX(112vw) rotate(3deg);
+  }
+}

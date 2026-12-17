@@ -1,0 +1,91 @@
+/* His name on the roof, the line under it and the four numbers. */
+#brand {
+  position: fixed;
+  left: 24px;
+  top: 18px;
+  z-index: 5;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+#brand h1 {
+  margin: 0;
+  font: 800 clamp(30px, 5vw, 60px)/0.88 var(--ui);
+  letter-spacing: -0.035em;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
+}
+#brand p {
+  margin: 10px 0 0;
+  max-width: 340px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--dim);
+}
+#brand .proof {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  opacity: 0.82;
+  margin-top: 8px;
+}
+#brand #line {
+  max-width: none;
+  margin: 14px 0 0;
+  color: var(--ink);
+  font: 700 clamp(17px, 1.45vw, 22px)/1.3 var(--ui);
+  letter-spacing: -0.01em;
+  text-shadow: var(--halo);
+}
+#brand #line span {
+  display: block;
+}
+#brand #line span + span {
+  font-weight: 500;
+  opacity: 0.86;
+}
+#brand .proof {
+  position: fixed;
+  right: 64px;
+  bottom: 40px;
+  display: flex;
+  gap: 26px;
+  max-width: none;
+  margin: 0;
+  color: var(--ink);
+  text-shadow: var(--halo);
+}
+#brand .proof span {
+  font: 600 13px/1.25 var(--ui);
+  max-width: 9.5em;
+}
+#brand .proof b {
+  display: block;
+  font:
+    800 clamp(25px, 2.2vw, 33px)/1 'Baloo 2',
+    var(--ui);
+  letter-spacing: -0.02em;
+  margin-bottom: 2px;
+  color: #ffb35c;
+}
+body.stage-day #brand .proof b {
+  color: #b3340f;
+}
+body.riding #brand p,
+body.flying #brand p {
+  opacity: 0;
+}
+#brand p {
+  transition: opacity 0.5s;
+}
+/* by day the roof is bright, so the text on it turns dark */
+body.stage[data-place='roofs'].stage-day {
+  --ink: #2a1c14;
+  --dim: rgba(42, 28, 20, 0.66);
+  --glass: rgba(255, 248, 236, 0.74);
+  --line: rgba(42, 28, 20, 0.16);
+}
+body.stage[data-place='roofs'].stage-day #brand h1 {
+  text-shadow: none;
+}
+body.stage[data-place='roofs'].stage-day #hint {
+  color: rgba(42, 28, 20, 0.7);
+}
