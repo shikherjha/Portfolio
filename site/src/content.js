@@ -124,7 +124,7 @@ export const EGGS = {
   bhavya: "Bhavya. Watching How I Met Your Mother, again. I talk, he listens. Every time I was down, he was right there. Lying down, but there.",
   bottles: "Souvenirs from the flat. Good nights and bad nights. Not telling which was which.",
   poster: "Yes, that wallpaper. It was really there. It stays.",
-  cake: "Wenger's rum pastry. It was a gift. The cake was gone in a minute, the box stayed with me for a year and a half. Hopeless romantic.",
+  cake: "Wenger's rum pastry. It was a gift. The pastry was gone in a minute. The box, I'm keeping for life. Hopeless romantic.",
   lily: "The bouquet will die. The fake flower never will.",
   tee: "Meta Hacker Cup T-shirt. Cleared round 1, finished 1531 in round 2. I'm a sore loser, so I kept the shirt.",
   ac: "The AC. Faulty. By the end I was sleeping on the hall sofa with the door open.",
