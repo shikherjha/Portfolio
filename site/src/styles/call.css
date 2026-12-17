@@ -1,0 +1,117 @@
+/* The call with virtual me. */
+
+#call {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9;
+  display: none;
+  padding: 0 clamp(18px, 5vw, 72px) clamp(26px, 5vh, 52px);
+  color: #fff8ec;
+  font-family: var(--ui);
+  pointer-events: none;
+  background: linear-gradient(transparent, rgba(16, 10, 22, 0.5) 40%, rgba(16, 10, 22, 0.86));
+}
+#call.on {
+  display: block;
+}
+#call .st {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 14px/1.2 var(--ui);
+  color: #ffc9a8;
+  margin: 0;
+}
+#call .st i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ee5f9c;
+  transition: transform 0.08s;
+}
+#call .say {
+  margin: 10px 0 18px;
+  min-height: 2.6em;
+  max-width: 30em;
+  font: 600 clamp(19px, 2.1vw, 30px)/1.32 var(--ui);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+}
+#call .me {
+  margin: 0 0 4px;
+  min-height: 1.3em;
+  max-width: 44em;
+  font: 500 15px/1.35 var(--ui);
+  opacity: 0.75;
+}
+#call .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  pointer-events: auto;
+}
+#call .row button,
+#call .row a {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  font: 700 15px/1 var(--ui);
+  padding: 13px 20px 12px;
+  border-radius: 999px;
+  background: rgba(255, 248, 236, 0.16);
+  color: #fff8ec;
+}
+#call .row button:hover,
+#call .row a:hover {
+  background: rgba(255, 248, 236, 0.28);
+}
+#call .row .end {
+  background: #d6302a;
+}
+#call .row .end:hover {
+  background: #b9241f;
+}
+#call .row :focus-visible {
+  outline: 3px solid #ffc9a8;
+  outline-offset: 2px;
+}
+#call .how {
+  font: 600 13px/1.5 var(--ui);
+  font-variant-numeric: tabular-nums;
+  margin: 14px 0 0;
+  min-height: 1.5em;
+  opacity: 0.95;
+}
+#call .how b {
+  color: #ffc9a8;
+  font-weight: 800;
+}
+#call .how span {
+  opacity: 0.75;
+  margin-left: 10px;
+}
+#call .note {
+  font: 500 13px/1.35 var(--ui);
+  opacity: 0.75;
+  margin: 12px 0 0;
+}
+body.calling #nav,
+body.calling #rail,
+body.calling #cap,
+body.calling #scrim,
+body.calling #hint,
+body.calling #wire,
+body.calling #spots,
+body.calling #ride,
+body.calling #back {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden;
+}
+#nav #callme {
+  background: #ee5f9c;
+  color: #2a0d1a;
+  border-color: transparent;
+}

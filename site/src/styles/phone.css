@@ -1,0 +1,136 @@
+/* Small screens. Loaded last so it wins over everything above. */
+@media (max-width: 640px) {
+  #ride {
+    flex-wrap: wrap;
+    bottom: 46px;
+  }
+  #ride .txt {
+    flex: 1 1 60%;
+  }
+}
+@media (max-width: 640px) {
+  #brand {
+    top: 100px;
+    left: 18px;
+  }
+  #brand h1 {
+    font-size: 30px;
+  }
+  #brand p {
+    display: none;
+  }
+  #nav {
+    left: 10px;
+    right: 10px;
+    top: 12px;
+    justify-content: center;
+    gap: 8px;
+  }
+  #nav .mline {
+    padding: 6px 12px;
+  }
+  #nav .mline .seg {
+    width: 18px;
+    margin: 0 5px;
+  }
+  #nav .tools button {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  #nav .tools #free span {
+    font-size: 0;
+    padding: 0 8px;
+    gap: 0;
+  }
+  #nav .tools #callme span {
+    display: none;
+  }
+  #nav .tools #callme {
+    padding-right: 12px;
+  }
+  #panel {
+    right: 16px;
+  }
+  #hint {
+    width: 86vw;
+    text-align: center;
+  }
+  body:not([data-place='roofs']) #hint {
+    bottom: auto;
+    top: 104px;
+  }
+  body:not([data-place='roofs']) #toast {
+    bottom: 76px;
+  }
+}
+@media (max-width: 640px) {
+  #keys {
+    transform: scale(0.8);
+  }
+  #keys.big {
+    transform: translate(-50%, 50%) scale(0.62);
+    transform-origin: 50% 50%;
+  }
+}
+@media (max-width: 1100px) {
+  #brand .proof {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  #brand #line {
+    display: block;
+    font-size: 17px;
+    max-width: 320px;
+  }
+  #brand .proof {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 18px;
+    left: 22px;
+    right: 44px;
+    bottom: 104px;
+  }
+}
+@media (max-width: 700px) {
+  #cap {
+    width: auto;
+    right: 34px;
+    left: 18px;
+    bottom: 56px;
+  }
+  #cap h3 {
+    font-size: 38px;
+  }
+  #cap p {
+    font-size: 15px;
+  }
+  #rail {
+    right: 8px;
+    gap: 6px;
+  }
+  #rail b,
+  #rail button span {
+    display: none;
+  }
+  #rail button i {
+    width: 7px;
+    height: 7px;
+  }
+}
+@media (max-width: 700px) {
+  body.clayon #cap {
+    width: auto;
+  }
+  body.clayon #brand {
+    width: calc(100vw - 36px);
+  }
+}
+@media (max-width: 700px) {
+  #call {
+    padding: 0 18px 24px;
+  }
+  #call .say {
+    font-size: 19px;
+  }
+}
