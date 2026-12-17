@@ -5,5 +5,10 @@
   // Static files, plus worker.js for the home page only: it puts a company's name in the link preview for ?for=<slug>.
   // Addresses lose their .html (/lite, /work/signal).
   "main": "worker.js",
-  "assets": {"directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/", "/index.html"]}
+  "assets": {"directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/", "/index.html"]},
+  // shikher.me already points at Cloudflare (proxied), so routes take it over without touching DNS.
+  "routes": [
+    {"pattern": "shikher.me/*", "zone_name": "shikher.me"},
+    {"pattern": "www.shikher.me/*", "zone_name": "shikher.me"}
+  ]
 }
