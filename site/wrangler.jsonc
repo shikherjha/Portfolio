@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "shikher-me",
+  "name": "shikher-portfolio",
   "compatibility_date": "2026-12-10",
   // Static files, plus worker.js for the home page only: it puts a company's name in the link preview for ?for=<slug>.
   // Addresses lose their .html (/lite, /work/signal).
