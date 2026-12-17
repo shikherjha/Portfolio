@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shikher Jha · Lite</title>
+<meta name="description" content="Founder of Signal and storeOS. Come up to the roof in old Delhi, see what I build, or call the clay version of me.">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" id="fav" type="image/png" href="/icons/awake.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Shikher Jha"><meta property="og:url" content="https://shikher.me/lite">
+<meta property="og:title" content="Shikher Jha · The Roofs"><meta property="og:description" content="Founder of Signal and storeOS. Come up to the roof.">
+<meta property="og:image" content="https://shikher.me/og/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Clay figure of Shikher with a laptop, sitting between the clay letters of his name">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://shikher.me/og/og.jpg">
+<script>
+/* The tab icon is my clay head. It blinks now and then, glances when you move, and falls asleep while you're on another tab, so the sleeping face is what you see in the tab bar. */
+(() => {
+  const el = () => document.getElementById('fav'), Q = new URLSearchParams(location.search);
+  let tod = Q.get('stage'); try { tod = tod || sessionStorage.getItem('tod') } catch (e) {}
+  if (tod !== 'day' && tod !== 'night') { const h = new Date().getHours(); tod = h >= 6 && h < 18 ? 'day' : 'night' }
+  const night = tod === 'night', face = n => night ? (n === 'asleep' ? 'night_asleep' : 'night') : n;
+  ['awake', 'blink', 'half', 'glance', 'glance_blink', 'asleep', 'night', 'night_asleep'].forEach(n => { const i = new Image(); i.src = '/icons/' + n + '.png' });
+  const set = n => { const f = el(); if (f) f.href = '/icons/' + face(n) + '.png' };
+  let base = 'awake', busy = false;
+  const blink = () => { if (document.hidden || busy || night) return; busy = true; set(base === 'glance' ? 'glance_blink' : 'blink'); setTimeout(() => { set('half'); setTimeout(() => { set(base); busy = false }, 70) }, 110) };
+  (function loop() { setTimeout(() => { blink(); loop() }, 2600 + Math.random() * 3800) })();
+  let gl; addEventListener('pointermove', () => { if (document.hidden || night) return; if (base !== 'glance') { base = 'glance'; set('glance') } clearTimeout(gl); gl = setTimeout(() => { base = 'awake'; set('awake') }, 900) }, {passive: true});
+  document.addEventListener('visibilitychange', () => set(document.hidden ? 'asleep' : 'awake'));
+})();
+</script>
+<script>
+/* Coming from the 3D page, the view you were looking at comes along (src/ui/to-flat.js) and peels off the
+   paper. It is set before the first paint so the paper never flashes. Stale or reused pictures are dropped. */
+(() => {
+  try {
+    const raw = sessionStorage.getItem('peel'); sessionStorage.removeItem('peel');
+    const d = raw && JSON.parse(raw), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (d && Date.now() - d.at < 15000 && !still && /^data:image\/jpeg;base64,/.test(d.src)) {
+      document.documentElement.classList.add('from3d');
+      document.documentElement.style.setProperty('--snap', 'url("' + d.src + '")');
+      sessionStorage.setItem('snap', d.src);
+    }
+  } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Yatra+One&family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/lite/roof-tall.jpg" media="(prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="/lite/roof-wide.jpg" media="(prefers-reduced-motion: no-preference) and (min-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="stylesheet" href="/src/styles/lite.css">
+</head>
+<body>
+<a class="skip" href="#pass">Skip the intro</a>
+<section class="hero" id="hero" aria-label="The Roof Times, front page">
+  <div class="stick">
+    <div class="topbar"><span class="namaste" lang="hi">नमस्ते</span><a class="go roof" href="./">Back to the 3D roof →</a></div>
+    <article class="times" id="front">
+      <header class="mast">
+        <p class="paper-name">The Roof Times</p>
+        <p class="dateline" id="dateline"></p>
+      </header>
+      <p class="inside"><b>Also inside:</b> Local founder talks to Claude more than to people, ships two startups. <i>Page 2.</i></p>
+      <div class="front-grid">
+        <div class="lead">
+          <h1 class="headline">500 people job-hunt in their sleep. The man who built it hasn’t slept.</h1>
+          <p class="deck">Signal fills the forms for you; 30+ people pay for that.</p>
+          <div class="lead-body">
+            <figure class="photo">
+              <div class="sp" id="sp" data-sheet="/lite/flat.webp" role="img" aria-label="Clay me, pressed flat into a sticker">
+                <picture><source media="(prefers-reduced-motion: reduce)" srcset="/lite/flat55.webp"><img src="/lite/flat0.webp" width="420" height="546" alt="" fetchpriority="high"></picture>
+                <i class="dots"></i>
+              </div>
+              <figcaption id="cap">Shikher Jha, founder of Signal and storeOS, on his roof.</figcaption>
+            </figure>
+            <p class="story" id="leadstory"></p>
+          </div>
+        </div>
+        <div class="cols">
+          <section><h2>Shops open in two minutes</h2><p id="storeline"></p></section>
+          <section><h2>Sports</h2><p>HackOn with Amazon: 4th of 70,000+. Codeforces 1642, CodeChef 1871, Hacker Cup 1531.</p></section>
+          <section><h2>On the founding team of a YC startup</h2><p>At Samora (YC W26) he joined as an intern and ended up on the founding team as a software engineer. Built the first agent harness. Next stop: Amazon.</p></section>
+          <aside class="classified"><b>Classifieds · Wanted:</b> hard problems. Founder of Signal and storeOS takes calls on the roof. <button class="talk" type="button" data-talk>Talk to virtual me →</button></aside>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="peelroom" id="peelroom" aria-hidden="true"></div>
+</section>
+<!-- the roof, stuck over the paper like a laptop sticker; scrolling (or arriving from 3D) peels it off -->
+<div class="cover" id="cover" aria-hidden="true">
+  <div class="roofpic" id="roofpic"><div class="say"><p class="big">You turned off the 3D.</p><p>Fine. Watch this.</p><p class="hint">Scroll to peel the roof ↓</p></div></div>
+  <div class="flapwrap"><div class="flap" id="flap"></div></div>
+</div>
+<main>
+<section class="pass" id="pass" aria-label="Pass">
+  <p class="folio">The Roof Times · Page 2</p>
+  <div class="who">
+    <span class="kick">Pass · Jha Sahab, if you knew me in school</span>
+    <h2>Shikher Jha</h2>
+    <p id="meline">I’m the founder of Signal and storeOS. It’s me and my Claude, twenty four hours a day.</p>
+  </div>
+  <div class="side">
+  <dl class="facts">
+    <div><dt>Founder of</dt><dd>Signal, storeOS</dd></div>
+    <div><dt>Builds</dt><dd>Backend and AI systems</dd></div>
+    <div><dt>Was on</dt><dd>Samora’s founding team (YC W26)</dd></div>
+    <div><dt>Joining</dt><dd>Amazon</dd></div>
+  </dl>
+  <p class="links" id="passlinks"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-startups">
+  <p class="folio">The Roof Times · Page 3 · Business</p>
+  <h2 class="h2" id="h-startups">My startups</h2>
+  <div class="two">
+    <article class="sig" id="signal"></article>
+    <article class="bill" id="storeos"></article>
+  </div>
+</section>
+
+<section aria-labelledby="h-work">
+  <p class="folio">The Roof Times · Page 4 · Metro</p>
+  <div class="line">
+    <div class="line-head">
+      <h2 class="h2" id="h-work">Where I’ve worked</h2>
+      <p>Sticker me takes the Pink Line. Mind the gap.</p>
+      <img class="paper" src="/lite/flat55.webp" width="130" height="169" alt="Sticker me" loading="lazy">
+    </div>
+    <ol class="stops">
+      <li><span class="rail"></span><div class="stop"><span class="when">2025 · first job · May to Sep</span><b><a href="work/tealbox.html">Tealbox Digital</a></b><span>First time someone was ready to pay me. Built the production backend, then AI agents that live in Slack: competitor funnel reports, a morning KPI brief with memory, ad copy, ad reviews. 90% less manual toil.</span></div></li>
+      <li><span class="rail"></span><div class="stop"><span class="when">2026 · SDE intern · May to Jul</span><b><a href="work/auric.html">Auric AI</a></b><span>Satellite images in, clean training data out. I owned the pipeline end to end: huge GeoTIFFs streamed in, rule checks that box the exact mistake, a second review. A bad label never reaches training.</span></div></li>
+      <li><span class="rail"></span><div class="stop"><span class="when">2026 · YC W26 · founding team · Jun to Nov</span><b><a href="work/samora.html">Samora</a></b><span>Joined as an intern, ended up on the founding team as a software engineer. Built the first agent harness and the medical chronology engine. Joined while still at Auric. Did both till mid July, shipped at both.</span></div></li>
+      <li><span class="rail"></span><div class="stop"><span class="when">next · incoming SDE</span><b>Amazon</b><span>Not started yet.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section aria-labelledby="h-built">
+  <p class="folio">The Roof Times · Page 5 · Tech</p>
+  <h2 class="h2" id="h-built">Built instead of sleeping</h2>
+  <div class="lid">
+    <a class="stk" href="work/relay.html"><i style="--r:-6deg;background:#ef557a;color:#fff">Relay</i><span>Where should a returned kurta go next?</span></a>
+    <a class="stk" href="work/corridor.html"><i style="--r:4deg;background:#f2b43a;color:#3a2418">Corridor</i><span>The weather where the truck will be, not where it is.</span></a>
+    <a class="stk" href="work/dowel.html"><i style="--r:-3deg;background:#2f6f5e;color:#fff">Dowel</i><span>Makes the coding agent remember what you decided.</span></a>
+    <div class="stk"><i style="--r:5deg;background:#fbe8cf;color:#8a3b22" lang="hi">हिसाब</i><span>Say it in Hindi. It keeps the tally of wages owed.</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-score">
+  <p class="folio">The Roof Times · Sports</p>
+  <h2 class="h2" id="h-score">The scoreboard</h2>
+  <div class="board">
+    <p class="hl">4th in the country at HackOn with Amazon, out of 70,000+. <span>We built Relay, which decides what should happen to a returned item.</span></p>
+    <div id="scores" style="display:contents"></div>
+  </div>
+</section>
+
+<section class="three" aria-label="Off the clock">
+  <p class="folio">The Roof Times · Entertainment · Classifieds</p>
+  <div class="card"><h3>On repeat</h3><span class="note">my headphones, right now</span><ol class="songs" id="songs"></ol></div>
+  <div class="card"><h3>Bedsheet Cinema</h3><span class="note">admit one · the ones I’d watch again</span><p class="films" id="films"></p></div>
+  <div class="card call"><h3>Talk to virtual me</h3><p>An AI with my voice and my memory. Ask it anything you’d ask me.</p><p>It works right here. No 3D needed, just a microphone.</p><button class="btn" type="button" data-talk>Call me now →</button></div>
+</section>
+</main>
+<!-- the call: the same one as on the roof, on a quiet screen of its own -->
+<div id="callroom" aria-hidden="true"><div><div class="face"><i style="background-image:url(/icons/head_call.png)"></i></div><p>Shikher Jha<span>virtual me, my cloned voice</span></p></div></div>
+<button id="callfab" type="button" data-talk aria-label="Call virtual me"><i style="background-image:url(/icons/head_call.png)"></i>Call me</button>
+<footer><span>Pressed flat for the no-3D version. The 3D one is made of clay, three.js and not much sleep.</span><a class="go" href="./">Back to the 3D roof →</a></footer>
+<script type="module" src="/src/lite.js"></script>
+</body></html>

@@ -1,0 +1,207 @@
+/* The flat page. Phone first: one column, then the desktop layout from 900px. A copy of prototypes/f-world/lite/lite.css. */
+@import './call.css';
+:root{--bg:#fbe8cf;--ink:#3a2418;--dim:#5b3a26;--rust:#8a3b22;--pink:#ff6f8f;--paper:#fff7ec;--pad:clamp(20px,7.5vw,96px);--ui:"Baloo 2",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 var(--ui)}
+a{color:var(--rust)}a:hover{color:#5b2412}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px;border-radius:6px}
+h1,h2,h3,p{margin:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:9;background:var(--ink);color:#fff;padding:10px 16px;min-height:44px;border-radius:12px;font-weight:700}.skip:focus{top:12px;color:#fff}
+.kick{font-size:14px;font-weight:700;letter-spacing:2px;color:var(--rust);text-transform:uppercase}
+.go{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.h2{font-size:clamp(32px,5vw,44px);line-height:1.05;font-weight:800}
+main{max-width:1280px;margin:0 auto}
+main>section{padding:48px var(--pad) 8px}
+
+/* the front page: the Roof Times, pinned while the roof peels off it and the photo presses flat */
+.hero{position:relative}
+.stick{position:sticky;top:0;max-width:1280px;margin:0 auto;padding:12px var(--pad) 0;display:flex;flex-direction:column;gap:10px}
+.peelroom{height:var(--pin,1100px)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.namaste{font:400 24px/1 "Yatra One",serif;color:#b86a4f}
+.roof{text-decoration:none;font-size:16px}
+.times{--news:#1d1b18;--serif:"Source Serif 4",Georgia,serif;--head:"Playfair Display",Georgia,serif;background:#f4efe3;color:var(--news);font:400 15px/1.5 var(--serif);border-radius:6px;padding:18px 18px 22px;box-shadow:0 14px 30px rgba(58,36,24,.18);display:flex;flex-direction:column;gap:12px}
+.mast{text-align:center;border-bottom:3px double var(--news);padding-bottom:8px}
+.paper-name{font:900 clamp(34px,9.4vw,76px)/1 var(--head);letter-spacing:-.5px;white-space:nowrap}
+.dateline{font-size:11px;letter-spacing:.9px;text-transform:uppercase;margin-top:6px}
+.inside{font-size:14px;line-height:1.35;border-bottom:1px solid var(--news);padding-bottom:10px}
+.inside b{text-transform:uppercase;letter-spacing:.5px}
+.front-grid{display:grid;gap:16px}
+.lead{display:flex;flex-direction:column;gap:6px}
+.headline{font:800 clamp(25px,7vw,44px)/1.08 var(--head)}
+.deck{font-style:italic;font-size:15px;line-height:1.35}
+.lead-body{display:flex;gap:14px;align-items:flex-start;margin-top:6px}
+.photo{margin:0;flex:none;width:clamp(122px,36vw,260px);display:flex;flex-direction:column;gap:4px}
+.sp{position:relative;width:100%;aspect-ratio:420/546;background:#e8e1d2 no-repeat 0 0/800% 700%;filter:grayscale(1) contrast(1.3) brightness(1.04)}
+.sp img{display:block;width:100%;height:100%}
+.sp.sheet img{visibility:hidden}
+.dots{position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.26) 1px,transparent 1.4px) 0 0/4px 4px;pointer-events:none}
+figcaption{font-size:12px;font-style:italic;line-height:1.3;min-height:3.9em}
+.story{font-size:15px;line-height:1.5}
+.cols{display:grid;gap:14px;border-top:1px solid var(--news);padding-top:12px}
+.cols section+section{border-top:1px solid rgba(29,27,24,.35);padding-top:12px}
+.cols h2{font:800 19px/1.15 var(--head);margin-bottom:3px}
+.cols p{font-size:14px;line-height:1.45}
+.classified{border:1.5px solid var(--news);padding:9px 11px;font-size:14px;line-height:1.45}
+.classified b{text-transform:uppercase}
+.talk{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:#8a3b22;font:700 15px var(--serif);text-decoration:underline;cursor:pointer}
+
+/* the roof over the paper: a picture (yours from the 3D page, or ours), cut along a diagonal fold; the part past
+   the fold is its cream backing, flipped over the roof. lite.js sets the two clip shapes as you scroll. */
+.cover{position:fixed;inset:0;z-index:5;pointer-events:none}
+.roofpic{position:absolute;inset:0;background:#12205a url(/lite/roof-tall.jpg) 50% 50%/cover no-repeat;display:flex;align-items:flex-start;justify-content:center;text-align:center;padding:calc(76px + env(safe-area-inset-top)) var(--pad) 0}
+@media (min-aspect-ratio:1/1){.roofpic{background-image:url(/lite/roof-wide.jpg);align-items:flex-end;padding:0 var(--pad) 48px}}
+.from3d .roofpic{background-image:var(--snap)}
+.from3d .say{display:none}
+.say{color:#fbe8cf;text-shadow:0 2px 10px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:4px;font-size:19px}
+.say .big{font-size:clamp(32px,7vw,64px);line-height:1.02;font-weight:800}
+.say .hint{margin-top:14px;font-size:15px;font-weight:700;color:#ffc9a8}
+.flapwrap{position:absolute;inset:0;filter:drop-shadow(-9px -9px 12px rgba(0,0,0,.33))}
+.flap{position:absolute;inset:0;background:linear-gradient(135deg,#d9c7a8 0%,#fff6e6 48%,#e3cfae 100%);clip-path:polygon(0 0,0 0,0 0)}
+.cover.gone{display:none}
+.leaving .say{display:none}
+.leaving .cover{z-index:20}
+/* page numbers: the rest of the flat page reads as the paper's inside pages */
+.folio{grid-column:1/-1;font:700 12px/1 "Source Serif 4",Georgia,serif;letter-spacing:1.6px;text-transform:uppercase;color:#6b4a34;border-top:1px solid rgba(58,36,24,.35);padding-top:8px;margin-bottom:14px}
+.pass .folio{margin-bottom:0}
+
+/* pass */
+.pass{margin:16px var(--pad) 0;background:var(--paper);border:3px dashed #c99a76;border-radius:22px;padding:24px 20px;display:grid;gap:22px}
+.who{display:flex;flex-direction:column;gap:4px}
+.who h2{font-size:clamp(40px,6vw,48px);line-height:1;font-weight:800}
+.who p{margin-top:6px;font-size:clamp(18px,2vw,20px)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;font-size:16px;align-content:start;margin:0}
+.facts dt{font-size:13px;font-weight:700;color:var(--rust);text-transform:uppercase}
+.facts dd{margin:0}
+.side{display:flex;flex-direction:column;gap:8px}
+.links{display:flex;flex-wrap:wrap;column-gap:20px}
+
+/* startups */
+.two{display:grid;gap:24px;margin-top:20px}
+.sig{background:#12161f;color:#f4efe6;border-radius:22px;padding:24px 20px;display:flex;flex-direction:column;gap:12px}
+.sig .kick{color:#ff8fa8;font-size:13px}
+.sig h3,.bill h3{font-size:40px;line-height:1;font-weight:800}
+.sig p{font-size:18px}
+.sig p.aside{font-size:16px;color:#cfc7ba}
+.sig a{color:#ff8fa8}.sig a:hover{color:#ffc2cf}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stats div{background:#1e2430;border-radius:12px;padding:10px;font-size:13px}
+.stats b{display:block;font-size:26px;line-height:1.2}
+.bill{background:#fffdf7;border-radius:6px;padding:24px 20px;display:flex;flex-direction:column;gap:10px;font-family:var(--mono);box-shadow:0 10px 28px rgba(90,40,20,.12)}
+.bill .kick{font-weight:500;font-size:13px;letter-spacing:1px}
+.bill h3{font-family:var(--ui)}
+.rows{font-size:13px;line-height:1.5;border-top:2px dashed #c9b49a;border-bottom:2px dashed #c9b49a;padding:8px 0}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.rows b{font-weight:500;white-space:nowrap}
+.bill .total{font-size:16px;font-weight:700}
+.bill .tagline{font-size:14px}
+.row-links{display:flex;flex-wrap:wrap;column-gap:20px;font-family:var(--ui);font-size:16px}
+
+/* Pink Line */
+.line{display:flex;flex-direction:column;gap:28px}
+.line-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:end}
+.line-head p{font-size:18px;color:var(--dim)}
+.paper{width:80px;height:104px;grid-column:2;grid-row:1/3}
+.stops{list-style:none;margin:0;padding:0}
+.stops li{display:flex;gap:16px}
+.rail{display:flex;flex-direction:column;align-items:center;width:22px;flex:none}
+.rail:before{content:"";width:22px;height:22px;border-radius:50%;border:5px solid var(--pink);background:#fff;flex:none}
+.rail:after{content:"";width:7px;flex:1;background:var(--pink)}
+.stops li:last-child .rail:after{background:linear-gradient(var(--pink),rgba(255,111,143,0))}
+.stop{padding-bottom:28px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stop .when{font-size:14px;font-weight:700;color:var(--rust)}
+.stop b{font-size:clamp(24px,3vw,28px);line-height:1.1}
+.stop b a{color:inherit;text-decoration-color:#e3b9a0;text-underline-offset:4px;display:inline-block;padding:9px 0;margin:-9px 0}
+.stop span:last-child{font-size:17px;max-width:720px}
+
+/* stickers on the laptop lid */
+.lid{margin-top:18px;background:#9aa0a8;border-radius:26px;padding:24px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+.stk{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;text-decoration:none;color:#1d1f24}
+.stk:hover{color:#1d1f24}
+.stk i{font-style:normal;width:100%;max-width:150px;aspect-ratio:150/110;border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,5.6vw,26px);font-weight:800;border:5px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.25);transform:rotate(var(--r));transition:transform .2s}
+a.stk:hover i{transform:rotate(0) scale(1.05)}
+.stk span{font-size:15px;line-height:1.35;font-weight:700}
+
+/* scoreboard */
+.board{margin-top:18px;background:#2a2d33;color:#f4efe6;border-radius:18px;padding:22px 20px;display:grid;gap:12px 32px;font-size:17px}
+.board .hl{grid-column:1/-1;font-size:22px;line-height:1.3;font-weight:800}
+.board .hl span{font-weight:500;font-size:17px;color:#cfc7ba}
+.score{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid #444a53;padding-bottom:6px}
+.score small{color:#b9b1a4;font-size:14px}
+.score b{font-family:var(--mono);font-weight:500;color:#ffd27a}
+
+/* three cards */
+.three{display:grid;gap:24px}
+.card{background:var(--paper);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:28px;line-height:1.2}
+.card .note{font-size:15px;color:#6b4a34}
+.songs{list-style:none;margin:4px 0 0;padding:0}
+.songs a{display:block;padding:10px 0;line-height:24px;font-size:16px;color:var(--ink);text-decoration:none;border-bottom:1px dashed #ead3b8}
+.songs li:last-child a{border-bottom:0}
+.songs a:hover{color:var(--rust)}
+.songs a span{color:#8a6247}
+.films{font-size:16px;line-height:1.55}
+.call{background:#d6335f;color:#fff;gap:10px}
+.call p{font-size:17px}
+.call .btn{margin-top:auto;min-height:48px;border-radius:24px;background:#fff;color:#b5124a;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:0 18px}
+.call .btn:hover{color:#7d0c33}
+.call :focus-visible{outline-color:#fff}
+
+footer{max-width:1280px;margin:0 auto;padding:40px var(--pad) 48px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;font-size:16px}
+
+@media (min-width:700px){
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .lid{grid-template-columns:repeat(4,minmax(0,1fr));padding:30px;gap:24px}
+  .board{grid-template-columns:repeat(2,minmax(0,1fr));padding:24px 28px}
+  .rows{font-size:15px;line-height:1.9}.rows div{padding:0}
+}
+@media (min-width:900px){
+  main>section{padding-top:56px}
+  .stick{padding-top:20px}
+  .namaste{font-size:26px}
+  .times{padding:22px 30px 26px;border-radius:6px;gap:14px}
+  .dateline{font-size:12px}
+  .inside{font-size:15px;text-align:center}
+  .front-grid{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:30px}
+  .lead-body{gap:22px}
+  .headline{font-size:clamp(30px,3.3vw,46px)}
+  .photo{width:min(240px,calc((100svh - 500px) * .77))}
+  .story{font-size:16.5px}
+  .deck{font-size:18px}
+  .cols{border-top:0;padding-top:0;border-left:1px solid var(--news);padding-left:28px;align-content:start}
+  .cols h2{font-size:21px}
+  .pass{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding:28px 36px}
+  .two{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+  .sig,.bill{padding:28px}
+  .line{flex-direction:row;gap:48px}
+  .line-head{display:flex;flex-direction:column;width:300px;flex:none;align-self:flex-start;position:sticky;top:24px}
+  .paper{width:130px;height:169px;margin-top:12px}
+  .stops{flex:1}
+  .board .hl{font-size:26px}.board .hl span{font-size:18px}
+  .three{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+}
+@media (min-width:1100px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (pointer:fine) and (min-width:900px){.songs a{padding:5px 0}}
+@media (prefers-reduced-motion:reduce){
+  .stick{position:static}
+  .peelroom,.cover{display:none}
+  .stk i{transition:none}
+  .line-head{position:static}
+}
+
+/* the call works here too: a quiet screen with my clay head (it pulses with my voice), the call bar from the roof under it */
+#callroom{position:fixed;inset:0;z-index:8;display:none;place-items:center;text-align:center;background:radial-gradient(circle at 50% 36%,#4a2340,#1d0f22 62%,#120a18)}
+body.calling #callroom{display:grid}
+body.calling{overflow:hidden}
+#callroom>div{margin-top:-24vh}
+#callroom .face{position:relative;width:min(200px,42vw);aspect-ratio:1;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 40%,#ff9fb4,#ee5f9c)}
+#callroom .face:before{content:"";position:absolute;inset:-12%;border-radius:50%;border:3px solid #ff6f8f;transform:scale(calc(1 + var(--lv,0) * .3));opacity:calc(.3 + var(--lv,0) * .7)}
+#callroom .face i{position:absolute;inset:0;border-radius:50%;background:no-repeat 50% 28%/122%;transform-origin:50% 90%;transform:scaleY(calc(1 + var(--open,0) * .035)) translateY(calc(var(--open,0) * -3px))}
+#callroom p{color:#fff8ec;font:800 26px/1.1 var(--ui);margin:22px 0 0}#callroom p span{display:block;font:600 14px/1.3 var(--ui);opacity:.7;margin-top:6px}
+#callfab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:7;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:6px 20px 6px 6px;background:#ee5f9c;color:#2a0d1a;font:800 17px/1 var(--ui);box-shadow:0 8px 24px rgba(58,36,24,.28);cursor:pointer;transform:translateY(160%);transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+#callfab i{width:46px;height:46px;border-radius:50%;background:no-repeat 50% 28%/122%,radial-gradient(circle at 50% 40%,#ffd3de,#ff9fb4)}
+#callfab.show{transform:none}#callfab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+body.calling #callfab{visibility:hidden}
+.call .btn{border:0;font-family:inherit;cursor:pointer;width:100%}
+button.go{border:0;background:none;padding:0;font:inherit;font-weight:700;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){#callfab{transition:none}#callroom .face:before,#callroom .face i{transform:none}}
