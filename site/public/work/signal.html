@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal · how I built it · Shikher Jha</title>
+<meta name="description" content="I&#x27;m the founder of Signal. It finds jobs on company career pages, shows you the ones you can actually get, and fills the application. Or you turn on autopilot and it applies for you. It&#x27;s built for st">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Geist:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.68 var(--b);-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+#bar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--acc);z-index:9}
+.hero{padding:28px clamp(20px,6vw,80px) clamp(44px,7vw,84px)}
+.hero a.back{font:600 14px/1 var(--b);text-decoration:none;display:inline-block;margin-bottom:clamp(36px,7vw,80px)}
+.hero a.back:hover{text-decoration:underline}
+.kicker{font:600 13px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;margin:0 0 18px}
+h1{font:var(--hw) clamp(38px,6.4vw,84px)/.98 var(--h);letter-spacing:var(--hls);margin:0;max-width:16ch}
+.sub{font:500 clamp(18px,2vw,23px)/1.4 var(--b);margin:20px 0 0;max-width:44ch;opacity:.85}
+.lead{max-width:60ch;margin:26px 0 0;font-size:19px}
+.lead p{margin:0 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px;font:500 14px/1 var(--b)}
+.pill{display:inline-block;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:700}
+.meta .read{opacity:.7}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+@media (min-width:1100px){.wrap{grid-template-columns:240px minmax(0,720px);gap:72px}}
+nav.toc{padding-top:56px}
+nav.toc .t{font:600 12px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--dim);margin:0 0 14px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0 0 4px}
+nav.toc a{display:block;padding:6px 0 6px 12px;border-left:2px solid var(--line);color:var(--dim);text-decoration:none;font-size:14px;line-height:1.35}
+nav.toc a.on,nav.toc a:hover{color:var(--ink);border-color:var(--acc)}
+@media (min-width:1100px){nav.toc>div{position:sticky;top:32px}}
+@media (max-width:1099px){nav.toc{padding-top:36px}nav.toc a{border:0;padding:4px 0}}
+article{padding:28px 0 40px;min-width:0}
+article h2{font:var(--hw) clamp(26px,3vw,36px)/1.12 var(--h);letter-spacing:var(--hls);margin:64px 0 18px}
+article h2 .n{display:block;font:600 13px/1 "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--acc);margin-bottom:12px}
+article h3{font:700 20px/1.3 var(--b);margin:36px 0 10px}
+article p{margin:0 0 18px}
+article p>strong:first-child{font:700 13px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);display:inline-block;margin-right:6px;vertical-align:1px}
+article p>em:first-child{font-style:normal;font-weight:700}
+article ul{margin:0 0 22px;padding:0;list-style:none}
+article li{position:relative;padding-left:22px;margin:0 0 10px}
+article li:before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:2px;background:var(--acc)}
+article li>strong:first-child{color:var(--ink)}
+code{font:500 .86em/1 "JetBrains Mono",monospace;background:var(--line);padding:2px 6px;border-radius:4px}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.stack{margin-top:64px;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.stack h2{margin:0 0 8px;font-size:18px !important;font-family:var(--b) !important;font-weight:700}
+.stack p{margin:0 0 6px;color:var(--dim)}
+footer{max-width:1180px;margin:0 auto;padding:40px clamp(20px,5vw,48px) 80px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;border-top:1px solid var(--line)}
+footer a{font:700 16px/1.3 var(--b);text-decoration:none;color:var(--ink)}
+footer small{display:block;font:500 12px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-bottom:8px}
+article figure{margin:34px 0 38px}
+article figure .d{overflow-x:auto;padding:22px 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+article figure svg{display:block;width:100%;min-width:600px;height:auto}
+article figure img,article figure video{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+figcaption{font:400 15px/1.5 var(--b);color:var(--dim);margin-top:12px}
+figcaption b{color:var(--ink);font-weight:700}
+.drive{position:relative;aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;background:var(--ink);border:1px solid var(--line)}
+.drive iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.drive button{position:absolute;inset:0;width:100%;border:0;cursor:pointer;background:var(--acc);color:var(--bg);font:var(--hw) clamp(24px,4vw,42px)/1.1 var(--h);letter-spacing:var(--hls);text-align:left;padding:clamp(20px,5vw,44px);display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+.drive button i{width:0;height:0;border-left:30px solid currentColor;border-top:19px solid transparent;border-bottom:19px solid transparent}
+.drive button:focus-visible{outline:3px solid var(--acc2);outline-offset:-8px}
+.tw{overflow-x:auto;margin:0 0 26px}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
+th{font:600 12px/1.3 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);text-align:left}
+th,td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+pre{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;overflow-x:auto;margin:0 0 26px}
+pre code{background:none;padding:0;font-size:14px;line-height:1.65}
+blockquote{margin:38px 0;font:var(--hw) clamp(23px,2.8vw,31px)/1.25 var(--h);letter-spacing:var(--hls);color:var(--acc)}
+svg text{font-family:var(--b);fill:var(--ink)}svg .t{font-size:15px;font-weight:700}svg .s{font-size:12.5px;fill:var(--dim)}
+svg .l{font-size:12.5px;fill:var(--dim)}svg .n{font-size:13px;fill:var(--dim)}
+svg .b{fill:var(--bg);stroke:color-mix(in srgb,var(--ink) 34%,transparent);stroke-width:1.4}
+svg .model{stroke:var(--acc);stroke-width:2;stroke-dasharray:5 4}
+svg .gate{stroke:var(--acc);stroke-width:2.4;fill:color-mix(in srgb,var(--acc) 10%,var(--bg))}
+svg .human{fill:var(--ink);stroke:var(--ink)}svg text.on-human{fill:var(--bg)}
+svg .store{fill:color-mix(in srgb,var(--acc2) 20%,var(--bg));stroke:color-mix(in srgb,var(--acc2) 70%,var(--ink))}
+svg .lid{fill:none;stroke:color-mix(in srgb,var(--acc2) 70%,var(--ink));stroke-width:1.2}
+svg .bad{fill:none;stroke-dasharray:2 4}
+svg .a{fill:none;stroke:color-mix(in srgb,var(--ink) 70%,transparent);stroke-width:1.7}svg .soft{stroke-dasharray:3 5}
+svg .ah{fill:color-mix(in srgb,var(--ink) 75%,transparent)}
+svg .grid{stroke:var(--line);stroke-dasharray:3 4}svg .axis{stroke:var(--dim);fill:none}
+svg .area{fill:color-mix(in srgb,var(--acc) 12%,transparent)}svg .line{stroke:var(--acc);stroke-width:3.5;fill:none}
+svg .go{fill:var(--acc)}svg .rest{fill:color-mix(in srgb,var(--ink) 18%,var(--bg))}
+svg .storm{fill:color-mix(in srgb,var(--acc2) 30%,transparent)}
+svg .bar{fill:color-mix(in srgb,var(--ink) 22%,var(--bg))}svg .bar.lead{fill:var(--acc)}
+svg .kept{fill:var(--acc)}svg .undone{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:4 4}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font:400 13.5px/1.4 var(--b);color:var(--dim);margin:0 0 8px}
+.key i{display:inline-block;width:18px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px;border:2px solid var(--acc)}
+.key .m{border-style:dashed}.key .g{background:color-mix(in srgb,var(--acc) 16%,transparent)}.key .h{background:var(--ink);border-color:var(--ink)}.key .st{background:color-mix(in srgb,var(--acc2) 24%,transparent);border-color:var(--acc2)}
+@media (max-width:640px){body{font-size:17px}article figure .d{padding:16px 12px}article figure .d+figcaption:before{content:"Swipe the diagram →";display:block;font:600 12px/1 "JetBrains Mono",monospace;color:var(--acc);margin-bottom:10px}}
+
+:root{--bg:#F9F6F1;--paper:#fffdf9;--ink:#32241B;--dim:#7a6655;--line:#eadfce;--acc:#1745CF;--acc2:#996933;
+--h:"Unbounded",system-ui,sans-serif;--b:"Geist",system-ui,sans-serif;--hw:700;--hls:-.02em}
+.hero{background:#32241B;color:#F9F6F1}.hero .kicker{color:#FFC2E6}.hero .lead{color:rgba(249,246,241,.8)}
+.hero a.back{color:rgba(249,246,241,.7)}
+.pill{background:#1745CF;color:#fff;border:2px solid #000;box-shadow:4px 4px 0 #000}
+h2 .n{color:#996933}
+</style></head>
+<body><div id="bar"></div>
+<header class="hero">
+<a class="back" href="../?skip=1" data-back>← Back to the roof</a>
+<p class="kicker">founder · live</p>
+<h1>Signal</h1>
+
+<div class="lead"><p>I'm the founder of Signal. It finds jobs on company career pages, shows you the ones you can actually get, and fills the application. Or you turn on autopilot and it applies for you. It's built for students and early-career people in India. 500+ people use it, 30+ pay, and 15 to 20 new people sign up every day.</p><p>I started it because placements at my college were bad and the job sites were full of dead links and reposts. The brief I gave myself: only jobs that actually exist, and then take the typing away. All of it.</p></div>
+<div class="meta"><a class="pill" href="https://getsig.in" target="_blank" rel="noopener">getsig.in →</a><span class="read">8 min read</span></div>
+</header>
+<div class="wrap">
+<nav class="toc"><div><p class="t">On this page</p><ol><li><a href="#the-radar-reading-thousands-of-company-boards-ev">The radar: reading thousands of company boards every day</a></li><li><a href="#keeping-the-list-honest">Keeping the list honest</a></li><li><a href="#matching-search-and-alerts">Matching, search and alerts</a></li><li><a href="#signal-apply-an-extension-that-fills-any-applica">Signal Apply: an extension that fills any application form</a></li><li><a href="#autopilot-apply-through-any-form-on-earth">Autopilot: apply through any form on earth</a></li><li><a href="#v3-the-rebuild-and-what-made-it-fast-and-cheap">V3: the rebuild, and what made it fast and cheap</a></li></ol></div></nav>
+<article>
+<h2 id="the-radar-reading-thousands-of-company-boards-ev"><span class="n">01</span>The radar: reading thousands of company boards every day</h2>
+<p><strong>Problem.</strong> The good jobs sit on company career pages, spread over dozens of hiring systems like Greenhouse and Workday, plus plain hand-built pages. No single feed has them, and buying one costs more every month than this whole product does.</p>
+<p><strong>The idea.</strong> Cheapest way first, and pay a model once, never per visit. Every source sits behind one small interface, so adding a company is data, not code. The radar reads thousands of company boards daily and holds about 34K India-open jobs.</p>
+<p><strong>The hard part.</strong> I got here by throwing things away. A paid crawler worked, and the bill grew with every page. Treating every board the same wasted most of the day on boards with nothing new.</p>
+<p>The pages with no hiring system behind them were the real fight. The reader tries the free ways to read a page first and reaches for a browser, and then a model, only when it must. When a model is needed, what it learns about that page is checked and kept, so the next visit is free again.</p>
+<p class="key"><span><i class="m"></i>a model is asked</span><span><i class="g"></i>code that can say no</span><span><i class="h"></i>a person</span><span><i class="st"></i>stored</span></p>
+<figure><div class="d" tabindex="0"><svg viewBox="0 0 720 220" role="img" aria-label="Read the cheap way first, then a browser, then a model, and keep what the model learned"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><path d="M160,85.0 L205,85.0" class="a " marker-end="url(#ah)"/><path d="M345,85.0 L390,85.0" class="a " marker-end="url(#ah)"/><path d="M530,85.0 L575,85.0" class="a " marker-end="url(#ah)"/><path d="M642,120 V176 H275 V124" class="a" marker-end="url(#ah)"/><rect x="10" y="50" width="150" height="70" rx="10" class="b store"/><path d="M10,59 h150" class="lid"/><text x="85.0" y="93.0" class="t on-store" text-anchor="middle">A careers page</text><rect x="205" y="50" width="140" height="70" rx="10" class="b code"/><text x="275.0" y="82.0" class="t on-code" text-anchor="middle">Free read</text><text x="275.0" y="99.0" class="s on-code" text-anchor="middle">most pages stop here</text><rect x="390" y="50" width="140" height="70" rx="10" class="b code"/><text x="460.0" y="82.0" class="t on-code" text-anchor="middle">Browser</text><text x="460.0" y="99.0" class="s on-code" text-anchor="middle">only if needed</text><rect x="575" y="50" width="135" height="70" rx="10" class="b model"/><text x="642.5" y="82.0" class="t on-model" text-anchor="middle">Model</text><text x="642.5" y="99.0" class="s on-model" text-anchor="middle">last resort</text><text x="458" y="198" class="l" text-anchor="middle">what it learned is checked and kept, so the next visit is free</text></svg></div><figcaption><strong>Pay once, not per visit.</strong> Most pages never get past the first box.</figcaption></figure>
+<p>The other half is being a polite guest: a site that says slow down gets its wish, and robots.txt is read before the page is.</p>
+<p><strong>Result.</strong> A new source type is one file. A failing board backs off on its own. The crawl bill is close to nothing, which is the only reason a startup this small can carry this many jobs.</p>
+<h2 id="keeping-the-list-honest"><span class="n">02</span>Keeping the list honest</h2>
+<p><strong>Problem.</strong> A scraper that only adds is how you end up with a job site full of dead links. Closing jobs correctly is harder than finding them.</p>
+<p><strong>The idea.</strong> Only clear answers count. Every job carries the reason it is open and, later, the reason it closed. A check on a job's page can say open, closed or unknown, and unknown never closes a job. On the way in, each job gets a quality score with its reasons written beside it, so scams, reposts and "talent pools" that are not real openings are held back, and I can see why.</p>
+<p><strong>The hard part.</strong> One morning the open count jumped. A monthly data refresh had quietly widened an old rule, and a lot of jobs abroad that no Indian student could take were now in. The fix was a tighter rule and a clean-up. I had the clean-up reviewed by fresh eyes before running it, and the review caught that it would have deleted jobs it shouldn't and broken people's tailored resumes. Minimal fix, check the blast radius, then run it.</p>
+<p><strong>Result.</strong> The headline number in admin is the India-open one, because that is the honest one.</p>
+<h2 id="matching-search-and-alerts"><span class="n">03</span>Matching, search and alerts</h2>
+<p><strong>Problem.</strong> V2 matching was weak. Long, noisy job text went into embeddings and a final-year student got senior roles back.</p>
+<p><strong>The idea.</strong> Hard rules first, vectors second. Who you can actually apply for is decided in plain code from your resume: a student is not shown senior roles, however well the words match. Only what passes is ranked, with pgvector doing the meaning part, and every result comes with a short "why this job". Filtering comes back in under 500 ms.</p>
+<p>Alerts sit on the same code, so an alert is never a job the feed would have hidden. Telegram carries the personal side: a note for everything Signal sends on your behalf, with a short brief on the company, and a note the moment a company writes back, because people miss that mail.</p>
+<p><strong>The hard part.</strong> Two lessons. The quality jump did not come from a bigger model. It came from feeding a small one, running on my own CPU for free, short clean text instead of the whole posting. And the feed went stale: the same good jobs sat on top every day until ranking learned what you had already seen, saved or ignored.</p>
+<p><strong>Result.</strong> A ranking change goes through a blind eval on real profiles before it ships.</p>
+<h2 id="signal-apply-an-extension-that-fills-any-applica"><span class="n">04</span>Signal Apply: an extension that fills any application form</h2>
+<p><strong>Problem.</strong> Every hiring system draws its forms differently, most are React with custom dropdowns, and setting a value from a script usually does nothing. Sending every form to an LLM works, costs money on every field, and is slow.</p>
+<p><strong>The idea.</strong> Deterministic first, model last. Rules fill everything they can from your profile with no model call. Only the leftover questions go to the server, and only the questions. Never your values, never the page. Free-text answers come back as drafts you accept or edit. It is plain JavaScript with no build step, live on the Chrome Web Store.</p>
+<p><strong>The hard part.</strong> Making a value stick. Modern forms ignore a script that just sets a value. So every write follows one loop: do the smallest thing that could work, read the value back, and escalate only if it didn't hold.</p>
+<figure><div class="d" tabindex="0"><svg viewBox="0 0 720 190" role="img" aria-label="Writing one form field: do the smallest thing, read it back, escalate only if it did not hold"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><path d="M200,83.0 L265,83.0" class="a " marker-end="url(#ah)"/><path d="M455,83.0 L520,83.0" class="a " marker-end="url(#ah)"/><path d="M360,116 V158 H105 V120" class="a" marker-end="url(#ah)"/><rect x="10" y="50" width="190" height="66" rx="10" class="b code"/><text x="105.0" y="80.0" class="t on-code" text-anchor="middle">Smallest write</text><text x="105.0" y="97.0" class="s on-code" text-anchor="middle">that could work</text><rect x="265" y="50" width="190" height="66" rx="10" class="b gate"/><text x="360.0" y="80.0" class="t on-gate" text-anchor="middle">Read it back</text><text x="360.0" y="97.0" class="s on-gate" text-anchor="middle">did it hold?</text><rect x="520" y="50" width="190" height="66" rx="10" class="b code"/><text x="615.0" y="88.0" class="t on-code" text-anchor="middle">Next field</text><text x="487.5" y="75.0" class="l" text-anchor="middle">yes</text><text x="232" y="178" class="l" text-anchor="middle">no: try the next heavier way</text></svg></div><figcaption><strong>Never trust a write you didn't read back.</strong> The same loop runs for a plain text box and for a dropdown that fights you.</figcaption></figure>
+<p>Then trust. Tokens never reach a page. It skips demographic questions, leaves consent and signatures to you, never answers work authorisation from a model, and never clicks Submit.</p>
+<p><strong>Result.</strong> Most of a form fills with zero LLM cost, and fixtures built from real forms run in a real browser on every change.</p>
+<h2 id="autopilot-apply-through-any-form-on-earth"><span class="n">05</span>Autopilot: apply through any form on earth</h2>
+<p><strong>Problem.</strong> The extension still needs you at a laptop, on the page. Most of my users find openings on their phone, in a placement group, at a bad time. The aim is blunt: any form on earth, filled on its own. Hiring systems, a company's own careers page, and Google Forms. A lot of Indian campus hiring runs on Google Forms and nobody automates them, right?</p>
+<p><strong>The idea.</strong> Stop rather than guess. And one form engine, not two: the engine inside the extension is the same one that runs unattended on my own browser layer in the cloud, so a form fills the same way in both places and every fix lands twice.</p>
+<p>On a form nobody has seen before, it works the way a careful person does: read what the page asks, answer from what it knows about you, then read the page back and fix what the site complains about. The model helps read the form. Code presses Submit, and only when every required answer is there and none is a guess.</p>
+<figure><div class="d" tabindex="0"><svg viewBox="0 0 720 220" role="img" aria-label="Autopilot stops rather than guesses: a stuck question goes to the person and the answer is remembered"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><path d="M150,73.0 L200,73.0" class="a " marker-end="url(#ah)"/><path d="M360,73.0 L570,73.0" class="a " marker-end="url(#ah)"/><path d="M280.0,106 L280.0,150" class="a " marker-end="url(#ah)"/><path d="M360,177.0 L410,177.0" class="a " marker-end="url(#ah)"/><path d="M475,204 V214 H80 V110" class="a" marker-end="url(#ah)"/><rect x="10" y="40" width="140" height="66" rx="10" class="b model"/><text x="80.0" y="78.0" class="t on-model" text-anchor="middle">Fill the form</text><rect x="200" y="40" width="160" height="66" rx="10" class="b gate"/><text x="280.0" y="70.0" class="t on-gate" text-anchor="middle">Any guess in it?</text><text x="280.0" y="87.0" class="s on-gate" text-anchor="middle">plain code</text><rect x="570" y="40" width="140" height="66" rx="10" class="b code"/><text x="640.0" y="70.0" class="t on-code" text-anchor="middle">Submit</text><text x="640.0" y="87.0" class="s on-code" text-anchor="middle">pressed once</text><rect x="200" y="150" width="160" height="54" rx="27.0" class="b human"/><text x="280.0" y="182.0" class="t on-human" text-anchor="middle">Ask the person</text><rect x="410" y="150" width="130" height="54" rx="10" class="b store"/><path d="M410,159 h130" class="lid"/><text x="475.0" y="185.0" class="t on-store" text-anchor="middle">Remember</text><text x="465.0" y="65.0" class="l" text-anchor="middle">none</text><text x="289.0" y="132.0" class="l" text-anchor="start">yes</text></svg></div><figcaption><strong>It stops rather than guesses.</strong> One answer from you clears that question for every form after it.</figcaption></figure>
+<blockquote>An application with a made-up answer in it is worse than no application.</blockquote>
+<p><strong>The hard part.</strong> Knowing when to stop, and getting going again. Every answer knows where it came from: your profile, something you said once, an earlier application, or written for you. A guess stops the run. So does anything only a person should do. Once Submit has been pressed, a run is never retried on its own, so nobody gets applied for twice.</p>
+<p>Then the phone. When a form is stuck on a question only you can answer, Signal asks you on Telegram and you answer right there. The answer is remembered, so no later form asks it again, and the form goes back in line. The same bot takes openings in: send it any job link, a forwarded post or a screenshot from anywhere, and it gets filled for you.</p>
+<p><strong>Result.</strong> It runs today as an invited pilot. Practice mode is the default, where a run fills everything and stops in front of Submit. Sending on its own is a switch per person.</p>
+<h2 id="v3-the-rebuild-and-what-made-it-fast-and-cheap"><span class="n">06</span>V3: the rebuild, and what made it fast and cheap</h2>
+<p><strong>Problem.</strong> V2 had real users, their data, and weak matching. V3 was a full rewrite, it takes money, and it had to cost almost nothing to run.</p>
+<p><strong>The idea.</strong> Fewer moving parts, and rules before models everywhere. Search, vectors, the job queue and the data live in one Postgres. Feature code names a task, never a model, and one gateway picks the model, falls back, and logs what each call cost. Where a model writes something that matters, code checks it: resume tailoring refuses any rewrite that brings in a number your resume didn't have.</p>
+<p><strong>The hard part.</strong> Three short stories.</p>
+<p>Speed. The first deploy had the API and the scrapers sharing a process, and every request waited behind HTML parsing. Splitting them was the single biggest win. The same mistake came back later: scraping starved the email workers and no sign-in mail went out for hours. Email now runs on its own, with a watchdog.</p>
+<p>Money. A payment can be confirmed twice, once by the browser and once by the provider's webhook. A review found a case where both could grant the plan. It is exactly-once now, and a test proves it. Referral rewards have a guard against people inviting themselves, and when it isn't sure it holds the reward for a human.</p>
+<p>The switch-over. Boring on purpose. The copy from V2 only reads V2, and running it twice changes nothing, so the dry run, the real run and the rollback were the same command.</p>
+<p><strong>Result.</strong> V3 is covered by 1,000+ automated server tests against a real Postgres, plus Playwright end-to-end checks. Deploys that touch money or accounts get a separate review first. Both times I did that in launch week it found real bugs.</p>
+<section class="stack"><h2>Stack</h2><p>Python, FastAPI, PostgreSQL, pgvector, React, AWS, Cloudflare R2, Razorpay, Telegram Bot API, Chrome extension (Manifest V3), Node, Playwright.</p><p>Links: <a href="https://getsig.in" target="_blank" rel="noopener">getsig.in</a></p></section>
+</article>
+</div>
+<footer>
+<a href="../?skip=1" data-back><small>Done reading</small>← Back to the roof</a>
+<a href="storeos.html" data-work="storeos" style="text-align:right"><small>Next</small>storeOS →</a>
+</footer>
+<script>
+const bar=document.getElementById('bar'),hs=[...document.querySelectorAll('article h2[id]')],ls=[...document.querySelectorAll('nav.toc a')];
+function on(){const h=document.documentElement;bar.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%';
+let cur=hs[0];for(const x of hs)if(x.getBoundingClientRect().top<140)cur=x;ls.forEach(a=>a.classList.toggle('on',cur&&a.hash==='#'+cur.id))}
+addEventListener('scroll',on,{passive:true});on();
+// Opened inside the roof: "back" closes the reader instead of loading the world again.
+if(window.parent!==window)document.querySelectorAll('a[data-back]').forEach(a=>{a.lastChild.textContent='← Back';a.onclick=e=>{e.preventDefault();parent.postMessage({work:'close'},location.origin)}});
+// Opened from the flat (no-3D) page: "back" returns there, scrolled where you were, instead of loading the 3D world.
+else{let r;try{r=new URL(document.referrer)}catch(_){}if(r&&r.origin===location.origin&&/\/lite(\.html)?$/.test(r.pathname))document.querySelectorAll('a[data-back]').forEach(a=>{a.href=r.href;a.lastChild.textContent='← Back to the flat page';a.onclick=e=>{if(history.length>1){e.preventDefault();history.back()}}})}
+document.querySelectorAll('.drive button').forEach(b=>b.onclick=()=>{b.parentNode.innerHTML=`<iframe src="https://drive.google.com/file/d/${b.dataset.id}/preview" allow="autoplay;fullscreen" allowfullscreen title="Demo video"></iframe>`});
+document.querySelectorAll('a[data-work]').forEach(a=>{if(window.parent!==window)a.onclick=e=>{e.preventDefault();parent.postMessage({work:a.dataset.work},location.origin)}});
+</script>
+</body></html>

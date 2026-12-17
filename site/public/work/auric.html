@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auric AI · how I built it · Shikher Jha</title>
+<meta name="description" content="Auric AI builds computer-vision models on satellite imagery. I was an SDE intern from May to Jul 2026 and built the backend that moves imagery from purchase to annotation to a clean, checked training ">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.68 var(--b);-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+#bar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--acc);z-index:9}
+.hero{padding:28px clamp(20px,6vw,80px) clamp(44px,7vw,84px)}
+.hero a.back{font:600 14px/1 var(--b);text-decoration:none;display:inline-block;margin-bottom:clamp(36px,7vw,80px)}
+.hero a.back:hover{text-decoration:underline}
+.kicker{font:600 13px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;margin:0 0 18px}
+h1{font:var(--hw) clamp(38px,6.4vw,84px)/.98 var(--h);letter-spacing:var(--hls);margin:0;max-width:16ch}
+.sub{font:500 clamp(18px,2vw,23px)/1.4 var(--b);margin:20px 0 0;max-width:44ch;opacity:.85}
+.lead{max-width:60ch;margin:26px 0 0;font-size:19px}
+.lead p{margin:0 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px;font:500 14px/1 var(--b)}
+.pill{display:inline-block;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:700}
+.meta .read{opacity:.7}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+@media (min-width:1100px){.wrap{grid-template-columns:240px minmax(0,720px);gap:72px}}
+nav.toc{padding-top:56px}
+nav.toc .t{font:600 12px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--dim);margin:0 0 14px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0 0 4px}
+nav.toc a{display:block;padding:6px 0 6px 12px;border-left:2px solid var(--line);color:var(--dim);text-decoration:none;font-size:14px;line-height:1.35}
+nav.toc a.on,nav.toc a:hover{color:var(--ink);border-color:var(--acc)}
+@media (min-width:1100px){nav.toc>div{position:sticky;top:32px}}
+@media (max-width:1099px){nav.toc{padding-top:36px}nav.toc a{border:0;padding:4px 0}}
+article{padding:28px 0 40px;min-width:0}
+article h2{font:var(--hw) clamp(26px,3vw,36px)/1.12 var(--h);letter-spacing:var(--hls);margin:64px 0 18px}
+article h2 .n{display:block;font:600 13px/1 "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--acc);margin-bottom:12px}
+article h3{font:700 20px/1.3 var(--b);margin:36px 0 10px}
+article p{margin:0 0 18px}
+article p>strong:first-child{font:700 13px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);display:inline-block;margin-right:6px;vertical-align:1px}
+article p>em:first-child{font-style:normal;font-weight:700}
+article ul{margin:0 0 22px;padding:0;list-style:none}
+article li{position:relative;padding-left:22px;margin:0 0 10px}
+article li:before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:2px;background:var(--acc)}
+article li>strong:first-child{color:var(--ink)}
+code{font:500 .86em/1 "JetBrains Mono",monospace;background:var(--line);padding:2px 6px;border-radius:4px}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.stack{margin-top:64px;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.stack h2{margin:0 0 8px;font-size:18px !important;font-family:var(--b) !important;font-weight:700}
+.stack p{margin:0 0 6px;color:var(--dim)}
+footer{max-width:1180px;margin:0 auto;padding:40px clamp(20px,5vw,48px) 80px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;border-top:1px solid var(--line)}
+footer a{font:700 16px/1.3 var(--b);text-decoration:none;color:var(--ink)}
+footer small{display:block;font:500 12px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-bottom:8px}
+article figure{margin:34px 0 38px}
+article figure .d{overflow-x:auto;padding:22px 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+article figure svg{display:block;width:100%;min-width:600px;height:auto}
+article figure img,article figure video{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+figcaption{font:400 15px/1.5 var(--b);color:var(--dim);margin-top:12px}
+figcaption b{color:var(--ink);font-weight:700}
+.drive{position:relative;aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;background:var(--ink);border:1px solid var(--line)}
+.drive iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.drive button{position:absolute;inset:0;width:100%;border:0;cursor:pointer;background:var(--acc);color:var(--bg);font:var(--hw) clamp(24px,4vw,42px)/1.1 var(--h);letter-spacing:var(--hls);text-align:left;padding:clamp(20px,5vw,44px);display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+.drive button i{width:0;height:0;border-left:30px solid currentColor;border-top:19px solid transparent;border-bottom:19px solid transparent}
+.drive button:focus-visible{outline:3px solid var(--acc2);outline-offset:-8px}
+.tw{overflow-x:auto;margin:0 0 26px}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
+th{font:600 12px/1.3 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);text-align:left}
+th,td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+pre{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;overflow-x:auto;margin:0 0 26px}
+pre code{background:none;padding:0;font-size:14px;line-height:1.65}
+blockquote{margin:38px 0;font:var(--hw) clamp(23px,2.8vw,31px)/1.25 var(--h);letter-spacing:var(--hls);color:var(--acc)}
+svg text{font-family:var(--b);fill:var(--ink)}svg .t{font-size:15px;font-weight:700}svg .s{font-size:12.5px;fill:var(--dim)}
+svg .l{font-size:12.5px;fill:var(--dim)}svg .n{font-size:13px;fill:var(--dim)}
+svg .b{fill:var(--bg);stroke:color-mix(in srgb,var(--ink) 34%,transparent);stroke-width:1.4}
+svg .model{stroke:var(--acc);stroke-width:2;stroke-dasharray:5 4}
+svg .gate{stroke:var(--acc);stroke-width:2.4;fill:color-mix(in srgb,var(--acc) 10%,var(--bg))}
+svg .human{fill:var(--ink);stroke:var(--ink)}svg text.on-human{fill:var(--bg)}
+svg .store{fill:color-mix(in srgb,var(--acc2) 20%,var(--bg));stroke:color-mix(in srgb,var(--acc2) 70%,var(--ink))}
+svg .lid{fill:none;stroke:color-mix(in srgb,var(--acc2) 70%,var(--ink));stroke-width:1.2}
+svg .bad{fill:none;stroke-dasharray:2 4}
+svg .a{fill:none;stroke:color-mix(in srgb,var(--ink) 70%,transparent);stroke-width:1.7}svg .soft{stroke-dasharray:3 5}
+svg .ah{fill:color-mix(in srgb,var(--ink) 75%,transparent)}
+svg .grid{stroke:var(--line);stroke-dasharray:3 4}svg .axis{stroke:var(--dim);fill:none}
+svg .area{fill:color-mix(in srgb,var(--acc) 12%,transparent)}svg .line{stroke:var(--acc);stroke-width:3.5;fill:none}
+svg .go{fill:var(--acc)}svg .rest{fill:color-mix(in srgb,var(--ink) 18%,var(--bg))}
+svg .storm{fill:color-mix(in srgb,var(--acc2) 30%,transparent)}
+svg .bar{fill:color-mix(in srgb,var(--ink) 22%,var(--bg))}svg .bar.lead{fill:var(--acc)}
+svg .kept{fill:var(--acc)}svg .undone{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:4 4}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font:400 13.5px/1.4 var(--b);color:var(--dim);margin:0 0 8px}
+.key i{display:inline-block;width:18px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px;border:2px solid var(--acc)}
+.key .m{border-style:dashed}.key .g{background:color-mix(in srgb,var(--acc) 16%,transparent)}.key .h{background:var(--ink);border-color:var(--ink)}.key .st{background:color-mix(in srgb,var(--acc2) 24%,transparent);border-color:var(--acc2)}
+@media (max-width:640px){body{font-size:17px}article figure .d{padding:16px 12px}article figure .d+figcaption:before{content:"Swipe the diagram →";display:block;font:600 12px/1 "JetBrains Mono",monospace;color:var(--acc);margin-bottom:10px}}
+
+:root{--bg:#f3ead8;--paper:#fbf6ec;--ink:#1d1712;--dim:#6b5f52;--line:#e2d5bd;--acc:#7a3cff;--acc2:#ffb04a;
+--h:"Bricolage Grotesque",system-ui,sans-serif;--b:"Bricolage Grotesque",system-ui,sans-serif;--hw:800;--hls:-.035em}
+.hero{background:#04061a;color:#f3ead8}.hero .kicker{color:#ffb04a}.hero .lead{color:rgba(243,234,216,.78)}
+.hero a.back{color:rgba(243,234,216,.7)}
+</style></head>
+<body><div id="bar"></div>
+<header class="hero">
+<a class="back" href="../?skip=1&go=metro" data-back>← Back to the roof</a>
+<p class="kicker">SDE intern</p>
+<h1>Auric AI</h1>
+<p class="sub">a QC pipeline where a bad label never reaches training</p>
+<div class="lead"><p>Auric AI builds computer-vision models on satellite imagery. I was an SDE intern from May to Jul 2026 and built the backend that moves imagery from purchase to annotation to a clean, checked training file. The work is confidential, so this page names the tools and not the client or the image providers.</p><p>The scale was not huge. The bar was. A wrongly labelled image does not crash anything. It quietly teaches a model the wrong thing, and nobody finds out until the model is wrong in the field. So the one job of this pipeline was: nothing badly annotated gets through. Reliability first, everything else second.</p></div>
+<div class="meta"><span class="read">4 min read</span></div>
+</header>
+<div class="wrap">
+<nav class="toc"><div><p class="t">On this page</p><ol><li><a href="#getting-the-imagery-in-without-ever-downloading-">Getting the imagery in without ever downloading it</a></li><li><a href="#making-the-files-fit-for-annotation">Making the files fit for annotation</a></li><li><a href="#auto-qc-rules-a-person-agreed-to">Auto QC: rules a person agreed to</a></li><li><a href="#review-then-the-same-rules-again">Review, then the same rules again</a></li></ol></div></nav>
+<article>
+<h2 id="getting-the-imagery-in-without-ever-downloading-"><span class="n">01</span>Getting the imagery in without ever downloading it</h2>
+<p><strong>Problem.</strong> The imagery is bought from commercial satellite providers as GeoTIFFs. These files are far too big to download to a laptop, open, fix and upload again. And a purchase can land at any time.</p>
+<p><strong>What I built.</strong> When a purchase is made, the file is streamed straight from the provider into Auric's own blob storage. No person touches it. From there a job picks it up for preparation. Everything runs on Indian cloud and bare-metal servers, not AWS, so this was also my first real time setting up private networks and VPCs myself.</p>
+<p><strong>The hard part.</strong> Learning how a GeoTIFF actually behaves. You can't just open one, you can't watch progress the normal way, and a transfer that stops halfway looks a lot like one that finished. So every stage checks that the whole file arrived and is readable before the next stage is allowed to start.</p>
+<p class="key"><span><i class="m"></i>a model is asked</span><span><i class="g"></i>code that can say no</span><span><i class="h"></i>a person</span><span><i class="st"></i>stored</span></p>
+<figure><div class="d" tabindex="0"><svg viewBox="0 0 720 140" role="img" aria-label="Imagery is streamed from the provider to storage, prepared, then sent to annotation; each step checks the file is whole"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><path d="M149,59.0 L197,59.0" class="a " marker-end="url(#ah)"/><path d="M336,59.0 L384,59.0" class="a " marker-end="url(#ah)"/><path d="M523,59.0 L571,59.0" class="a " marker-end="url(#ah)"/><rect x="10" y="24" width="139" height="70" rx="10" class="b store"/><path d="M10,33 h139" class="lid"/><text x="79.5" y="59.0" class="t on-store" text-anchor="middle">Provider</text><text x="79.5" y="76.0" class="s on-store" text-anchor="middle">huge GeoTIFFs</text><rect x="197" y="24" width="139" height="70" rx="10" class="b store"/><path d="M197,33 h139" class="lid"/><text x="266.5" y="59.0" class="t on-store" text-anchor="middle">Own storage</text><text x="266.5" y="76.0" class="s on-store" text-anchor="middle">streamed, no laptop</text><rect x="384" y="24" width="139" height="70" rx="10" class="b code"/><text x="453.5" y="56.0" class="t on-code" text-anchor="middle">Prepare</text><text x="453.5" y="73.0" class="s on-code" text-anchor="middle">3 bands, rescaled</text><rect x="571" y="24" width="139" height="70" rx="22" class="b human"/><text x="640.5" y="56.0" class="t on-human" text-anchor="middle">Annotation tool</text><text x="640.5" y="73.0" class="s on-human" text-anchor="middle">geography intact</text><text x="360" y="126" class="n" text-anchor="middle">No step starts until the one before it has proved the file is complete.</text></svg></div><figcaption><strong>Whole file or nothing.</strong> A half-finished transfer looks a lot like a finished one, so each step checks.</figcaption></figure>
+<p>Honestly, this was the part I knew least about going in.</p>
+<h2 id="making-the-files-fit-for-annotation"><span class="n">02</span>Making the files fit for annotation</h2>
+<p><strong>Problem.</strong> CVAT, the self-hosted annotation tool the team used, cannot take these files as they come. They have more bands than a screen shows, and their values are not on a scale a person can look at.</p>
+<p><strong>What I built.</strong> A preparation step in Rasterio: map the bands down to a 3-band image a person can read, rescale the values, and do the rest of the operations the files needed, without losing where each pixel sits on the ground. The prepared file is then uploaded to CVAT through its API as a task, ready for annotators.</p>
+<p><strong>Result.</strong> Annotators open a normal-looking image. The geography stays attached, so every box they draw can be traced back to the original file.</p>
+<h2 id="auto-qc-rules-a-person-agreed-to"><span class="n">03</span>Auto QC: rules a person agreed to</h2>
+<p><strong>Problem.</strong> Annotators are people. Labels go on the wrong class, a child label ends up under the wrong parent, a box is drawn where that class can't exist. Checking every task by hand does not scale, and a second person checking it is not a guarantee either.</p>
+<p><strong>What I built.</strong> I sat with the annotation team and wrote down, as hard-coded rules, what every class and label means: which label can go under which class, which parent each class has, what is allowed together and what isn't. A watcher, polling CVAT and listening for its webhooks, picks up a task the moment an annotator marks it done, pulls the annotations and runs every rule against them.</p>
+<p><strong>The hard part.</strong> Telling the annotator exactly what is wrong. "Failed QC" is useless. When a rule fails, the pipeline writes the issue back onto the image in CVAT: a box around the exact area, with the rule it broke. The annotator opens the task and sees where the problem is and why. Getting those boxes to land precisely on the right spot, every time, took longer than writing the rules.</p>
+<h2 id="review-then-the-same-rules-again"><span class="n">04</span>Review, then the same rules again</h2>
+<p><strong>Problem.</strong> Rules catch what rules can describe. Some mistakes need a human eye.</p>
+<p><strong>What I built.</strong> A task that passes auto QC goes to a review job, handed out round robin across the annotators, and never to the person who annotated it. The reviewer can flag anything. Whatever the reviewer changes goes back through auto QC before it can move on, so a fix can't introduce a new mistake.</p>
+<p>The loop is: annotate, auto QC, review by someone else, auto QC again.</p>
+<figure><div class="d" tabindex="0"><svg viewBox="0 0 720 290" role="img" aria-label="The quality loop: annotate, automatic checks, review by someone else, the same checks again, then training"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><path d="M150,75.0 L200,75.0" class="a " marker-end="url(#ah)"/><path d="M340,75.0 L390,75.0" class="a " marker-end="url(#ah)"/><path d="M530,75.0 L570,75.0" class="a " marker-end="url(#ah)"/><path d="M655.0,110 L655.0,190" class="a " marker-end="url(#ah)"/><path d="M270,110 V160 H80 V114" class="a" marker-end="url(#ah)"/><path d="M584,110 V226 H50 V114" class="a soft" marker-end="url(#ah)"/><rect x="10" y="40" width="140" height="70" rx="22" class="b human"/><text x="80.0" y="80.0" class="t on-human" text-anchor="middle">Annotate</text><rect x="200" y="40" width="140" height="70" rx="10" class="b gate"/><text x="270.0" y="72.0" class="t on-gate" text-anchor="middle">Auto QC</text><text x="270.0" y="89.0" class="s on-gate" text-anchor="middle">agreed rules</text><rect x="390" y="40" width="140" height="70" rx="22" class="b human"/><text x="460.0" y="72.0" class="t on-human" text-anchor="middle">Review</text><text x="460.0" y="89.0" class="s on-human" text-anchor="middle">never the same person</text><rect x="570" y="40" width="140" height="70" rx="10" class="b gate"/><text x="640.0" y="72.0" class="t on-gate" text-anchor="middle">Auto QC again</text><text x="640.0" y="89.0" class="s on-gate" text-anchor="middle">the same rules</text><rect x="600" y="190" width="110" height="70" rx="10" class="b store"/><path d="M600,199 h110" class="lid"/><text x="655.0" y="233.0" class="t on-store" text-anchor="middle">Training file</text><text x="365.0" y="67.0" class="l" text-anchor="middle">pass</text><text x="664.0" y="154.0" class="l" text-anchor="start">pass</text><text x="175" y="180" class="l" text-anchor="middle">fail: a box on the exact spot</text><text x="320" y="246" class="l" text-anchor="middle">fail: a fix can break something too</text></svg></div><figcaption><strong>There is no shortcut around the loop.</strong> The second check exists because the person fixing a mistake can make a new one.</figcaption></figure>
+<p>Only then is the annotation file written and stored in Auric's own cloud, where the computer-vision researchers pick it up for training. I didn't work on the models. I owned everything in front of them.</p>
+<p><strong>Result.</strong> A clean loop with no shortcut around it. As far as I know the pipeline is still how annotations get to training.</p>
+<section class="stack"><h2>Stack</h2><p>Python, Rasterio, GeoTIFF, CVAT (self-hosted) and its API, blob storage, cron jobs, polling and webhooks, MongoDB, Indian cloud and bare metal, VPCs.</p></section>
+</article>
+</div>
+<footer>
+<a href="../?skip=1&go=metro" data-back><small>Done reading</small>← Back to the roof</a>
+<a href="tealbox.html" data-work="tealbox" style="text-align:right"><small>Next</small>Tealbox Digital →</a>
+</footer>
+<script>
+const bar=document.getElementById('bar'),hs=[...document.querySelectorAll('article h2[id]')],ls=[...document.querySelectorAll('nav.toc a')];
+function on(){const h=document.documentElement;bar.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%';
+let cur=hs[0];for(const x of hs)if(x.getBoundingClientRect().top<140)cur=x;ls.forEach(a=>a.classList.toggle('on',cur&&a.hash==='#'+cur.id))}
+addEventListener('scroll',on,{passive:true});on();
+// Opened inside the roof: "back" closes the reader instead of loading the world again.
+if(window.parent!==window)document.querySelectorAll('a[data-back]').forEach(a=>{a.lastChild.textContent='← Back';a.onclick=e=>{e.preventDefault();parent.postMessage({work:'close'},location.origin)}});
+// Opened from the flat (no-3D) page: "back" returns there, scrolled where you were, instead of loading the 3D world.
+else{let r;try{r=new URL(document.referrer)}catch(_){}if(r&&r.origin===location.origin&&/\/lite(\.html)?$/.test(r.pathname))document.querySelectorAll('a[data-back]').forEach(a=>{a.href=r.href;a.lastChild.textContent='← Back to the flat page';a.onclick=e=>{if(history.length>1){e.preventDefault();history.back()}}})}
+document.querySelectorAll('.drive button').forEach(b=>b.onclick=()=>{b.parentNode.innerHTML=`<iframe src="https://drive.google.com/file/d/${b.dataset.id}/preview" allow="autoplay;fullscreen" allowfullscreen title="Demo video"></iframe>`});
+document.querySelectorAll('a[data-work]').forEach(a=>{if(window.parent!==window)a.onclick=e=>{e.preventDefault();parent.postMessage({work:a.dataset.work},location.origin)}});
+</script>
+</body></html>

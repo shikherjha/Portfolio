@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tealbox Digital · how I built it · Shikher Jha</title>
+<meta name="description" content="Tealbox is a digital marketing agency. It was my first job: Backend and Automation Engineer intern, May to Sep 2025. Everything the team did for its clients, they did by hand. I built the pipelines th">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.68 var(--b);-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+#bar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--acc);z-index:9}
+.hero{padding:28px clamp(20px,6vw,80px) clamp(44px,7vw,84px)}
+.hero a.back{font:600 14px/1 var(--b);text-decoration:none;display:inline-block;margin-bottom:clamp(36px,7vw,80px)}
+.hero a.back:hover{text-decoration:underline}
+.kicker{font:600 13px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;margin:0 0 18px}
+h1{font:var(--hw) clamp(38px,6.4vw,84px)/.98 var(--h);letter-spacing:var(--hls);margin:0;max-width:16ch}
+.sub{font:500 clamp(18px,2vw,23px)/1.4 var(--b);margin:20px 0 0;max-width:44ch;opacity:.85}
+.lead{max-width:60ch;margin:26px 0 0;font-size:19px}
+.lead p{margin:0 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px;font:500 14px/1 var(--b)}
+.pill{display:inline-block;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:700}
+.meta .read{opacity:.7}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+@media (min-width:1100px){.wrap{grid-template-columns:240px minmax(0,720px);gap:72px}}
+nav.toc{padding-top:56px}
+nav.toc .t{font:600 12px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--dim);margin:0 0 14px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0 0 4px}
+nav.toc a{display:block;padding:6px 0 6px 12px;border-left:2px solid var(--line);color:var(--dim);text-decoration:none;font-size:14px;line-height:1.35}
+nav.toc a.on,nav.toc a:hover{color:var(--ink);border-color:var(--acc)}
+@media (min-width:1100px){nav.toc>div{position:sticky;top:32px}}
+@media (max-width:1099px){nav.toc{padding-top:36px}nav.toc a{border:0;padding:4px 0}}
+article{padding:28px 0 40px;min-width:0}
+article h2{font:var(--hw) clamp(26px,3vw,36px)/1.12 var(--h);letter-spacing:var(--hls);margin:64px 0 18px}
+article h2 .n{display:block;font:600 13px/1 "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--acc);margin-bottom:12px}
+article h3{font:700 20px/1.3 var(--b);margin:36px 0 10px}
+article p{margin:0 0 18px}
+article p>strong:first-child{font:700 13px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);display:inline-block;margin-right:6px;vertical-align:1px}
+article p>em:first-child{font-style:normal;font-weight:700}
+article ul{margin:0 0 22px;padding:0;list-style:none}
+article li{position:relative;padding-left:22px;margin:0 0 10px}
+article li:before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:2px;background:var(--acc)}
+article li>strong:first-child{color:var(--ink)}
+code{font:500 .86em/1 "JetBrains Mono",monospace;background:var(--line);padding:2px 6px;border-radius:4px}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.stack{margin-top:64px;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.stack h2{margin:0 0 8px;font-size:18px !important;font-family:var(--b) !important;font-weight:700}
+.stack p{margin:0 0 6px;color:var(--dim)}
+footer{max-width:1180px;margin:0 auto;padding:40px clamp(20px,5vw,48px) 80px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;border-top:1px solid var(--line)}
+footer a{font:700 16px/1.3 var(--b);text-decoration:none;color:var(--ink)}
+footer small{display:block;font:500 12px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-bottom:8px}
+article figure{margin:34px 0 38px}
+article figure .d{overflow-x:auto;padding:22px 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+article figure svg{display:block;width:100%;min-width:600px;height:auto}
+article figure img,article figure video{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+figcaption{font:400 15px/1.5 var(--b);color:var(--dim);margin-top:12px}
+figcaption b{color:var(--ink);font-weight:700}
+.drive{position:relative;aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;background:var(--ink);border:1px solid var(--line)}
+.drive iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.drive button{position:absolute;inset:0;width:100%;border:0;cursor:pointer;background:var(--acc);color:var(--bg);font:var(--hw) clamp(24px,4vw,42px)/1.1 var(--h);letter-spacing:var(--hls);text-align:left;padding:clamp(20px,5vw,44px);display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+.drive button i{width:0;height:0;border-left:30px solid currentColor;border-top:19px solid transparent;border-bottom:19px solid transparent}
+.drive button:focus-visible{outline:3px solid var(--acc2);outline-offset:-8px}
+.tw{overflow-x:auto;margin:0 0 26px}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
+th{font:600 12px/1.3 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);text-align:left}
+th,td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+pre{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;overflow-x:auto;margin:0 0 26px}
+pre code{background:none;padding:0;font-size:14px;line-height:1.65}
+blockquote{margin:38px 0;font:var(--hw) clamp(23px,2.8vw,31px)/1.25 var(--h);letter-spacing:var(--hls);color:var(--acc)}
+svg text{font-family:var(--b);fill:var(--ink)}svg .t{font-size:15px;font-weight:700}svg .s{font-size:12.5px;fill:var(--dim)}
+svg .l{font-size:12.5px;fill:var(--dim)}svg .n{font-size:13px;fill:var(--dim)}
+svg .b{fill:var(--bg);stroke:color-mix(in srgb,var(--ink) 34%,transparent);stroke-width:1.4}
+svg .model{stroke:var(--acc);stroke-width:2;stroke-dasharray:5 4}
+svg .gate{stroke:var(--acc);stroke-width:2.4;fill:color-mix(in srgb,var(--acc) 10%,var(--bg))}
+svg .human{fill:var(--ink);stroke:var(--ink)}svg text.on-human{fill:var(--bg)}
+svg .store{fill:color-mix(in srgb,var(--acc2) 20%,var(--bg));stroke:color-mix(in srgb,var(--acc2) 70%,var(--ink))}
+svg .lid{fill:none;stroke:color-mix(in srgb,var(--acc2) 70%,var(--ink));stroke-width:1.2}
+svg .bad{fill:none;stroke-dasharray:2 4}
+svg .a{fill:none;stroke:color-mix(in srgb,var(--ink) 70%,transparent);stroke-width:1.7}svg .soft{stroke-dasharray:3 5}
+svg .ah{fill:color-mix(in srgb,var(--ink) 75%,transparent)}
+svg .grid{stroke:var(--line);stroke-dasharray:3 4}svg .axis{stroke:var(--dim);fill:none}
+svg .area{fill:color-mix(in srgb,var(--acc) 12%,transparent)}svg .line{stroke:var(--acc);stroke-width:3.5;fill:none}
+svg .go{fill:var(--acc)}svg .rest{fill:color-mix(in srgb,var(--ink) 18%,var(--bg))}
+svg .storm{fill:color-mix(in srgb,var(--acc2) 30%,transparent)}
+svg .bar{fill:color-mix(in srgb,var(--ink) 22%,var(--bg))}svg .bar.lead{fill:var(--acc)}
+svg .kept{fill:var(--acc)}svg .undone{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:4 4}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font:400 13.5px/1.4 var(--b);color:var(--dim);margin:0 0 8px}
+.key i{display:inline-block;width:18px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px;border:2px solid var(--acc)}
+.key .m{border-style:dashed}.key .g{background:color-mix(in srgb,var(--acc) 16%,transparent)}.key .h{background:var(--ink);border-color:var(--ink)}.key .st{background:color-mix(in srgb,var(--acc2) 24%,transparent);border-color:var(--acc2)}
+@media (max-width:640px){body{font-size:17px}article figure .d{padding:16px 12px}article figure .d+figcaption:before{content:"Swipe the diagram →";display:block;font:600 12px/1 "JetBrains Mono",monospace;color:var(--acc);margin-bottom:10px}}
+
+:root{--bg:#f3ead8;--paper:#fbf6ec;--ink:#1d1712;--dim:#6b5f52;--line:#e2d5bd;--acc:#7a3cff;--acc2:#ffb04a;
+--h:"Bricolage Grotesque",system-ui,sans-serif;--b:"Bricolage Grotesque",system-ui,sans-serif;--hw:800;--hls:-.035em}
+.hero{background:#04061a;color:#f3ead8}.hero .kicker{color:#ffb04a}.hero .lead{color:rgba(243,234,216,.78)}
+.hero a.back{color:rgba(243,234,216,.7)}
+</style></head>
+<body><div id="bar"></div>
+<header class="hero">
+<a class="back" href="../?skip=1&go=metro" data-back>← Back to the roof</a>
+<p class="kicker">first job</p>
+<h1>Tealbox Digital</h1>
+<p class="sub">AI agents that live in Slack</p>
+<div class="lead"><p>Tealbox is a digital marketing agency. It was my first job: Backend and Automation Engineer intern, May to Sep 2025. Everything the team did for its clients, they did by hand. I built the pipelines that took most of that away, and they still run them.</p><p>Every tool sat where the team already worked: Slack. You fill in a Slack form, the work happens behind it, the answer comes back in the channel. Orchestration in n8n, the harder logic in custom LangGraph code, deployed on Railway. The result: manual toil down by 90%, analyst effort down by 80%.</p></div>
+<div class="meta"><span class="read">4 min read</span></div>
+</header>
+<div class="wrap">
+<nav class="toc"><div><p class="t">On this page</p><ol><li><a href="#competitor-funnel-analysis-from-one-slack-form">Competitor funnel analysis, from one Slack form</a></li><li><a href="#the-morning-kpi-brief-with-memory">The morning KPI brief, with memory</a></li><li><a href="#ad-copy-that-knows-what-worked-before">Ad copy that knows what worked before</a></li><li><a href="#judging-the-ads-that-are-already-running">Judging the ads that are already running</a></li><li><a href="#what-i-took-from-it">What I took from it</a></li></ol></div></nav>
+<article>
+<h2 id="competitor-funnel-analysis-from-one-slack-form"><span class="n">01</span>Competitor funnel analysis, from one Slack form</h2>
+<p><strong>Problem.</strong> Every new client meant an analyst spending days on the same question: who are this client's competitors, what funnels do they run, and what is the client missing?</p>
+<p><strong>What I built.</strong> A Slack form where someone enters the client's site. Behind it, a LangGraph agent searches several sources to find the competitors, and sorts them into kinds: the big market players, the regional ones, the early ones. Crawling agents (Firecrawl, plus my own) then walk each competitor's site and map their funnel: landing pages, offers, the path to signing up or buying. The agent compares every funnel with the client's and writes a PDF report: what each competitor does, what the client doesn't, and where the opening is. The PDF lands in the Slack channel the client is in.</p>
+<p><strong>The hard part.</strong> Every site is built differently, and a funnel is not something a page tells you. It has to be followed. Keeping the crawl reliable and the comparison honest, so the report says what the sites actually do and not what a model guessed, was most of the work.</p>
+<h2 id="the-morning-kpi-brief-with-memory"><span class="n">02</span>The morning KPI brief, with memory</h2>
+<p><strong>Problem.</strong> Before the daily meeting, someone had to open every client's Looker Studio dashboard, read the numbers, and work out who was doing well and who wasn't. Every client, every day. It was taking hours, right before the meeting.</p>
+<p><strong>What I built.</strong> A cron job in n8n that does it before anyone is awake. Playwright opens each client's reports, takes screenshots and pulls the KPIs. An agent summarises each client and posts the brief to Slack before the meeting. It also checks each client against what was promised: a retrieval index over the agreements with each client says what is supposed to be measured and what good looks like, and the brief nudges where a client is falling short.</p>
+<p><strong>The hard part.</strong> A number means nothing without last week. So I built a rolling memory: how each client did last week, the week before, what was flagged and whether it changed. The brief says "down again, third week" instead of just "down".</p>
+<p class="key"><span><i class="m"></i>a model is asked</span><span><i class="g"></i>code that can say no</span><span><i class="h"></i>a person</span><span><i class="st"></i>stored</span></p>
+<figure><div class="d" tabindex="0"><svg viewBox="0 0 720 250" role="img" aria-label="The morning brief: read each dashboard, compare with what was promised and with last week, post to Slack"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><path d="M150,115.0 L290,115.0" class="a " marker-end="url(#ah)"/><path d="M440,115.0 L570,115.0" class="a " marker-end="url(#ah)"/><path d="M255.0,190 V170.0 H335.0 V150" class="a " marker-end="url(#ah)"/><path d="M475.0,190 V170.0 H395.0 V150" class="a " marker-end="url(#ah)"/><path d="M365,80 V30 H640 V76" class="a soft" marker-end="url(#ah)"/><rect x="10" y="80" width="140" height="70" rx="10" class="b code"/><text x="80.0" y="112.0" class="t on-code" text-anchor="middle">Every dashboard</text><text x="80.0" y="129.0" class="s on-code" text-anchor="middle">before anyone wakes</text><rect x="290" y="80" width="150" height="70" rx="10" class="b model"/><text x="365.0" y="112.0" class="t on-model" text-anchor="middle">Agent</text><text x="365.0" y="129.0" class="s on-model" text-anchor="middle">one client at a time</text><rect x="570" y="80" width="140" height="70" rx="22" class="b human"/><text x="640.0" y="112.0" class="t on-human" text-anchor="middle">Slack</text><text x="640.0" y="129.0" class="s on-human" text-anchor="middle">before the meeting</text><rect x="170" y="190" width="170" height="50" rx="10" class="b store"/><path d="M170,199 h170" class="lid"/><text x="255.0" y="223.0" class="t on-store" text-anchor="middle">What was promised</text><rect x="390" y="190" width="170" height="50" rx="10" class="b store"/><path d="M390,199 h170" class="lid"/><text x="475.0" y="223.0" class="t on-store" text-anchor="middle">The weeks before</text><text x="220.0" y="107.0" class="l" text-anchor="middle">KPIs</text><text x="502" y="22" class="l" text-anchor="middle">“down again, third week”</text></svg></div><figcaption><strong>A number needs a past and a promise.</strong> Last week says whether it moved. The agreement says whether it matters.</figcaption></figure>
+<p>This was the first memory engine I ever built. I built a bigger one later at Samora.</p>
+<h2 id="ad-copy-that-knows-what-worked-before"><span class="n">03</span>Ad copy that knows what worked before</h2>
+<p><strong>Problem.</strong> Writing captions for ad creatives, many times a week, for many clients. A generic AI caption writer is easy to build and useless: it doesn't know the brand and it doesn't know what has worked.</p>
+<p><strong>What I built.</strong> Upload a creative in a Slack form and get captions back. They are written from the image itself and from each client's documents and past campaigns: what ran before, how it performed, which lines did best. Someone can ask for a change ("make it funnier", "shorter") right there in Slack, and it rewrites.</p>
+<h2 id="judging-the-ads-that-are-already-running"><span class="n">04</span>Judging the ads that are already running</h2>
+<p><strong>Problem.</strong> The team needed to know whether each client's running Meta ads matched the brand rules, the agreement and what performs. Again, by hand, ad by ad.</p>
+<p><strong>What I built.</strong> A review pipeline that checks every running creative against the same retrieval index and a set of rules, together with its Meta performance. Videos, carousels and single images each get their own path: a video is broken into frames, a carousel is read card by card. Each ad comes back with what fits, what doesn't and why.</p>
+<p><strong>The hard part.</strong> Cost and speed. Video is expensive if you send every frame to a model. Much of the work was picking only the frames that matter and the cheapest path for each format, without losing the reliability the team needed to trust the verdict.</p>
+<h2 id="what-i-took-from-it"><span class="n">05</span>What I took from it</h2>
+<p>This is where I learned the stuff I've used since: agents need hard checks around them, memory makes an agent useful, and the right home for a tool is wherever people already work.</p>
+<section class="stack"><h2>Stack</h2><p>Python, FastAPI, PostgreSQL, Redis, Docker, n8n, LangGraph, LLM agents, Playwright, Firecrawl, vector retrieval, Slack, Looker Studio, Meta ads, Railway, GCP.</p></section>
+</article>
+</div>
+<footer>
+<a href="../?skip=1&go=metro" data-back><small>Done reading</small>← Back to the roof</a>
+<a href="samora.html" data-work="samora" style="text-align:right"><small>Next</small>Samora AI (YC W26) →</a>
+</footer>
+<script>
+const bar=document.getElementById('bar'),hs=[...document.querySelectorAll('article h2[id]')],ls=[...document.querySelectorAll('nav.toc a')];
+function on(){const h=document.documentElement;bar.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%';
+let cur=hs[0];for(const x of hs)if(x.getBoundingClientRect().top<140)cur=x;ls.forEach(a=>a.classList.toggle('on',cur&&a.hash==='#'+cur.id))}
+addEventListener('scroll',on,{passive:true});on();
+// Opened inside the roof: "back" closes the reader instead of loading the world again.
+if(window.parent!==window)document.querySelectorAll('a[data-back]').forEach(a=>{a.lastChild.textContent='← Back';a.onclick=e=>{e.preventDefault();parent.postMessage({work:'close'},location.origin)}});
+// Opened from the flat (no-3D) page: "back" returns there, scrolled where you were, instead of loading the 3D world.
+else{let r;try{r=new URL(document.referrer)}catch(_){}if(r&&r.origin===location.origin&&/\/lite(\.html)?$/.test(r.pathname))document.querySelectorAll('a[data-back]').forEach(a=>{a.href=r.href;a.lastChild.textContent='← Back to the flat page';a.onclick=e=>{if(history.length>1){e.preventDefault();history.back()}}})}
+document.querySelectorAll('.drive button').forEach(b=>b.onclick=()=>{b.parentNode.innerHTML=`<iframe src="https://drive.google.com/file/d/${b.dataset.id}/preview" allow="autoplay;fullscreen" allowfullscreen title="Demo video"></iframe>`});
+document.querySelectorAll('a[data-work]').forEach(a=>{if(window.parent!==window)a.onclick=e=>{e.preventDefault();parent.postMessage({work:a.dataset.work},location.origin)}});
+</script>
+</body></html>

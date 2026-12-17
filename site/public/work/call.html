@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtual me · how I built it · Shikher Jha</title>
+<meta name="description" content="Most founders decide whether they like someone in a first call. I can&#x27;t take that call with everyone who opens my site. So I built a version of me that can: you press a button, talk, and it answers in">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.68 var(--b);-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+#bar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--acc);z-index:9}
+.hero{padding:28px clamp(20px,6vw,80px) clamp(44px,7vw,84px)}
+.hero a.back{font:600 14px/1 var(--b);text-decoration:none;display:inline-block;margin-bottom:clamp(36px,7vw,80px)}
+.hero a.back:hover{text-decoration:underline}
+.kicker{font:600 13px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;margin:0 0 18px}
+h1{font:var(--hw) clamp(38px,6.4vw,84px)/.98 var(--h);letter-spacing:var(--hls);margin:0;max-width:16ch}
+.sub{font:500 clamp(18px,2vw,23px)/1.4 var(--b);margin:20px 0 0;max-width:44ch;opacity:.85}
+.lead{max-width:60ch;margin:26px 0 0;font-size:19px}
+.lead p{margin:0 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px;font:500 14px/1 var(--b)}
+.pill{display:inline-block;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:700}
+.meta .read{opacity:.7}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+@media (min-width:1100px){.wrap{grid-template-columns:240px minmax(0,720px);gap:72px}}
+nav.toc{padding-top:56px}
+nav.toc .t{font:600 12px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--dim);margin:0 0 14px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0 0 4px}
+nav.toc a{display:block;padding:6px 0 6px 12px;border-left:2px solid var(--line);color:var(--dim);text-decoration:none;font-size:14px;line-height:1.35}
+nav.toc a.on,nav.toc a:hover{color:var(--ink);border-color:var(--acc)}
+@media (min-width:1100px){nav.toc>div{position:sticky;top:32px}}
+@media (max-width:1099px){nav.toc{padding-top:36px}nav.toc a{border:0;padding:4px 0}}
+article{padding:28px 0 40px;min-width:0}
+article h2{font:var(--hw) clamp(26px,3vw,36px)/1.12 var(--h);letter-spacing:var(--hls);margin:64px 0 18px}
+article h2 .n{display:block;font:600 13px/1 "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--acc);margin-bottom:12px}
+article h3{font:700 20px/1.3 var(--b);margin:36px 0 10px}
+article p{margin:0 0 18px}
+article p>strong:first-child{font:700 13px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);display:inline-block;margin-right:6px;vertical-align:1px}
+article p>em:first-child{font-style:normal;font-weight:700}
+article ul{margin:0 0 22px;padding:0;list-style:none}
+article li{position:relative;padding-left:22px;margin:0 0 10px}
+article li:before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:2px;background:var(--acc)}
+article li>strong:first-child{color:var(--ink)}
+code{font:500 .86em/1 "JetBrains Mono",monospace;background:var(--line);padding:2px 6px;border-radius:4px}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.stack{margin-top:64px;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.stack h2{margin:0 0 8px;font-size:18px !important;font-family:var(--b) !important;font-weight:700}
+.stack p{margin:0 0 6px;color:var(--dim)}
+footer{max-width:1180px;margin:0 auto;padding:40px clamp(20px,5vw,48px) 80px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;border-top:1px solid var(--line)}
+footer a{font:700 16px/1.3 var(--b);text-decoration:none;color:var(--ink)}
+footer small{display:block;font:500 12px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-bottom:8px}
+article figure{margin:34px 0 38px}
+article figure .d{overflow-x:auto;padding:22px 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+article figure svg{display:block;width:100%;min-width:600px;height:auto}
+article figure img,article figure video{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+figcaption{font:400 15px/1.5 var(--b);color:var(--dim);margin-top:12px}
+figcaption b{color:var(--ink);font-weight:700}
+.drive{position:relative;aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;background:var(--ink);border:1px solid var(--line)}
+.drive iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.drive button{position:absolute;inset:0;width:100%;border:0;cursor:pointer;background:var(--acc);color:var(--bg);font:var(--hw) clamp(24px,4vw,42px)/1.1 var(--h);letter-spacing:var(--hls);text-align:left;padding:clamp(20px,5vw,44px);display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+.drive button i{width:0;height:0;border-left:30px solid currentColor;border-top:19px solid transparent;border-bottom:19px solid transparent}
+.drive button:focus-visible{outline:3px solid var(--acc2);outline-offset:-8px}
+.tw{overflow-x:auto;margin:0 0 26px}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
+th{font:600 12px/1.3 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);text-align:left}
+th,td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+pre{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;overflow-x:auto;margin:0 0 26px}
+pre code{background:none;padding:0;font-size:14px;line-height:1.65}
+blockquote{margin:38px 0;font:var(--hw) clamp(23px,2.8vw,31px)/1.25 var(--h);letter-spacing:var(--hls);color:var(--acc)}
+svg text{font-family:var(--b);fill:var(--ink)}svg .t{font-size:15px;font-weight:700}svg .s{font-size:12.5px;fill:var(--dim)}
+svg .l{font-size:12.5px;fill:var(--dim)}svg .n{font-size:13px;fill:var(--dim)}
+svg .b{fill:var(--bg);stroke:color-mix(in srgb,var(--ink) 34%,transparent);stroke-width:1.4}
+svg .model{stroke:var(--acc);stroke-width:2;stroke-dasharray:5 4}
+svg .gate{stroke:var(--acc);stroke-width:2.4;fill:color-mix(in srgb,var(--acc) 10%,var(--bg))}
+svg .human{fill:var(--ink);stroke:var(--ink)}svg text.on-human{fill:var(--bg)}
+svg .store{fill:color-mix(in srgb,var(--acc2) 20%,var(--bg));stroke:color-mix(in srgb,var(--acc2) 70%,var(--ink))}
+svg .lid{fill:none;stroke:color-mix(in srgb,var(--acc2) 70%,var(--ink));stroke-width:1.2}
+svg .bad{fill:none;stroke-dasharray:2 4}
+svg .a{fill:none;stroke:color-mix(in srgb,var(--ink) 70%,transparent);stroke-width:1.7}svg .soft{stroke-dasharray:3 5}
+svg .ah{fill:color-mix(in srgb,var(--ink) 75%,transparent)}
+svg .grid{stroke:var(--line);stroke-dasharray:3 4}svg .axis{stroke:var(--dim);fill:none}
+svg .area{fill:color-mix(in srgb,var(--acc) 12%,transparent)}svg .line{stroke:var(--acc);stroke-width:3.5;fill:none}
+svg .go{fill:var(--acc)}svg .rest{fill:color-mix(in srgb,var(--ink) 18%,var(--bg))}
+svg .storm{fill:color-mix(in srgb,var(--acc2) 30%,transparent)}
+svg .bar{fill:color-mix(in srgb,var(--ink) 22%,var(--bg))}svg .bar.lead{fill:var(--acc)}
+svg .kept{fill:var(--acc)}svg .undone{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:4 4}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font:400 13.5px/1.4 var(--b);color:var(--dim);margin:0 0 8px}
+.key i{display:inline-block;width:18px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px;border:2px solid var(--acc)}
+.key .m{border-style:dashed}.key .g{background:color-mix(in srgb,var(--acc) 16%,transparent)}.key .h{background:var(--ink);border-color:var(--ink)}.key .st{background:color-mix(in srgb,var(--acc2) 24%,transparent);border-color:var(--acc2)}
+@media (max-width:640px){body{font-size:17px}article figure .d{padding:16px 12px}article figure .d+figcaption:before{content:"Swipe the diagram →";display:block;font:600 12px/1 "JetBrains Mono",monospace;color:var(--acc);margin-bottom:10px}}
+
+:root{--bg:#fdeedd;--paper:#fff8ee;--ink:#2a0d1a;--dim:#7a5560;--line:#f0d3c2;--acc:#c22a6b;--acc2:#f2a128;
+--h:"Baloo 2",system-ui,sans-serif;--b:"Bricolage Grotesque",system-ui,sans-serif;--hw:800;--hls:-.03em}
+.hero{position:relative;background:#ee5f9c;color:#2a0d1a}.hero:after{content:"";position:absolute;right:8vw;top:50%;width:min(28vw,360px);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:url(../m/board/face.webp) center/cover;border:10px solid #fdeedd}.hero .kicker{color:#2a0d1a}.hero .lead,.hero .sub{color:#2a0d1a;max-width:34em}.hero a.back{color:#2a0d1a}
+@media(max-width:900px){.hero:after{display:none}}
+</style></head>
+<body><div id="bar"></div>
+<header class="hero">
+<a class="back" href="../?skip=1&go=metro" data-back>← Back to the roof</a>
+<p class="kicker">an AI with my voice and my memory</p>
+<h1>Virtual me</h1>
+<p class="sub">how the call works</p>
+<div class="lead"><p>Most founders decide whether they like someone in a first call. I can't take that call with everyone who opens my site. So I built a version of me that can: you press a button, talk, and it answers in my voice, from my memory.</p><p>The voice was the easy part. Getting it to answer before you wonder if the line dropped, and to not make up things about me, took much longer.</p></div>
+<div class="meta"><span class="read">4 min read</span></div>
+</header>
+<div class="wrap">
+<nav class="toc"><div><p class="t">On this page</p><ol><li><a href="#one-turn-from-your-last-word-to-its-first">One turn, from your last word to its first</a></li><li><a href="#two-brains-because-one-was-too-slow">Two brains, because one was too slow</a></li><li><a href="#a-memory-made-of-cards">A memory made of cards</a></li><li><a href="#things-it-won-t-say">Things it won't say</a></li><li><a href="#sounding-like-me">Sounding like me</a></li><li><a href="#on-the-page">On the page</a></li><li><a href="#what-keeps-it-from-running-away">What keeps it from running away</a></li><li><a href="#what-it-can-t-do-yet">What it can't do yet</a></li></ol></div></nav>
+<article>
+<h2 id="one-turn-from-your-last-word-to-its-first"><span class="n">01</span>One turn, from your last word to its first</h2>
+<p class="key"><span><i class="m"></i>a model is asked</span><span><i class="g"></i>code that can say no</span><span><i class="h"></i>a person</span><span><i class="st"></i>stored</span></p>
+<figure><div class="d" tabindex="0"><svg viewBox="0 0 720 330" role="img" aria-label="One turn: your browser, the room, then hearing, deciding the turn is over, thinking, and the voice back to you"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><path d="M170,67.0 L285,67.0" class="a " marker-end="url(#ah)"/><path d="M435,67.0 L550,67.0" class="a " marker-end="url(#ah)"/><path d="M322.5,104 V152.0 H95.0 V200" class="a " marker-end="url(#ah)"/><path d="M170,240.0 L200,240.0" class="a " marker-end="url(#ah)"/><path d="M350,240.0 L380,240.0" class="a " marker-end="url(#ah)"/><path d="M530,240.0 L560,240.0" class="a " marker-end="url(#ah)"/><path d="M630.0,200 V152.0 H397.5 V104" class="a " marker-end="url(#ah)"/><rect x="20" y="30" width="150" height="74" rx="22" class="b human"/><text x="95.0" y="64.0" class="t on-human" text-anchor="middle">You</text><text x="95.0" y="81.0" class="s on-human" text-anchor="middle">a browser tab</text><rect x="285" y="30" width="150" height="74" rx="10" class="b code"/><text x="360.0" y="64.0" class="t on-code" text-anchor="middle">Room</text><text x="360.0" y="81.0" class="s on-code" text-anchor="middle">LiveKit · WebRTC</text><rect x="550" y="30" width="150" height="74" rx="10" class="b gate"/><text x="625.0" y="64.0" class="t on-gate" text-anchor="middle">Small server</text><text x="625.0" y="81.0" class="s on-gate" text-anchor="middle">pass, limits</text><rect x="20" y="200" width="150" height="80" rx="10" class="b model"/><text x="95.0" y="237.0" class="t on-model" text-anchor="middle">Hears</text><text x="95.0" y="254.0" class="s on-model" text-anchor="middle">speech to text</text><rect x="200" y="200" width="150" height="80" rx="10" class="b gate"/><text x="275.0" y="237.0" class="t on-gate" text-anchor="middle">Finished?</text><text x="275.0" y="254.0" class="s on-gate" text-anchor="middle">0.35 s of silence</text><rect x="380" y="200" width="150" height="80" rx="10" class="b model"/><text x="455.0" y="237.0" class="t on-model" text-anchor="middle">Thinks</text><text x="455.0" y="254.0" class="s on-model" text-anchor="middle">two brains</text><rect x="560" y="200" width="140" height="80" rx="10" class="b model"/><text x="630.0" y="237.0" class="t on-model" text-anchor="middle">Speaks</text><text x="630.0" y="254.0" class="s on-model" text-anchor="middle">my cloned voice</text><text x="227.5" y="59.0" class="l" text-anchor="middle">audio</text><text x="492.5" y="59.0" class="l" text-anchor="middle">who&#x27;s asking?</text><text x="360" y="316" class="n" text-anchor="middle">The answer is being prepared while it waits to be sure you&#x27;re done.</text></svg></div><figcaption><strong>One turn.</strong> Your browser talks to a room. Everything else happens in a small worker behind it.</figcaption></figure>
+<p>Your browser asks a small server for a pass. The pass works for two minutes, for one room. Then audio goes both ways over WebRTC, and the worker listens, thinks and speaks.</p>
+<p>The worker decides you're done after 0.35 seconds of silence, and holds the turn a little longer in case you were only taking a breath. It doesn't wait idle, though. It starts preparing the answer the moment you pause. If you carry on, that draft goes in the bin.</p>
+<p>After each answer the page shows how long you really waited, measured in your own browser. If it's slow, you'll see it.</p>
+<h2 id="two-brains-because-one-was-too-slow"><span class="n">02</span>Two brains, because one was too slow</h2>
+<p><strong>Problem.</strong> The model I trust to answer well takes a moment to start. On a call a moment is a long time. The fast model starts almost at once, but left alone it makes things up.</p>
+<p><strong>The idea.</strong> Use both. The fast one says only the opening sentence. Claude writes the rest while that sentence is being spoken.</p>
+<figure><div class="d" tabindex="0"><svg viewBox="0 0 720 330" role="img" aria-label="A fast model writes the opening sentence, which is checked against the facts, while Claude writes the rest at the same time"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><path d="M140,144.5 H167.5 V65.0 H195" class="a " marker-end="url(#ah)"/><path d="M140,165.5 H167.5 V245.0 H195" class="a " marker-end="url(#ah)"/><path d="M355,65.0 L410,65.0" class="a " marker-end="url(#ah)"/><path d="M440,100 V228 H359" class="a soft" marker-end="url(#ah)"/><path d="M540,65 H650 V116" class="a" marker-end="url(#ah)"/><path d="M355,252 H650 V194" class="a" marker-end="url(#ah)"/><rect x="10" y="120" width="130" height="70" rx="22" class="b human"/><text x="75.0" y="160.0" class="t on-human" text-anchor="middle">Your question</text><rect x="195" y="30" width="160" height="70" rx="10" class="b model"/><text x="275.0" y="62.0" class="t on-model" text-anchor="middle">Fast model</text><text x="275.0" y="79.0" class="s on-model" text-anchor="middle">opening sentence</text><rect x="195" y="210" width="160" height="70" rx="10" class="b model"/><text x="275.0" y="242.0" class="t on-model" text-anchor="middle">Claude</text><text x="275.0" y="259.0" class="s on-model" text-anchor="middle">the real answer</text><rect x="410" y="30" width="130" height="70" rx="10" class="b gate"/><text x="475.0" y="62.0" class="t on-gate" text-anchor="middle">True?</text><text x="475.0" y="79.0" class="s on-gate" text-anchor="middle">yes or no</text><rect x="590" y="120" width="120" height="70" rx="10" class="b code"/><text x="650.0" y="152.0" class="t on-code" text-anchor="middle">Voice</text><text x="650.0" y="169.0" class="s on-code" text-anchor="middle">spoken in order</text><text x="595" y="56" class="l" text-anchor="middle">yes</text><text x="450" y="168" class="l" text-anchor="start">no: Claude opens</text><text x="360" y="316" class="n" text-anchor="middle">Both start at the same moment, so a thrown-away opening costs no time.</text></svg></div><figcaption><strong>Both start together.</strong> If the opening fails the check, Claude's own first sentence goes out instead, and no time was lost.</figcaption></figure>
+<p><strong>The hard part.</strong> The opening sentence is also the easiest place to lie. So before it is spoken, another small model gets one question: is everything in this sentence supported by the facts? Yes or no. A no throws it away. Claude was already running, so a rejected opening costs nothing.</p>
+<p>Asking "is this whole answer good?" didn't work. Good and bad answers came back with the same score. One narrow question about one sentence did.</p>
+<blockquote>The fast one talks first. It just has to get past a bouncer.</blockquote>
+<h2 id="a-memory-made-of-cards"><span class="n">03</span>A memory made of cards</h2>
+<p>It knows me from cards. One card is one memory: what happened, who it's about, when, and the kind of question that should bring it back. I talked, and that became the cards.</p>
+<figure><div class="d" tabindex="0"><svg viewBox="0 0 720 300" role="img" aria-label="A question goes through a local word search over the cards, a model picks the one that fits, and only that card reaches the answer. Private cards are never loaded"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><path d="M130,105.0 L170,105.0" class="a " marker-end="url(#ah)"/><path d="M310,105.0 L350,105.0" class="a " marker-end="url(#ah)"/><path d="M500,105.0 L545,105.0" class="a " marker-end="url(#ah)"/><path d="M240.0,205 L240.0,150" class="a " marker-end="url(#ah)"/><rect x="10" y="70" width="120" height="70" rx="22" class="b human"/><text x="70.0" y="110.0" class="t on-human" text-anchor="middle">“Why Signal?”</text><rect x="170" y="60" width="140" height="90" rx="10" class="b code"/><text x="240.0" y="94.0" class="t on-code" text-anchor="middle">Word search</text><text x="240.0" y="111.0" class="s on-code" text-anchor="middle">on the machine</text><text x="240.0" y="128.0" class="s on-code" text-anchor="middle">under 1 ms</text><rect x="350" y="60" width="150" height="90" rx="10" class="b model"/><text x="425.0" y="102.0" class="t on-model" text-anchor="middle">Which one fits?</text><text x="425.0" y="119.0" class="s on-model" text-anchor="middle">one small question</text><rect x="545" y="60" width="160" height="90" rx="10" class="b model"/><text x="625.0" y="94.0" class="t on-model" text-anchor="middle">The answer</text><text x="625.0" y="111.0" class="s on-model" text-anchor="middle">with that card</text><text x="625.0" y="128.0" class="s on-model" text-anchor="middle">in front of it</text><rect x="170" y="205" width="140" height="66" rx="10" class="b store"/><path d="M170,214 h140" class="lid"/><text x="240.0" y="238.0" class="t on-store" text-anchor="middle">Public cards</text><text x="240.0" y="255.0" class="s on-store" text-anchor="middle">one memory each</text><rect x="350" y="205" width="150" height="66" rx="10" class="b bad"/><text x="425.0" y="235.0" class="t on-bad" text-anchor="middle">Private cards</text><text x="425.0" y="252.0" class="s on-bad" text-anchor="middle">never opened</text><text x="330.0" y="97.0" class="l" text-anchor="middle">a few</text><text x="522.5" y="97.0" class="l" text-anchor="middle">one</text></svg></div><figcaption><strong>Finding the right memory.</strong> The search is plain code on the same machine. A model is only asked which of the few results fits.</figcaption></figure>
+<p><strong>Problem.</strong> Vector search is the usual answer. It adds a trip over the network in every turn, and it likes cards that sound similar over cards that answer the question.</p>
+<p><strong>The idea.</strong> The deck is small enough to keep in memory, so a plain word search runs on the spot, in under a millisecond. Then a small model picks the card that answers what you asked. For questions about my work, it skips the search and reads the whole page.</p>
+<h2 id="things-it-won-t-say"><span class="n">04</span>Things it won't say</h2>
+<p>There are parts of my life I don't want a stranger to hear. A prompt that says "don't talk about this" isn't enough. Someone will ask nicely.</p>
+<ul><li><strong>It can't leak what it never read.</strong> Private cards live in a separate folder, and the public call doesn't load it.</li><li><strong>Every sentence is checked on the way out.</strong> If one gets too close, it's dropped before the voice gets it.</li><li><strong>When it says no, it stops.</strong> Early on it would refuse, then keep talking and say half of it anyway. Now whatever comes after the refusal is cut.</li><li><strong>When it doesn't know, it says so.</strong> Then it points you to my mail.</li></ul>
+<h2 id="sounding-like-me"><span class="n">05</span>Sounding like me</h2>
+<p>The voice is cloned from a recording of me talking.</p>
+<p>Words mattered more than the voice. What gave it away was the sentences, not the sound: too neat, too polite, too many lists. So the answers are kept short, the way I'd say them, and names are spelled for the mouth and not for the eye.</p>
+<h2 id="on-the-page"><span class="n">06</span>On the page</h2>
+<p>When he talks on the Metro, his mouth is moving to the real audio. Loudness opens it, low sounds round it, sharp sounds pull it wide. He blinks, nods on the words that carry weight, and nods along while you're the one talking.</p>
+<h2 id="what-keeps-it-from-running-away"><span class="n">07</span>What keeps it from running away</h2>
+<p>A public page with a microphone and paid models behind it is an open tap. So each call ends at 5 minutes, with a warning before it. There's a limit per person, a limit per day, and a limit on how many can talk at once. Past a daily spend, the line is simply busy.</p>
+<p>I don't record the calls, and the words aren't logged. I keep the timings, because that's the part I can fix.</p>
+<h2 id="what-it-can-t-do-yet"><span class="n">08</span>What it can't do yet</h2>
+<p>It doesn't know who you are. So it can't say "you're building X, so you'd care about this". That's the next thing I want from it.</p>
+<section class="stack"><h2>Stack</h2><p>LiveKit for the audio, Deepgram for hearing, Cartesia for the voice. Claude for the answer, a fast model on Sarvam for the opening line, and TypeSafe's Jev for the yes and no. Python for the worker. Blender for the face.</p></section>
+</article>
+</div>
+<footer>
+<a href="../?skip=1&go=metro" data-back><small>Done reading</small>← Back to the roof</a>
+<a href="auric.html" data-work="auric" style="text-align:right"><small>Next</small>Auric AI →</a>
+</footer>
+<script>
+const bar=document.getElementById('bar'),hs=[...document.querySelectorAll('article h2[id]')],ls=[...document.querySelectorAll('nav.toc a')];
+function on(){const h=document.documentElement;bar.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%';
+let cur=hs[0];for(const x of hs)if(x.getBoundingClientRect().top<140)cur=x;ls.forEach(a=>a.classList.toggle('on',cur&&a.hash==='#'+cur.id))}
+addEventListener('scroll',on,{passive:true});on();
+// Opened inside the roof: "back" closes the reader instead of loading the world again.
+if(window.parent!==window)document.querySelectorAll('a[data-back]').forEach(a=>{a.lastChild.textContent='← Back';a.onclick=e=>{e.preventDefault();parent.postMessage({work:'close'},location.origin)}});
+// Opened from the flat (no-3D) page: "back" returns there, scrolled where you were, instead of loading the 3D world.
+else{let r;try{r=new URL(document.referrer)}catch(_){}if(r&&r.origin===location.origin&&/\/lite(\.html)?$/.test(r.pathname))document.querySelectorAll('a[data-back]').forEach(a=>{a.href=r.href;a.lastChild.textContent='← Back to the flat page';a.onclick=e=>{if(history.length>1){e.preventDefault();history.back()}}})}
+document.querySelectorAll('.drive button').forEach(b=>b.onclick=()=>{b.parentNode.innerHTML=`<iframe src="https://drive.google.com/file/d/${b.dataset.id}/preview" allow="autoplay;fullscreen" allowfullscreen title="Demo video"></iframe>`});
+document.querySelectorAll('a[data-work]').forEach(a=>{if(window.parent!==window)a.onclick=e=>{e.preventDefault();parent.postMessage({work:a.dataset.work},location.origin)}});
+</script>
+</body></html>

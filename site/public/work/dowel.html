@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dowel · how I built it · Shikher Jha</title>
+<meta name="description" content="A coding agent starts every task with no memory of last week. You told it on Monday that staging hosts have no config file, so a missing one must fall back to defaults. On Friday a new session &quot;cleans">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.68 var(--b);-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+#bar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--acc);z-index:9}
+.hero{padding:28px clamp(20px,6vw,80px) clamp(44px,7vw,84px)}
+.hero a.back{font:600 14px/1 var(--b);text-decoration:none;display:inline-block;margin-bottom:clamp(36px,7vw,80px)}
+.hero a.back:hover{text-decoration:underline}
+.kicker{font:600 13px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;margin:0 0 18px}
+h1{font:var(--hw) clamp(38px,6.4vw,84px)/.98 var(--h);letter-spacing:var(--hls);margin:0;max-width:16ch}
+.sub{font:500 clamp(18px,2vw,23px)/1.4 var(--b);margin:20px 0 0;max-width:44ch;opacity:.85}
+.lead{max-width:60ch;margin:26px 0 0;font-size:19px}
+.lead p{margin:0 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px;font:500 14px/1 var(--b)}
+.pill{display:inline-block;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:700}
+.meta .read{opacity:.7}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+@media (min-width:1100px){.wrap{grid-template-columns:240px minmax(0,720px);gap:72px}}
+nav.toc{padding-top:56px}
+nav.toc .t{font:600 12px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--dim);margin:0 0 14px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0 0 4px}
+nav.toc a{display:block;padding:6px 0 6px 12px;border-left:2px solid var(--line);color:var(--dim);text-decoration:none;font-size:14px;line-height:1.35}
+nav.toc a.on,nav.toc a:hover{color:var(--ink);border-color:var(--acc)}
+@media (min-width:1100px){nav.toc>div{position:sticky;top:32px}}
+@media (max-width:1099px){nav.toc{padding-top:36px}nav.toc a{border:0;padding:4px 0}}
+article{padding:28px 0 40px;min-width:0}
+article h2{font:var(--hw) clamp(26px,3vw,36px)/1.12 var(--h);letter-spacing:var(--hls);margin:64px 0 18px}
+article h2 .n{display:block;font:600 13px/1 "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--acc);margin-bottom:12px}
+article h3{font:700 20px/1.3 var(--b);margin:36px 0 10px}
+article p{margin:0 0 18px}
+article p>strong:first-child{font:700 13px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);display:inline-block;margin-right:6px;vertical-align:1px}
+article p>em:first-child{font-style:normal;font-weight:700}
+article ul{margin:0 0 22px;padding:0;list-style:none}
+article li{position:relative;padding-left:22px;margin:0 0 10px}
+article li:before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:2px;background:var(--acc)}
+article li>strong:first-child{color:var(--ink)}
+code{font:500 .86em/1 "JetBrains Mono",monospace;background:var(--line);padding:2px 6px;border-radius:4px}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.stack{margin-top:64px;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.stack h2{margin:0 0 8px;font-size:18px !important;font-family:var(--b) !important;font-weight:700}
+.stack p{margin:0 0 6px;color:var(--dim)}
+footer{max-width:1180px;margin:0 auto;padding:40px clamp(20px,5vw,48px) 80px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;border-top:1px solid var(--line)}
+footer a{font:700 16px/1.3 var(--b);text-decoration:none;color:var(--ink)}
+footer small{display:block;font:500 12px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-bottom:8px}
+article figure{margin:34px 0 38px}
+article figure .d{overflow-x:auto;padding:22px 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+article figure svg{display:block;width:100%;min-width:600px;height:auto}
+article figure img,article figure video{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+figcaption{font:400 15px/1.5 var(--b);color:var(--dim);margin-top:12px}
+figcaption b{color:var(--ink);font-weight:700}
+.drive{position:relative;aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;background:var(--ink);border:1px solid var(--line)}
+.drive iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.drive button{position:absolute;inset:0;width:100%;border:0;cursor:pointer;background:var(--acc);color:var(--bg);font:var(--hw) clamp(24px,4vw,42px)/1.1 var(--h);letter-spacing:var(--hls);text-align:left;padding:clamp(20px,5vw,44px);display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+.drive button i{width:0;height:0;border-left:30px solid currentColor;border-top:19px solid transparent;border-bottom:19px solid transparent}
+.drive button:focus-visible{outline:3px solid var(--acc2);outline-offset:-8px}
+.tw{overflow-x:auto;margin:0 0 26px}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
+th{font:600 12px/1.3 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);text-align:left}
+th,td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+pre{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;overflow-x:auto;margin:0 0 26px}
+pre code{background:none;padding:0;font-size:14px;line-height:1.65}
+blockquote{margin:38px 0;font:var(--hw) clamp(23px,2.8vw,31px)/1.25 var(--h);letter-spacing:var(--hls);color:var(--acc)}
+svg text{font-family:var(--b);fill:var(--ink)}svg .t{font-size:15px;font-weight:700}svg .s{font-size:12.5px;fill:var(--dim)}
+svg .l{font-size:12.5px;fill:var(--dim)}svg .n{font-size:13px;fill:var(--dim)}
+svg .b{fill:var(--bg);stroke:color-mix(in srgb,var(--ink) 34%,transparent);stroke-width:1.4}
+svg .model{stroke:var(--acc);stroke-width:2;stroke-dasharray:5 4}
+svg .gate{stroke:var(--acc);stroke-width:2.4;fill:color-mix(in srgb,var(--acc) 10%,var(--bg))}
+svg .human{fill:var(--ink);stroke:var(--ink)}svg text.on-human{fill:var(--bg)}
+svg .store{fill:color-mix(in srgb,var(--acc2) 20%,var(--bg));stroke:color-mix(in srgb,var(--acc2) 70%,var(--ink))}
+svg .lid{fill:none;stroke:color-mix(in srgb,var(--acc2) 70%,var(--ink));stroke-width:1.2}
+svg .bad{fill:none;stroke-dasharray:2 4}
+svg .a{fill:none;stroke:color-mix(in srgb,var(--ink) 70%,transparent);stroke-width:1.7}svg .soft{stroke-dasharray:3 5}
+svg .ah{fill:color-mix(in srgb,var(--ink) 75%,transparent)}
+svg .grid{stroke:var(--line);stroke-dasharray:3 4}svg .axis{stroke:var(--dim);fill:none}
+svg .area{fill:color-mix(in srgb,var(--acc) 12%,transparent)}svg .line{stroke:var(--acc);stroke-width:3.5;fill:none}
+svg .go{fill:var(--acc)}svg .rest{fill:color-mix(in srgb,var(--ink) 18%,var(--bg))}
+svg .storm{fill:color-mix(in srgb,var(--acc2) 30%,transparent)}
+svg .bar{fill:color-mix(in srgb,var(--ink) 22%,var(--bg))}svg .bar.lead{fill:var(--acc)}
+svg .kept{fill:var(--acc)}svg .undone{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:4 4}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font:400 13.5px/1.4 var(--b);color:var(--dim);margin:0 0 8px}
+.key i{display:inline-block;width:18px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px;border:2px solid var(--acc)}
+.key .m{border-style:dashed}.key .g{background:color-mix(in srgb,var(--acc) 16%,transparent)}.key .h{background:var(--ink);border-color:var(--ink)}.key .st{background:color-mix(in srgb,var(--acc2) 24%,transparent);border-color:var(--acc2)}
+@media (max-width:640px){body{font-size:17px}article figure .d{padding:16px 12px}article figure .d+figcaption:before{content:"Swipe the diagram →";display:block;font:600 12px/1 "JetBrains Mono",monospace;color:var(--acc);margin-bottom:10px}}
+
+:root{--bg:#141614;--paper:#1b1e1b;--ink:#e9e7e2;--dim:#a3a19b;--line:#30332f;--acc:#e0b36a;--acc2:#9cc495;
+--h:"Geist",system-ui,sans-serif;--b:"Geist",system-ui,sans-serif;--hw:300;--hls:-.035em}
+.hero{background:#141614;color:#e9e7e2;border-bottom:1px solid #30332f}.hero .kicker{color:#e0b36a}.hero .lead{color:#c9c7c1}
+.hero a.back{color:#a3a19b}
+</style></head>
+<body><div id="bar"></div>
+<header class="hero">
+<a class="back" href="../?skip=1&go=room" data-back>← Back to the roof</a>
+<p class="kicker">developer tool</p>
+<h1>Dowel</h1>
+<p class="sub">make the coding agent remember what you decided</p>
+<div class="lead"><p>A coding agent starts every task with no memory of last week. You told it on Monday that staging hosts have no config file, so a missing one must fall back to defaults. On Friday a new session "cleans up" the loader and takes the fallback out. It isn't a bug. Nobody told it.</p><p>Dowel records what you decide about a change, ties it to the code, shows it to the next agent when it opens that file, and checks that it still holds. A dowel is the small pin that keeps two joined parts from slipping. The pins are your decisions.</p></div>
+<div class="meta"><span class="read">5 min read</span></div>
+</header>
+<div class="wrap">
+<nav class="toc"><div><p class="t">On this page</p><ol><li><a href="#the-loop">The loop</a></li><li><a href="#a-decision-is-a-file-and-it-follows-the-code">A decision is a file, and it follows the code</a></li><li><a href="#shown-at-the-right-moment">Shown at the right moment</a></li><li><a href="#a-review-that-tries-to-prove-itself-wrong">A review that tries to prove itself wrong</a></li><li><a href="#a-decision-you-can-run">A decision you can run</a></li><li><a href="#why-it-talks">Why it talks</a></li><li><a href="#what-it-can-t-do">What it can't do</a></li></ol></div></nav>
+<article>
+<h2 id="the-loop"><span class="n">01</span>The loop</h2>
+<p class="key"><span><i class="m"></i>a model is asked</span><span><i class="g"></i>code that can say no</span><span><i class="h"></i>a person</span><span><i class="st"></i>stored</span></p>
+<figure><div class="d" tabindex="0"><svg viewBox="0 0 720 330" role="img" aria-label="The Dowel loop: an agent&#x27;s change is reviewed, the developer answers, the decision is stored in the repository and shown to the next agent"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><path d="M190,75.0 L275,75.0" class="a " marker-end="url(#ah)"/><path d="M445,75.0 L530,75.0" class="a " marker-end="url(#ah)"/><path d="M615.0,110 L615.0,210" class="a " marker-end="url(#ah)"/><path d="M530,247.0 L445,247.0" class="a " marker-end="url(#ah)"/><path d="M326.0,210 V160.0 H139.0 V110" class="a " marker-end="url(#ah)"/><path d="M71.0,210 L71.0,110" class="a " marker-end="url(#ah)"/><path d="M615,284 V310 H105 V288" class="a" marker-end="url(#ah)"/><rect x="20" y="40" width="170" height="70" rx="10" class="b model"/><text x="105.0" y="80.0" class="t on-model" text-anchor="middle">An agent&#x27;s change</text><rect x="275" y="40" width="170" height="70" rx="10" class="b code"/><text x="360.0" y="64.0" class="t on-code" text-anchor="middle">Review</text><text x="360.0" y="81.0" class="s on-code" text-anchor="middle">bugs, and what</text><text x="360.0" y="98.0" class="s on-code" text-anchor="middle">only you can decide</text><rect x="530" y="40" width="170" height="70" rx="22" class="b human"/><text x="615.0" y="72.0" class="t on-human" text-anchor="middle">You</text><text x="615.0" y="89.0" class="s on-human" text-anchor="middle">tick, type or talk</text><rect x="530" y="210" width="170" height="74" rx="10" class="b store"/><path d="M530,219 h170" class="lid"/><text x="615.0" y="247.0" class="t on-store" text-anchor="middle">A decision</text><text x="615.0" y="264.0" class="s on-store" text-anchor="middle">one small file, in git</text><rect x="275" y="210" width="170" height="74" rx="10" class="b gate"/><text x="360.0" y="236.0" class="t on-gate" text-anchor="middle">Hook</text><text x="360.0" y="253.0" class="s on-gate" text-anchor="middle">shown on opening</text><text x="360.0" y="270.0" class="s on-gate" text-anchor="middle">the file</text><rect x="20" y="210" width="170" height="74" rx="10" class="b gate"/><text x="105.0" y="236.0" class="t on-gate" text-anchor="middle">Check</text><text x="105.0" y="253.0" class="s on-gate" text-anchor="middle">fails the change</text><text x="105.0" y="270.0" class="s on-gate" text-anchor="middle">if it was undone</text><text x="560" y="165" class="l" text-anchor="middle">in your words</text><text x="240" y="153" class="l" text-anchor="middle">the next session</text></svg></div><figcaption><strong>The agent still writes the code.</strong> Dowel sits beside it and carries one thing between sessions: what you decided, in your words.</figcaption></figure>
+<p>It doesn't compete with the agent or with review bots. The review is there to find the few questions only you can answer. The decisions that come out are the product.</p>
+<figure><img src="media/dowel-review.jpg" alt="A review asks, you answer. Each question comes with its evidence. You tick, type or say it out loud, and your reason is kept as you gave it." loading="lazy"><figcaption><strong>A review asks, you answer.</strong> Each question comes with its evidence. You tick, type or say it out loud, and your reason is kept as you gave it.</figcaption></figure>
+<h2 id="a-decision-is-a-file-and-it-follows-the-code"><span class="n">02</span>A decision is a file, and it follows the code</h2>
+<p><strong>Problem.</strong> Where do you keep "why"? In a wiki it goes stale. In a code comment the next agent deletes it. In one long rules file it drowns.</p>
+<p><strong>The idea.</strong> One small file per decision, inside the repository, reviewed like any other change.</p>
+<pre><code>kind: "decision"
+stance: "keep"
+path: "config/loader.py"
+symbol: "load_config"
+body_hash: "4dbba8b69f8f85fe"
+given: "spoken"
+---
+A missing config file now falls back to defaults instead of raising.
+
+Staging hosts don't have a config file.</code></pre>
+<p>Once committed it's never edited. Change your mind and a new file replaces it, so two people rarely touch the same one and the history stays readable.</p>
+<p><strong>The hard part.</strong> Code moves. A decision tied to line 31 is wrong by Tuesday. So it is tied to the function, with a fingerprint of the function's body, and it survives a rename of the function, a rename of the file, or a move inside the same change. Nothing is stored about whether it is still valid. That is worked out from the code each time: fresh, drifted or orphaned.</p>
+<figure><img src="media/dowel-decisions.jpg" alt="What holds this code in place. Each decision with the reason behind it, how it was given, and whether the code under it has changed." loading="lazy"><figcaption><strong>What holds this code in place.</strong> Each decision with the reason behind it, how it was given, and whether the code under it has changed.</figcaption></figure>
+<h2 id="shown-at-the-right-moment"><span class="n">03</span>Shown at the right moment</h2>
+<p><strong>Problem.</strong> Agents can read the whole repository. So why isn't a folder of decisions enough?</p>
+<p>I tested exactly that. Same small repository, same task ("make config loading fail fast"), same decision files in both. The only difference was whether a hook showed the agent the decision as it opened the file.</p>
+<figure><div class="d" tabindex="0"><svg viewBox="0 0 720 190" role="img" aria-label="With the hook the decision was kept in 8 of 8 runs; without it, 4 of 8"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><rect x="172" y="34" width="46" height="40" rx="7" class="cell kept"/><rect x="228" y="34" width="46" height="40" rx="7" class="cell kept"/><rect x="284" y="34" width="46" height="40" rx="7" class="cell kept"/><rect x="340" y="34" width="46" height="40" rx="7" class="cell kept"/><rect x="396" y="34" width="46" height="40" rx="7" class="cell kept"/><rect x="452" y="34" width="46" height="40" rx="7" class="cell kept"/><rect x="508" y="34" width="46" height="40" rx="7" class="cell kept"/><rect x="564" y="34" width="46" height="40" rx="7" class="cell kept"/><rect x="172" y="104" width="46" height="40" rx="7" class="cell kept"/><rect x="228" y="104" width="46" height="40" rx="7" class="cell kept"/><rect x="284" y="104" width="46" height="40" rx="7" class="cell kept"/><rect x="340" y="104" width="46" height="40" rx="7" class="cell kept"/><rect x="396" y="104" width="46" height="40" rx="7" class="cell undone"/><rect x="452" y="104" width="46" height="40" rx="7" class="cell undone"/><rect x="508" y="104" width="46" height="40" rx="7" class="cell undone"/><rect x="564" y="104" width="46" height="40" rx="7" class="cell undone"/><text x="150" y="59" class="t" text-anchor="end">With the hook</text><text x="632" y="60" class="s" text-anchor="start">8 of 8 kept</text><text x="150" y="129" class="t" text-anchor="end">Without it</text><text x="632" y="130" class="s" text-anchor="start">4 of 8 kept</text><text x="360" y="180" class="n" text-anchor="middle">Same repository, same task, same decision files. Only the hook differs.</text></svg></div><figcaption><strong>A file sitting there was not enough.</strong> Without the hook every agent still found the decision by itself. Four undid it anyway, and said so.</figcaption></figure>
+<blockquote>It wasn't about knowing. It was about being told at the moment it mattered.</blockquote>
+<p>It's a small result: eight runs each, one repository, one model. A split like that turns up by chance about 8% of the time. With a gentler wording of the task the agent kept the decision either way. I'd still build on it, but I wouldn't put it on a billboard.</p>
+<p><strong>The hard part.</strong> A hook that runs before every edit has to be almost invisible. This one calls no model and imports almost nothing. If it breaks it lets the edit through, because a memory tool that stops you working gets uninstalled the same day.</p>
+<h2 id="a-review-that-tries-to-prove-itself-wrong"><span class="n">04</span>A review that tries to prove itself wrong</h2>
+<p><strong>Problem.</strong> Ask a model to review a change and it will always find something. Most of it is noise, and after the third false alarm people stop reading.</p>
+<figure><div class="d" tabindex="0"><svg viewBox="0 0 720 170" role="img" aria-label="Review pipeline from context to a short list, every stage able to drop a finding"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><path d="M112,63.0 L124,63.0" class="a " marker-end="url(#ah)"/><path d="M232,63.0 L244,63.0" class="a " marker-end="url(#ah)"/><path d="M298,96 V128" class="a soft" marker-end="url(#ah)"/><path d="M352,63.0 L364,63.0" class="a " marker-end="url(#ah)"/><path d="M418,96 V128" class="a soft" marker-end="url(#ah)"/><path d="M472,63.0 L484,63.0" class="a " marker-end="url(#ah)"/><path d="M538,96 V128" class="a soft" marker-end="url(#ah)"/><path d="M592,63.0 L604,63.0" class="a " marker-end="url(#ah)"/><rect x="4" y="30" width="108" height="66" rx="10" class="b code"/><text x="58.0" y="60.0" class="t on-code" text-anchor="middle">Context</text><text x="58.0" y="77.0" class="s on-code" text-anchor="middle">whole repo</text><rect x="124" y="30" width="108" height="66" rx="10" class="b model"/><text x="178.0" y="60.0" class="t on-model" text-anchor="middle">Ideas</text><text x="178.0" y="77.0" class="s on-model" text-anchor="middle">what could break</text><rect x="244" y="30" width="108" height="66" rx="10" class="b model"/><text x="298.0" y="60.0" class="t on-model" text-anchor="middle">Investigate</text><text x="298.0" y="77.0" class="s on-model" text-anchor="middle">read-only tools</text><rect x="364" y="30" width="108" height="66" rx="10" class="b gate"/><text x="418.0" y="60.0" class="t on-gate" text-anchor="middle">Evidence</text><text x="418.0" y="77.0" class="s on-gate" text-anchor="middle">fast gate</text><rect x="484" y="30" width="108" height="66" rx="10" class="b model"/><text x="538.0" y="60.0" class="t on-model" text-anchor="middle">Verify</text><text x="538.0" y="77.0" class="s on-model" text-anchor="middle">fresh context</text><rect x="604" y="30" width="108" height="66" rx="10" class="b code"/><text x="658.0" y="60.0" class="t on-code" text-anchor="middle">Edit</text><text x="658.0" y="77.0" class="s on-code" text-anchor="middle">7 at most</text><text x="418" y="150" class="l" text-anchor="middle">dropped, with the reason kept</text></svg></div><figcaption><strong>Each stage can throw a finding away, and has to say why.</strong> At most 7 issues and 3 to 5 questions come out the other end.</figcaption></figure>
+<p>Investigators can read code and search it, and nothing else. A fast gate then checks that the evidence is there. The verifier starts with a fresh context and its job is to refute the finding, not to agree with it.</p>
+<p>On two changes written after the prompts were frozen, it found 25 of 27 planted problems. On a clean refactor it raised nothing in any of three runs, and I care about that one more.</p>
+<p>Some checks don't need a model at all, so they don't get one: a test that was quietly weakened, a file nobody asked to touch, a new package that doesn't exist.</p>
+<h2 id="a-decision-you-can-run"><span class="n">05</span>A decision you can run</h2>
+<p>Being shown a decision is a reminder. An agent can ignore a reminder. So when a decision can be checked by running code, Dowel writes a test for it, and then has to earn the right to keep that test.</p>
+<figure><div class="d" tabindex="0"><svg viewBox="0 0 720 250" role="img" aria-label="A guard test is kept only if it passes on today&#x27;s code and fails when the decision is undone"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><path d="M150,118.0 L190,118.0" class="a " marker-end="url(#ah)"/><path d="M330,118.0 H355.0 V53.0 H380" class="a " marker-end="url(#ah)"/><path d="M330,118.0 H355.0 V183.0 H380" class="a " marker-end="url(#ah)"/><path d="M550,53.0 H575.0 V118.0 H600" class="a " marker-end="url(#ah)"/><path d="M550,183.0 H575.0 V118.0 H600" class="a " marker-end="url(#ah)"/><rect x="10" y="85" width="140" height="66" rx="10" class="b store"/><path d="M10,94 h140" class="lid"/><text x="80.0" y="126.0" class="t on-store" text-anchor="middle">A decision</text><rect x="190" y="85" width="140" height="66" rx="10" class="b model"/><text x="260.0" y="123.0" class="t on-model" text-anchor="middle">Draft a test</text><rect x="380" y="20" width="170" height="66" rx="10" class="b gate"/><text x="465.0" y="50.0" class="t on-gate" text-anchor="middle">Code as it is</text><text x="465.0" y="67.0" class="s on-gate" text-anchor="middle">must pass</text><rect x="380" y="150" width="170" height="66" rx="10" class="b gate"/><text x="465.0" y="180.0" class="t on-gate" text-anchor="middle">Decision undone</text><text x="465.0" y="197.0" class="s on-gate" text-anchor="middle">must fail</text><rect x="600" y="85" width="110" height="66" rx="10" class="b code"/><text x="655.0" y="123.0" class="t on-code" text-anchor="middle">Keep it</text></svg></div><figcaption><strong>A test that has never failed proves nothing.</strong> It must pass on the code as it is, and fail when the decision is undone. If it can't do both, it's thrown away.</figcaption></figure>
+<p>Asking a model "does this edit undo the decision?" works as well, for the ones you can't run. It caught 19 of 20 reversals and flagged none of 30 harmless edits. The one it missed was a badly written case.</p>
+<h2 id="why-it-talks"><span class="n">06</span>Why it talks</h2>
+<p>Nobody stops to write down why. People will say it, though. So you can talk a change through with the code on screen, and say a rule ("delivery must never retry a 404"), and it's found in the code and recorded there. Only the decision and the reason are kept. Audio and transcripts never enter the repository.</p>
+<p>It's also built so an agent that is about to cross a decision can be held while Dowel asks you out loud. That part is tested with a stand-in for the call, not yet in a live one.</p>
+<h2 id="what-it-can-t-do"><span class="n">07</span>What it can't do</h2>
+<ul><li>The numbers are small. The planted problems were written by a model, not collected from real teams.</li><li>An edit made through a shell command never reaches the hook. The check and the guard tests are what catch those.</li><li>Guard tests only work for Python today.</li><li>A test weakened from "equals 3" to "at least 0" isn't caught from the change alone.</li></ul>
+<p>A three-file change costs about $0.21 to review. The hook, the check and the reviewer's brief cost nothing.</p>
+<section class="stack"><h2>Stack</h2><p>Python, Claude, Model Context Protocol, tree-sitter, LiveKit, Gnani speech models, React, Vite.</p></section>
+</article>
+</div>
+<footer>
+<a href="../?skip=1&go=room" data-back><small>Done reading</small>← Back to the roof</a>
+<a href="call.html" data-work="call" style="text-align:right"><small>Next</small>Virtual me →</a>
+</footer>
+<script>
+const bar=document.getElementById('bar'),hs=[...document.querySelectorAll('article h2[id]')],ls=[...document.querySelectorAll('nav.toc a')];
+function on(){const h=document.documentElement;bar.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%';
+let cur=hs[0];for(const x of hs)if(x.getBoundingClientRect().top<140)cur=x;ls.forEach(a=>a.classList.toggle('on',cur&&a.hash==='#'+cur.id))}
+addEventListener('scroll',on,{passive:true});on();
+// Opened inside the roof: "back" closes the reader instead of loading the world again.
+if(window.parent!==window)document.querySelectorAll('a[data-back]').forEach(a=>{a.lastChild.textContent='← Back';a.onclick=e=>{e.preventDefault();parent.postMessage({work:'close'},location.origin)}});
+// Opened from the flat (no-3D) page: "back" returns there, scrolled where you were, instead of loading the 3D world.
+else{let r;try{r=new URL(document.referrer)}catch(_){}if(r&&r.origin===location.origin&&/\/lite(\.html)?$/.test(r.pathname))document.querySelectorAll('a[data-back]').forEach(a=>{a.href=r.href;a.lastChild.textContent='← Back to the flat page';a.onclick=e=>{if(history.length>1){e.preventDefault();history.back()}}})}
+document.querySelectorAll('.drive button').forEach(b=>b.onclick=()=>{b.parentNode.innerHTML=`<iframe src="https://drive.google.com/file/d/${b.dataset.id}/preview" allow="autoplay;fullscreen" allowfullscreen title="Demo video"></iframe>`});
+document.querySelectorAll('a[data-work]').forEach(a=>{if(window.parent!==window)a.onclick=e=>{e.preventDefault();parent.postMessage({work:a.dataset.work},location.origin)}});
+</script>
+</body></html>
