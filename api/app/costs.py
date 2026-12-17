@@ -13,11 +13,11 @@ from zoneinfo import ZoneInfo
 from app.config import Settings
 from app.database import Database, day_of
 
-# Claude Sonnet 5.5, US dollars per million tokens.
-PRICE_INPUT = 2.00
-PRICE_CACHE_WRITE = 2.50
-PRICE_CACHE_READ = 0.10
-PRICE_OUTPUT = 10.00
+# Claude Haiku 5.5, US dollars per million tokens (prompts under 100K tokens; ours is about 7K).
+PRICE_INPUT = 0.10
+PRICE_CACHE_WRITE = 0.125
+PRICE_CACHE_READ = 0.01
+PRICE_OUTPUT = 0.50
 
 
 class Spending:

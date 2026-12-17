@@ -136,7 +136,6 @@ def test_model_request_settings(live: Live) -> None:
         "max_retries=1, timeout=20",
         "timeout=6",
         "keepalive_expiry=300",
-        '{"type": "between_tools"}',
         '{"effort": "low"}',
         '"cache_control": {"type": "ephemeral"}',
         '"[The call connects.]"',
@@ -163,13 +162,9 @@ def test_turn_holding(live: Live) -> None:
 
 
 def test_costs(live: Live) -> None:
-    price = live["cost"].PRICE
-    assert (
-        price["in"],
-        price["cache_write"],
-        price["cache_read"],
-        price["out"],
-    ) == (PRICE_INPUT, PRICE_CACHE_WRITE, PRICE_CACHE_READ, PRICE_OUTPUT)
+    # The live call ran Sonnet; this one runs Haiku, so only the cap is shared.
+    assert models.CLAUDE_MODEL == "claude-haiku-5-5"
+    assert (PRICE_INPUT, PRICE_CACHE_WRITE, PRICE_CACHE_READ, PRICE_OUTPUT) == (0.10, 0.125, 0.01, 0.50)
     in_source("cost.py", 'os.environ.get("DAILY_CAP_USD", "2")')
 
 

@@ -19,7 +19,8 @@ log = logging.getLogger("portfolio.call")
 
 Message = dict[str, str]
 
-CLAUDE_MODEL = "claude-sonnet-5-5"
+# Haiku: about 20x cheaper than Sonnet 5.5 and held up as well on a side-by-side test (Dec 2026).
+CLAUDE_MODEL = "claude-haiku-5-5"
 CLAUDE_MAX_TOKENS = 400
 REFUSAL = "Yeah, not going there. Ask me something else."
 
@@ -96,7 +97,7 @@ class Models:
             system=[persona],
             messages=messages,
             extra_body={
-                "thinking": {"type": "between_tools"},
+                "thinking": {"type": "disabled"},
                 "output_config": {"effort": "low"},
             },
         ) as stream:

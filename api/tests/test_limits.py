@@ -152,10 +152,10 @@ def spending_for(settings: Settings, clock: Clock) -> Spending:
 def test_spend_cap_survives_a_restart_and_resets_next_day(
     make_settings: Callable[..., Settings], clock: Clock
 ) -> None:
-    settings = make_settings("agent", DAILY_CAP_USD="0.01")
+    settings = make_settings("agent", DAILY_CAP_USD="0.0005")
     spending = spending_for(settings, clock)
-    # 1,000 in at $2 and 1,000 out at $10 per million: $0.012.
-    assert round(spending.record(usage(1000, 1000)), 6) == 0.012
+    # 1,000 in at $0.10 and 1,000 out at $0.50 per million: $0.0006.
+    assert round(spending.record(usage(1000, 1000)), 6) == 0.0006
     assert spending.over_limit()
     assert spending_for(settings, clock).over_limit()
     clock.advance(ONE_DAY)
@@ -170,8 +170,8 @@ def test_cache_prices(make_settings: Callable[..., Settings], clock: Clock) -> N
         cache_creation_input_tokens=1_000_000,
         cache_read_input_tokens=1_000_000,
     )
-    assert round(spending.record(cached), 6) == 2.60
-    assert round(spending.today(), 6) == 2.60
+    assert round(spending.record(cached), 6) == 0.135
+    assert round(spending.today(), 6) == 0.135
 
 
 def test_only_a_handed_out_room_is_open(make_settings: Callable[..., Settings], clock: Clock) -> None:
