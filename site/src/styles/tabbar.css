@@ -150,6 +150,10 @@
   #toast {
     bottom: calc(86px + env(safe-area-inset-bottom)) !important;
   }
+  /* on foot the stick, its line and the E/Q keys fill the bottom: messages sit above them */
+  body:not(.tour) #toast {
+    bottom: calc(300px + env(safe-area-inset-bottom)) !important;
+  }
   #keys {
     display: none !important;
   }

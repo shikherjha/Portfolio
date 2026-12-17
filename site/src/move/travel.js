@@ -106,7 +106,7 @@ function explainRoomOnce() {
   if (state.told.has('room')) return;
   state.told.add('room');
   const how = PHONE
-    ? 'Tap the floor to walk. Double-tap anything to get close.'
+    ? 'Double-tap anything to get close.' // the line at the top already says to tap the floor
     : 'Scroll to walk up to anything. Double-click to get close.';
   setTimeout(() => toast(`${how} Every poster has a story.`), 900);
 }
