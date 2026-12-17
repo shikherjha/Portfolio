@@ -4,9 +4,8 @@ import {asset} from './assets.js';
 export const ME = {line: "I'm the founder of Signal and storeOS. It's me and my Claude, twenty four hours a day."};
 
 // Personalised links: shikher.me/?for=<slug>. Unknown slugs use the raw text as the name.
-export const VISITORS = {
-  demo: {name: "Razorpay", line: "Razorpay, you found the roof. Let's talk."},
-};
+// slug: {name, line}. Add one per company you write to; ?for=<slug> greets them (and blender/tools/og_for.cjs makes the preview).
+export const VISITORS = {};
 export const DEFAULT_BANNER = "You're on the roof · mind the wires";
 
 // His songs on repeat, each linked to the track on Spotify.

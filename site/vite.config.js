@@ -64,6 +64,7 @@ function contentPolicy(callUrl) {
       for (const page of filesIn(join(root, 'dist')).filter(name => name.endsWith('.html')))
         for (const [, script] of readFileSync(page, 'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g))
           hashes.add(`'sha256-${createHash('sha256').update(script).digest('base64')}'`);
+      if (!callUrl) this.error('VITE_CALL_URL is not set: the live site would say the line is closed. Put it in .env.production.');
       const headers = readFileSync(file, 'utf8')
         .replaceAll('__INLINE_SCRIPTS__', [...hashes].join(' '))
         .replaceAll('__CALL_ORIGIN__ ', callUrl ? new URL(callUrl).origin + ' ' : '');

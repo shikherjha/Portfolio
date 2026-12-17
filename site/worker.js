@@ -20,7 +20,7 @@ export default {
       .on('meta[property="og:title"]', set(title))
       .on('meta[property="og:url"]', set(page))
       .transform(res);
-    const headers = new Headers(out.headers); headers.set('Cache-Control', 'public, max-age=300'); headers.append('Vary', 'Accept-Encoding');
+    const headers = new Headers(out.headers); headers.set('Cache-Control', 'public, max-age=0, must-revalidate'); headers.append('Vary', 'Accept-Encoding');
     return new Response(out.body, {status: out.status, headers});
   },
 };
