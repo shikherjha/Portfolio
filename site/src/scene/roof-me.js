@@ -3,7 +3,9 @@
 // The still figure stays for clicks but draws nothing.
 import * as THREE from 'three';
 import {asset} from '../assets.js';
+import {appearWithBlock} from './arrive.js';
 import {loader} from './loader.js';
+import {compileAhead} from './renderer.js';
 import {approach} from './util.js';
 
 const bones = {};
@@ -45,6 +47,8 @@ export function loadRoofMe(place, scene) {
         o.castShadow = false;
       }
       scene.add(gltf.scene);
+      compileAhead(gltf.scene, scene).catch(() => {}); // his skinned clay is a shader of its own
+      appearWithBlock(gltf.scene); // arriving mid-opening: he waits for his roof like the wires do
       place.ticks.push(step);
     })
     .catch(error => console.warn('me', error));
