@@ -1,0 +1,23 @@
+{
+  "name": "shikher-me",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "sync": "node scripts/sync-assets.mjs",
+    "build": "vite build",
+    "preview": "wrangler dev --port 4175",
+    "check": "npm run build && wrangler deploy --dry-run",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "livekit-client": "2.23.0",
+    "three": "0.165.0",
+    "three-mesh-bvh": "0.7.8"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4",
+    "wrangler": "^4.175.0"
+  }
+}

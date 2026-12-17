@@ -1,0 +1,45 @@
+# The build fills in the two names in capitals below (see vite.config.js).
+# Each path gets one Cache-Control only: Cloudflare joins the values of every rule that matches.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' __INLINE_SCRIPTS__; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: __CALL_ORIGIN__ https://*.livekit.cloud wss://*.livekit.cloud; worker-src 'self' blob:; frame-src 'self' https://open.spotify.com https://drive.google.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'
+  Permissions-Policy: camera=(), geolocation=(), microphone=(self)
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+
+# The pages: always asked again (a cheap 304), so a deploy shows at once and never points at
+# scripts the deploy removed
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/lite
+  Cache-Control: public, max-age=0, must-revalidate
+/work/:page
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Named by a hash of their contents (assets/) or asked for with ?v=MVER (the rest), so they never change
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/m/*
+  Cache-Control: public, max-age=31536000, immutable
+/snd/*
+  Cache-Control: public, max-age=31536000, immutable
+/work/media/*
+  Cache-Control: public, max-age=31536000, immutable
+/lite/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Changes only with three itself
+/draco/*
+  Cache-Control: public, max-age=604800
+
+# Not versioned, so a day at most
+/Shikher-Jha-Resume.pdf
+  Cache-Control: public, max-age=3600
+/favicon.ico
+  Cache-Control: public, max-age=86400
+/favicon.svg
+  Cache-Control: public, max-age=86400
+/icons/*
+  Cache-Control: public, max-age=86400
+/og/*
+  Cache-Control: public, max-age=86400
