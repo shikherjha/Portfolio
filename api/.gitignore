@@ -1,0 +1,18 @@
+# Keys and local data never go in the repository.
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+dev/
+
+# Tools
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# What the virtual me knows about me stays out of this public repository. Copy both files into app/content/ before building.
+app/content/persona.md
+app/content/memory.md

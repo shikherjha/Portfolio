@@ -1,0 +1,37 @@
+[project]
+name = "portfolio-call"
+version = "1.0.0"
+description = "Back end of the voice call on the portfolio site."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "livekit-agents==1.8.11",
+    "livekit-plugins-cartesia==1.8.11",
+    "livekit-plugins-silero==1.8.11",
+    "anthropic",
+    "httpx",
+    "aiohttp",
+]
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "ASYNC"]
+
+[tool.ruff.lint.per-file-ignores]
+# The prompts are kept exactly as they were measured, one line each.
+"app/brain/prompts.py" = ["E501"]

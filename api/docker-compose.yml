@@ -1,0 +1,119 @@
+# docker compose up -d --build                     api and agent
+# docker compose --profile tunnel up -d --build    the same, plus the Cloudflare tunnel
+# Values come from .env next to this file. Each service gets only the keys it uses.
+
+x-service: &service
+  build: .
+  image: portfolio-call:latest
+  restart: unless-stopped
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp
+  cap_drop: [ALL]
+  security_opt:
+    - no-new-privileges:true
+  volumes:
+    - call-data:/data
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+x-shared-env: &shared-env
+  LIVEKIT_URL: ${LIVEKIT_URL:-}
+  LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-}
+  LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-}
+  AGENT_NAME: ${AGENT_NAME:-}
+  DAY_TIMEZONE: ${DAY_TIMEZONE:-}
+  DATABASE_PATH: /data/calls.sqlite
+
+services:
+  api:
+    <<: *service
+    command: ["python", "-m", "app.server"]
+    environment:
+      <<: *shared-env
+      PERSON_SALT: ${PERSON_SALT:-}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+      CLIENT_IP_HEADER: ${CLIENT_IP_HEADER:-}
+      CALLS_PER_DAY: ${CALLS_PER_DAY:-}
+      CALLS_PER_PERSON: ${CALLS_PER_PERSON:-}
+      CALLS_AT_ONCE: ${CALLS_AT_ONCE:-}
+      LONGEST_CALL_SECONDS: ${LONGEST_CALL_SECONDS:-}
+      API_HOST: 0.0.0.0
+      API_PORT: "8080"
+    # Only this machine can reach it; the tunnel or a reverse proxy brings callers in.
+    ports:
+      - "127.0.0.1:${API_PUBLISH_PORT:-8080}:8080"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+
+  agent:
+    <<: *service
+    command: ["python", "-m", "app.worker", "start"]
+    environment:
+      <<: *shared-env
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      CARTESIA_API_KEY: ${CARTESIA_API_KEY:-}
+      DAILY_CAP_USD: ${DAILY_CAP_USD:-}
+      COMMIT_S: ${COMMIT_S:-}
+      AGENT_HEALTH_PORT: "8081"
+    # LiveKit's own health page: 200 once the worker is registered.
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    # On a restart the worker takes no new calls and lets the live ones finish (5.5 min at most).
+    stop_grace_period: 6m
+    deploy:
+      resources:
+        limits:
+          memory: 1400m
+
+  tunnel:
+    image: cloudflare/cloudflared:2026.12.0
+    profiles: [tunnel]
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      api:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 128m
+
+volumes:
+  call-data:

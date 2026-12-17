@@ -1,0 +1,15 @@
+# Only pyproject.toml, uv.lock and app/ are needed in the image.
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+dev/
+tests/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.git/
+README.md
+docker-compose.yml
