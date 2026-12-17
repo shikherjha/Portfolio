@@ -11,7 +11,7 @@ function createRenderer() {
   try {
     return new THREE.WebGLRenderer({antialias: !LOW, powerPreference: 'high-performance'});
   } catch (error) {
-    location.replace('/lite'); // no WebGL: the plain page has the same facts
+    location.replace('/lite?nogl=1'); // no WebGL: the plain page has the same facts
     throw error;
   }
 }

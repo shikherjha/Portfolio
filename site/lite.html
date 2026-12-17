@@ -27,6 +27,13 @@
 /* Coming from the 3D page, the view you were looking at comes along (src/ui/to-flat.js) and peels off the
    paper. It is set before the first paint so the paper never flashes. Stale or reused pictures are dropped. */
 (() => {
+  // The roof only covers the paper when the page script can peel it away. Old phones that can't run it, or a
+  // script that never loads, get the paper straight away instead of a roof picture stuck on top for good.
+  const html = document.documentElement;
+  if (typeof Promise.any === 'function') {
+    html.classList.add('peel');
+    setTimeout(() => { if (!window.__flatRan) html.classList.remove('peel', 'from3d') }, 4000);
+  }
   try {
     const raw = sessionStorage.getItem('peel'); sessionStorage.removeItem('peel');
     const d = raw && JSON.parse(raw), still = matchMedia('(prefers-reduced-motion: reduce)').matches;

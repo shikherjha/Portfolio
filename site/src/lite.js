@@ -3,6 +3,7 @@
 import {ME, PANELS, SONGS} from './content.js';
 import {call as CALL} from './call/line.js';
 
+window.__flatRan = true; // lite.html keeps the roof cover only once this runs
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
 const curly = s => s.replace(/(\w)'(\w)/g, '$1’$2').replace(/'(\d)/g, '’$1');
@@ -61,7 +62,7 @@ function press(f) {
   if (cap.textContent !== line) cap.textContent = line;
   if (f === shown) return;
   shown = f;
-  if (f > 0) loadSheet();
+  if (f > 0 && !still.matches) loadSheet(); // reduced motion: the picture already shows the last frame
   if (!ready) return;
   sp.classList.add('sheet');
   sp.style.backgroundPosition = `${(f % 8) / 7 * 100}% ${Math.floor(f / 8) / 6 * 100}%`;
@@ -91,10 +92,14 @@ function animatePeel(from, to, ms, done) {
   })(start);
 }
 if (from3d && !still.matches) {
-  // the view you left, still on screen: let it sit a beat, then peel it off
+  // the view you left, still on screen: let it sit a beat, then peel it off (scrolling meanwhile waits)
+  playing = true;
   peel(0);
   setTimeout(() => animatePeel(0, 1, 1100, draw), 250);
 } else draw();
+
+// this browser has no WebGL (the 3D page sent it here): there's no 3D roof to go back to
+if (new URLSearchParams(location.search).has('nogl')) for (const a of document.querySelectorAll('a.go[href="./"]')) a.hidden = true;
 
 // back to the 3D roof: the roof sticks itself back down over the paper, then the 3D page loads under it
 document.addEventListener('click', e => {

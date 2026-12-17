@@ -49,7 +49,12 @@ figcaption{font-size:12px;font-style:italic;line-height:1.3;min-height:3.9em}
 
 /* the roof over the paper: a picture (yours from the 3D page, or ours), cut along a diagonal fold; the part past
    the fold is its cream backing, flipped over the roof. lite.js sets the two clip shapes as you scroll. */
-.cover{position:fixed;inset:0;z-index:5;pointer-events:none}
+.cover{position:fixed;inset:0;z-index:5;pointer-events:none;display:none}
+.peel .cover{display:block}
+.peelroom{display:none}
+.peel .peelroom{display:block}
+/* the roof takes taps where it shows, so nothing hidden under it can be clicked by mistake (clip-path trims this) */
+.roofpic,.flap{pointer-events:auto}
 .roofpic{position:absolute;inset:0;background:#12205a url(/lite/roof-tall.jpg) 50% 50%/cover no-repeat;display:flex;align-items:flex-start;justify-content:center;text-align:center;padding:calc(76px + env(safe-area-inset-top)) var(--pad) 0}
 @media (min-aspect-ratio:1/1){.roofpic{background-image:url(/lite/roof-wide.jpg);align-items:flex-end;padding:0 var(--pad) 48px}}
 .from3d .roofpic{background-image:var(--snap)}
@@ -184,7 +189,7 @@ footer{max-width:1280px;margin:0 auto;padding:40px var(--pad) 48px;display:flex;
 @media (pointer:fine) and (min-width:900px){.songs a{padding:5px 0}}
 @media (prefers-reduced-motion:reduce){
   .stick{position:static}
-  .peelroom,.cover{display:none}
+  .peelroom,.cover,.peel .peelroom,.peel .cover{display:none}
   .stk i{transition:none}
   .line-head{position:static}
 }
@@ -205,3 +210,4 @@ body.calling #callfab{visibility:hidden}
 .call .btn{border:0;font-family:inherit;cursor:pointer;width:100%}
 button.go{border:0;background:none;padding:0;font:inherit;font-weight:700;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){#callfab{transition:none}#callroom .face:before,#callroom .face i{transform:none}}
+a.go[hidden]{display:none}
