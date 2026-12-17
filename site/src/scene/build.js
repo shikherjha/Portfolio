@@ -29,14 +29,32 @@ export function buildInTurn(keys) {
   return queue;
 }
 
-/** Safe to call again: the second call gets the first one's promise. */
+const RETRY_MS = 3000;
+
+/**
+ * Safe to call again: the second call gets the first one's promise. A build that failed (a dropped connection on
+ * a phone, say) is forgotten, so going there again tries again, but not more often than every few seconds.
+ */
 export function build(key, onProgress) {
   const place = PLACES[key];
-  place.loading ||= load(key, place, onProgress);
+  if (!place.loading && place.failed && performance.now() - place.failed.at < RETRY_MS) return place.failed.promise;
+  if (!place.loading) {
+    const loading = load(key, place, onProgress);
+    place.loading = loading;
+    loading.catch(error => {
+      if (place.loading === loading) place.loading = null;
+      place.failed = {at: performance.now(), promise: loading};
+      if (!(error instanceof NotWanted)) console.error(key, error);
+    });
+  }
   return place.loading;
 }
 
+/** A phone moved on before this place finished building, so it was thrown away (see release). */
+class NotWanted extends Error {}
+
 async function load(key, place, onProgress) {
+  place.unwanted = false;
   // a canvas doesn't wait for fonts, so the signs do
   if (document.fonts) await Promise.all(CANVAS_FONTS.map(font => document.fonts.load(font).catch(() => 0)));
   place.meta = await (await fetch(asset(place.file.replace('.glb', '.json')))).json();
@@ -87,6 +105,12 @@ async function load(key, place, onProgress) {
     place.move.box = place.coach.box;
     place.move.avoid = peopleToWalkAround(place.anchors);
   }
+  if (place.unwanted) {
+    // a phone left for the other place while this one was still building: never hold all three at once
+    place.colliders = [];
+    dispose(scene);
+    throw new NotWanted(key);
+  }
   place.scene = scene;
   return place;
 }
@@ -99,10 +123,23 @@ const fileFor = place => (LOW ? place.file.replace('.glb', '.lo.glb') : place.fi
  */
 export function release(key) {
   const place = PLACES[key];
-  if (!place.scene) return;
+  if (!place.scene) {
+    if (place.loading) place.unwanted = true; // still building: load() throws it away when it's done
+    return;
+  }
   if (key === 'metro') detachVirtualMe(); // the talking him is loaded once and kept
+  dispose(place.scene);
+  place.scene = place.loading = place.ride = null;
+  place.colliders = [];
+  // these point into the freed scene and would keep all of it alive until the next visit
+  place.walls = place.ceiling = place.led = null;
+  place.twinkling = [];
+}
+
+/** Frees a scene's geometry, materials and pictures, on the graphics card and off it. */
+function dispose(scene) {
   const materials = new Set();
-  place.scene.traverse(o => {
+  scene.traverse(o => {
     if (o.geometry) {
       o.geometry.boundsTree = null;
       o.geometry.dispose();
@@ -117,9 +154,8 @@ export function release(key) {
       }
     m.dispose();
   }
-  place.scene.background?.dispose?.();
-  place.scene = place.loading = place.ride = null;
-  place.colliders = [];
+  scene.background?.dispose?.();
+  scene.clear(); // and let go of its children, so nothing still parented here (the go-to ring) keeps it alive
 }
 
 /** Puts a place's files in the browser's cache without building it, so going there later waits on nothing but the build. */

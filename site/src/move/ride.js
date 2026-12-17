@@ -118,7 +118,7 @@ function buildAhead() {
   const from = heading > 0 ? Math.floor(position) : Math.ceil(position);
   for (let k = 1; k <= 2; k++) {
     const stop = STOPS[clamp(from + k * heading, 0, LAST)];
-    if (!isBuilt(stop.place)) build(stop.place);
+    if (!isBuilt(stop.place)) build(stop.place).catch(() => {}); // build() logs it and tries again later
   }
 }
 
@@ -186,7 +186,7 @@ function stepJump(dt) {
   veil = Math.min(1, veil + dt * 3.2);
   const {place} = STOPS[jumpTo];
   setFadeTitle(place);
-  if (!isBuilt(place)) build(place);
+  if (!isBuilt(place)) build(place).catch(() => {}); // a failed build is tried again every few seconds
   if (veil < 1 || !isBuilt(place)) return;
   enter(place);
   position = wanted = jumpTo;

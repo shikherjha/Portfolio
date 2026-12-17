@@ -55,7 +55,8 @@ for (const button of lift.querySelectorAll('button')) {
     heldKeys.add(key);
     hideHint();
   });
-  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) button.addEventListener(event, release);
+  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture', 'pointerleave']) button.addEventListener(event, release);
+  addEventListener('blur', release);
   button.addEventListener('contextmenu', e => e.preventDefault()); // a long press must not open the menu
 }
 for (const key of 'wasd') new Image().src = asset(`m/keys/${key}_1.webp`);

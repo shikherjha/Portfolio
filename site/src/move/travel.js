@@ -25,8 +25,20 @@ export async function enterPlace(key) {
   hideSpots();
   const cameFrom = state.place;
   const loading = build(key); // on a phone this may be a fresh build: the fly-in and the fade cover it
-  if (cameFrom) await leave(cameFrom, key, PLACES[key].title);
-  const place = await loading;
+  let place;
+  try {
+    if (cameFrom) await leave(cameFrom, key, PLACES[key].title);
+    place = await loading;
+  } catch {
+    // it didn't load (a dropped connection, usually): stay where you are, with everything working
+    $('#fade').style.opacity = 0;
+    $('#bars').classList.remove('on');
+    if (cameFrom) makeSpots(cameFrom);
+    controls.enabled = true;
+    state.busy = false;
+    toast("That didn't load. Check the connection and try again.");
+    return;
+  }
 
   showPlace(key);
   showHint(hintFor(place));
