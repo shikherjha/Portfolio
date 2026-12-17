@@ -14,6 +14,8 @@ import {hideSpots, makeSpots} from '../ui/spots.js';
 import {toast} from '../ui/toast.js';
 import {fly, homeShot, roomStand, setCamera, settle, shotFrom} from './camera.js';
 import {ride} from './ride.js';
+import {STOPS} from './ride-stops.js';
+import {walkInClose} from './walk.js';
 
 export async function enterPlace(key) {
   if (state.inMoment && dropMoment()) ride.start();
@@ -43,9 +45,12 @@ export async function enterPlace(key) {
   showPlace(key);
   showHint(hintFor(place));
   $('#back').style.display = key === 'roofs' ? 'none' : 'block';
-  const home = homeShot(key);
+  // phones arrive on foot on his roof, not at the whole-block view (see walkInClose)
+  const closeOnRoof = key === 'roofs' && innerWidth <= 700 && cameFrom && !state.riding;
+  const home = closeOnRoof ? STOPS.find(s => s.name === 'Me').shot() : homeShot(key);
   if (cameFrom) await land(key, home, place.meta.cameras);
   else setCamera(home);
+  if (closeOnRoof) walkInClose(null);
 
   settle();
   place.eye = camera.position.y;

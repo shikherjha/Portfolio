@@ -18,6 +18,7 @@ import {makeSpots} from '../ui/spots.js';
 import {applyOrbit, cancelFlight, ease, lensFov, roomStand, settle} from './camera.js';
 import {pendingStep} from './collisions.js';
 import {STOPS, firstStopOf, lastStopOf} from './ride-stops.js';
+import {walkInClose} from './walk.js';
 
 const LAST = STOPS.length - 1;
 const fade = $('#fade');
@@ -138,6 +139,11 @@ function stop({quiet = false} = {}) {
   settle();
   controls.enabled = true;
   controls.update();
+  if (!quiet && state.place === 'roofs' && innerWidth <= 700 && !PLACES.roofs.freeFlight) {
+    // from the opening view, into the "That's me" shot on his roof; from any other roof stop, walk from there
+    const atOverview = Math.round(position) === firstStopOf('roofs');
+    walkInClose(atOverview ? STOPS.find(s => s.name === 'Me').shot() : null);
+  }
   $('#back').style.display = state.place === 'roofs' ? 'none' : 'block';
   $('#free').setAttribute('aria-checked', 'true');
   if (!state.inMoment && !quiet) keycaps.show();

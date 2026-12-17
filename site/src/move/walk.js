@@ -9,7 +9,7 @@ import {camera, canvas, controls, pointerNdc} from '../scene/renderer.js';
 import {clamp} from '../scene/util.js';
 import {hideHint} from '../ui/hint.js';
 import {keycaps} from '../ui/keycaps.js';
-import {applyOrbit, settle} from './camera.js';
+import {applyOrbit, cancelFlight, fly, settle} from './camera.js';
 import {firstHit, moveBy, pendingStep} from './collisions.js';
 import {heldKeys, stick, walkingKey} from './held-keys.js';
 
@@ -114,6 +114,7 @@ export function stepKeyboard(dt) {
 
 /** The first key on the roof trades the model view for flying through it. */
 function startFreeFlight(place) {
+  cancelFlight(); // the visitor has taken over from any glide
   place.freeFlight = true;
   document.body.classList.add('flying');
   applyOrbit(place);
@@ -142,5 +143,21 @@ export function setUpWalking() {
   addEventListener('blur', () => {
     heldKeys.clear();
     keycaps.clear();
+  });
+}
+
+/**
+ * Phones walk on the roof itself. The whole-block view is too wide to walk in, and his name and numbers
+ * would sit under the stick and the E/Q keys, so the camera glides in close (to `shot`, when given) and
+ * the flight starts there.
+ */
+export function walkInClose(shot) {
+  const place = PLACES.roofs;
+  document.body.classList.add('flying');
+  if (!shot) return startFreeFlight(place);
+  state.flying = true;
+  fly(shot, 1100).then(() => {
+    state.flying = false;
+    if (!place.freeFlight && !state.riding) startFreeFlight(place);
   });
 }
