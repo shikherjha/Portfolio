@@ -57,7 +57,7 @@ export const PANELS = {
     <div class="c">Joined in June while still at Auric. Did both till mid July, shipped at both.</div></div>
     <p class="links"><a class="work" href="work/samora.html" data-work="samora">How I built it →</a></p>`},
   films: {style: "ticket", title: "Bedsheet Cinema", tag: "Admit one · rooftop · the ones I'd watch again", body: `
-    <ol class="films"><li>Your Name<span>watched a lot</span></li><li>Atonement</li><li>Better Days<span>the Chinese one</span></li><li>The Perks of Being a Wallflower</li><li>Good Will Hunting</li><li>About Time</li><li>Me Before You</li><li>'96<span>the Tamil one</span></li><li>October</li><li>Rockstar</li><li>Laila Majnu</li><li>Sardar Udham</li><li>Weathering with You</li><li>I Want to Eat Your Pancreas</li><li>The Garden of Words</li><li>Dune</li><li>Avengers</li><li>Harry Potter<span>Ravenclaw, probably</span></li></ol>`},
+    <ol class="films"><li>Your Name<span>watched a lot</span></li><li>Atonement</li><li>Better Days<span>the Chinese one</span></li><li>The Perks of Being a Wallflower</li><li>Good Will Hunting</li><li>About Time</li><li>Me Before You</li><li>'96<span>the Tamil one</span></li><li>October</li><li>Rockstar</li><li>Laila Majnu</li><li>Sardar Udham</li><li>Weathering with You</li><li>I Want to Eat Your Pancreas</li><li>The Garden of Words</li><li>Dune</li><li>Avengers</li><li>Harry Potter<span>Ravenclaw</span></li></ol>`},
   projects: {style: "code", title: "projects.go", tag: "some people watch films to relax", body: `
 <pre><i>// my comfort, my hobby: build it, break it, build it again</i>
 <b>relay</b>   := HackOn{ by: <s>"Amazon"</s>, rank: <u>4</u>, of: <u>70000</u> }  <i>// AI returns</i>
