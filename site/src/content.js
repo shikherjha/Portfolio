@@ -117,7 +117,7 @@ export const PANELS = {
 
 export const EGGS = {
   cow: "This is Bhola. Couldn't have been any other name.",
-  poha: "Indori poha. Best thing you'll ever eat, hands down. At home my mother makes it. I don't eat it outside.",
+  poha: "Indori poha. Best thing you'll ever eat, hands down. Had it in Indore, came back making it myself.",
   dog: "Smokey. First year, we picked up a stray who was about to die and kept him in our hostel room for a month. Not allowed. He slept in my bed.",
   chai: "I don't drink chai. Yes, in Delhi. I'm here for the bun maska.",
   uncle: "Uncle ji, watching me stand at a chai stall and order only bun maska.",
