@@ -122,7 +122,7 @@ export const EGGS = {
   chai: "I don't drink chai. Yes, in Delhi. I'm here for the bun maska.",
   uncle: "Uncle ji, watching me stand at a chai stall and order only bun maska.",
   bhavya: "Bhavya. Watching How I Met Your Mother, again. I talk, he listens. Every time I was down, he was right there. Lying down, but there.",
-  bottles: "Don't drink, kids. Don't vape either. Recycle. These are only here because they look good on the shelf. Hi, mummy.",
+  bottles: "Souvenirs from the flat. Good nights and bad nights. Not telling which was which.",
   poster: "Yes, that wallpaper. It was really there. It stays.",
   cake: "Wenger's rum pastry. It was a gift. The cake was gone in a minute, the box stayed with me for a year and a half. Hopeless romantic.",
   lily: "The bouquet will die. The fake flower never will.",
