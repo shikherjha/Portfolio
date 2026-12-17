@@ -5,6 +5,7 @@ import {$} from '../dom.js';
 import {SOUND} from '../sound.js';
 import {actions, state} from '../state.js';
 import {fly, lensFov} from '../move/camera.js';
+import {rollCredits} from './cinema.js';
 import {choreography, findPieces, hidePieces, paintShopName, pieces} from './moment-props.js';
 import {PLACES} from './places.js';
 import {camera, controls} from './renderer.js';
@@ -21,7 +22,7 @@ const LINES = {
   ],
   films: [
     'Bedsheet Cinema',
-    'A bedsheet on the roof and the films I watch again. One little clay scene for each.',
+    "A bedsheet on the roof and the films I'd watch again. The list is rolling on the sheet.",
   ],
   samora: [
     'Samora AI · YC W26',
@@ -69,12 +70,14 @@ export async function playMoment(key) {
   if (current !== group) return;
   controls.enabled = true;
   startedAt = performance.now();
+  if (group === 'cin') rollCredits(true); // the full list, as end credits on the sheet
 }
 
 /** @param quick leave the camera where it is, because something else is about to take it */
 export function stopMoment(quick) {
   if (!current) return;
   hidePieces(current);
+  if (current === 'cin') rollCredits(false);
   current = null;
   $('#mo').classList.remove('on');
   document.body.classList.remove('moment');
@@ -156,7 +159,7 @@ function showCard(key) {
     key === 'storeos'
       ? `<form id="mof"><input maxlength="26" placeholder="What do you sell?" aria-label="What do you sell?" autocomplete="off"><button>Build it</button></form>`
       : '';
-  const more = `<a href="#" data-full="${key}">${key === 'films' ? 'The full list' : 'The details'}</a>`;
+  const more = key === 'films' ? '' : `<a href="#" data-full="${key}">The details</a>`; // the films' list rolls on the sheet
   const card = $('#mo');
   card.innerHTML =
     `<button class="x" aria-label="Close">×</button><h3>${title}</h3><p>${line}</p>` +
