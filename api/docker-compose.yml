@@ -44,9 +44,10 @@ services:
       LONGEST_CALL_SECONDS: ${LONGEST_CALL_SECONDS:-}
       API_HOST: 0.0.0.0
       API_PORT: "8080"
-    # Only this machine can reach it; the tunnel or a reverse proxy brings callers in.
+    # Only this machine can reach it; the tunnel or a reverse proxy brings callers in. Behind AWS API Gateway
+    # set API_BIND=0.0.0.0 and let the security group admit only the gateway's VPC link.
     ports:
-      - "127.0.0.1:${API_PUBLISH_PORT:-8080}:8080"
+      - "${API_BIND:-127.0.0.1}:${API_PUBLISH_PORT:-8080}:8080"
     healthcheck:
       test:
         - CMD
