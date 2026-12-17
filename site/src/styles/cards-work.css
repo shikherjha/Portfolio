@@ -1,0 +1,401 @@
+/* What each card looks like: startups, jobs, cinema, Metro and résumé. */
+/* STD booth slip (Samora) */
+.std {
+  background: #e9b52b;
+  padding: 18px;
+  border-radius: 18px 18px 8px 8px;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.6),
+    inset 0 -10px 0 #c99216;
+}
+.std > h2,
+.std > .tag {
+  display: none;
+}
+.std .meter {
+  background: #160d06;
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 26px/1 VT323;
+  color: #ff4a2a;
+  text-shadow: 0 0 8px #ff2a0a;
+}
+.std .meter b {
+  font: 36px/1 VT323;
+  font-weight: 400;
+}
+.std .slip {
+  margin-top: 14px;
+  background: #fbf8ef;
+  padding: 18px 16px 20px;
+  font:
+    14px/1.55 'Courier Prime',
+    monospace;
+  color: #1d1a14;
+  box-shadow: 0 6px 0 #d8d2c2;
+  animation: print 1.4s steps(14) both 0.25s;
+  transform-origin: top;
+}
+@keyframes print {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.std .slip h3 {
+  margin: 0;
+  text-align: center;
+  font:
+    700 18px/1.2 'Courier Prime',
+    monospace;
+}
+.std .slip .c {
+  text-align: center;
+  color: #6a6355;
+}
+.std .slip hr {
+  border: 0;
+  border-top: 1px dashed #9a9384;
+  margin: 10px 0;
+}
+.std .slip .r {
+  display: flex;
+  gap: 8px;
+}
+.std .slip .r span {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.std .slip .r span::after {
+  content: ' ..............................................';
+  color: #9a9384;
+}
+.std .links a {
+  background: #1d1a14;
+  color: #fbf8ef;
+}
+.std .links a.work {
+  background: #ff4a2a;
+  color: #fff;
+}
+/* bar tab (Signal) */
+.tab {
+  background: #32241b;
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.tab > h2,
+.tab > .tag {
+  display: none;
+}
+.tab .bill {
+  background: #f9f6f1;
+  border-radius: 12px;
+  padding: 22px 20px;
+  color: #32241b;
+  font-family: Inter, system-ui, sans-serif;
+}
+.tab .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.tab .top b {
+  font:
+    800 32px/1 Unbounded,
+    sans-serif;
+}
+.tab .top span {
+  font:
+    600 11px/1 Inter,
+    sans-serif;
+  letter-spacing: 0.14em;
+  color: #996933;
+}
+.tab .say {
+  font:
+    italic 21px/1.25 'Instrument Serif',
+    serif;
+  color: #996933;
+  margin: 6px 0 12px;
+}
+.tab .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid #e7dccb;
+  font-size: 14.5px;
+}
+.tab .row b {
+  font-weight: 700;
+}
+.tab p {
+  font-size: 14.5px !important;
+  margin: 12px 0 4px;
+}
+.tab .links a {
+  background: none;
+  border: 2px solid #32241b;
+  color: #32241b;
+}
+.tab .links a.ext {
+  background: #1745cf;
+  color: #fff;
+  border-color: #1745cf;
+  box-shadow: 3px 3px 0 #000;
+}
+/* shop bill (storeOS) */
+.bill2 {
+  background: #14110d;
+  padding: 22px;
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.bill2 > h2,
+.bill2 > .tag {
+  display: none;
+}
+.bill2 .rc {
+  background: #f6f4ef;
+  padding: 20px 18px 30px;
+  font:
+    14px/1.55 'Courier Prime',
+    monospace;
+  color: #14110d;
+  animation: print 1.4s steps(14) both 0.25s;
+  -webkit-mask:
+    linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,
+    radial-gradient(circle at 6px 100%, transparent 6px, #000 6.5px) bottom/12px 11px repeat-x;
+}
+.bill2 .wm {
+  text-align: center;
+  font:
+    600 30px/1 Inter,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.bill2 .wm i {
+  font:
+    italic 34px/1 'Instrument Serif',
+    serif;
+  color: #e8622f;
+}
+.bill2 .c {
+  text-align: center;
+  color: #6a6355;
+}
+.bill2 hr {
+  border: 0;
+  border-top: 1px dashed #9a9384;
+  margin: 10px 0;
+}
+.bill2 .r {
+  display: flex;
+  gap: 8px;
+}
+.bill2 .r span {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.bill2 .r span::after {
+  content: ' ..............................................';
+  color: #9a9384;
+}
+.bill2 .sell {
+  margin-top: 14px;
+  color: #f6f4ef;
+  font: 600 14px/1.4 var(--ui);
+}
+.bill2 .sell div {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.bill2 .sell input {
+  flex: 1;
+  min-width: 0;
+  font:
+    600 15px Inter,
+    sans-serif;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 2px solid #f6f4ef;
+  background: #fff;
+  color: #14110d;
+}
+.bill2 .sell button {
+  font: 700 14px var(--ui);
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 0;
+  background: #e8622f;
+  color: #fff;
+  cursor: pointer;
+}
+.bill2 .links {
+  margin-top: 14px;
+}
+.bill2 .links a {
+  background: #f6f4ef;
+  color: #14110d;
+}
+.bill2 .links a.work {
+  background: linear-gradient(90deg, #ffd27a, #ff9a4d, #e8622f);
+  color: #14110d;
+}
+/* cinema ticket */
+.ticket {
+  background: #ffcf5a;
+  color: #2b1a05;
+  padding: 28px 26px;
+  border-radius: 10px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  -webkit-mask:
+    radial-gradient(circle at 0 50%, transparent 14px, #000 15px) left/51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 14px, #000 15px) right/51% 100% no-repeat;
+}
+.ticket h2 {
+  font: 400 44px/1 var(--sign);
+  color: #9b1c1c;
+}
+.ticket .tag {
+  font: 700 11px var(--ui);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin: 6px 0 14px;
+  border-bottom: 2px dashed #2b1a0555;
+  padding-bottom: 12px;
+}
+.films {
+  padding-left: 20px;
+  margin: 0;
+}
+.films li {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.films span {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  opacity: 0.7;
+}
+/* metro */
+.metro {
+  background: #f4f4f2;
+  color: #1b1b1b;
+  padding: 28px 26px;
+  border-radius: 4px;
+  border-top: 14px solid #e2312f;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.metro h2 {
+  font: 800 32px/1 var(--ui);
+}
+.metro .tag {
+  font: 600 12px var(--ui);
+  color: #666;
+  margin: 6px 0 16px;
+}
+.route {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+  position: relative;
+}
+.route:before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 10px;
+  bottom: 10px;
+  width: 6px;
+  border-radius: 3px;
+  background: #e2312f;
+}
+.route li {
+  position: relative;
+  padding: 0 0 18px 36px;
+}
+.route i {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid #e2312f;
+}
+.route li.hl i {
+  border-color: #ffb04a;
+}
+.route li.next i {
+  background: #e2312f;
+  animation: pulse 2s infinite;
+}
+.route b {
+  display: block;
+  font-size: 16px;
+}
+.route span {
+  font-size: 13px;
+  color: #666;
+}
+/* paper */
+.paper {
+  background: #fbfaf6;
+  color: #222;
+  padding: 34px 28px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  transform-origin: top;
+}
+.paper .sheet {
+  position: relative;
+  display: block;
+  margin: 2px 0 16px;
+  height: 230px;
+  overflow: hidden;
+  border: 1px solid #e3dfd3;
+  box-shadow: 0 6px 18px rgba(60, 40, 20, 0.16);
+  transform: rotate(-1.2deg);
+}
+.paper .sheet img {
+  display: block;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent 98%);
+  mask-image: linear-gradient(#000 70%, transparent 98%);
+}
+.paper .sheet i {
+  position: absolute;
+  right: 18px;
+  top: 88px;
+  width: 108px;
+  height: 104px;
+  border-radius: 50%;
+  border: 7px solid rgba(146, 84, 30, 0.34);
+  border-right-color: rgba(146, 84, 30, 0.16);
+  border-bottom-width: 4px;
+  box-shadow:
+    inset 0 0 7px rgba(146, 84, 30, 0.35),
+    0 0 3px rgba(146, 84, 30, 0.3);
+  transform: rotate(24deg);
+  mix-blend-mode: multiply;
+}
+.paper h2 {
+  font: 800 30px/1 var(--ui);
+}
+.paper .tag {
+  color: #888;
+  font-size: 12px;
+  margin: 6px 0 14px;
+}

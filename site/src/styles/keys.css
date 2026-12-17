@@ -1,0 +1,155 @@
+/* The clay keycaps that teach walking. */
+#keys {
+  position: fixed;
+  left: 24px;
+  bottom: 22px;
+  z-index: 6;
+  display: none;
+  transform-origin: 0 100%;
+  user-select: none;
+}
+#keys.on {
+  display: block;
+}
+body.moment #keys,
+body.tour #keys {
+  display: none;
+}
+#keys p {
+  display: none;
+  margin: 0 0 14px;
+  text-align: center;
+  font: 800 34px/1.1 var(--ui);
+}
+#keys.big p {
+  display: block;
+}
+#keys .caps {
+  display: grid;
+  grid-template-columns: repeat(3, 54px) 18px 54px 18px 66px;
+  grid-template-areas: '. w . . e . m' 'a s d . q . m';
+  gap: 2px 2px;
+  align-items: end;
+  transition: none;
+}
+#keys .k {
+  all: unset;
+  position: relative;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  touch-action: none;
+}
+#keys .k img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 4px 5px rgba(30, 15, 5, 0.4));
+}
+#keys .k .dn {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+#keys .k.on img {
+  opacity: 0;
+}
+#keys .k.on .dn {
+  opacity: 1;
+}
+#keys .k span {
+  display: none;
+}
+#keys .k-w {
+  grid-area: w;
+}
+#keys .k-a {
+  grid-area: a;
+}
+#keys .k-s {
+  grid-area: s;
+}
+#keys .k-d {
+  grid-area: d;
+}
+#keys .k-q {
+  grid-area: q;
+}
+#keys .k-e {
+  grid-area: e;
+}
+#keys .k-m {
+  grid-area: m;
+  align-self: center;
+  cursor: default !important;
+}
+#keys.big {
+  left: 50%;
+  bottom: 50%;
+  transform: translate(-50%, 50%);
+  padding: 26px 34px 30px;
+  border-radius: 26px;
+  background: #fff4dc;
+  color: #22150d;
+  box-shadow: 0 24px 70px rgba(20, 8, 0, 0.45);
+  animation: kin 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+#keys.big .caps {
+  grid-template-columns: repeat(3, 96px) 26px 96px 26px 120px;
+  gap: 22px 4px;
+}
+#keys.big .k span {
+  display: block;
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: 100%;
+  text-align: center;
+  font: 700 13px/1 var(--ui);
+  margin-top: 1px;
+  white-space: nowrap;
+}
+#keys.big .k {
+  animation: kdrop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+#keys.big .k-a {
+  animation-delay: 0.08s;
+}
+#keys.big .k-s {
+  animation-delay: 0.16s;
+}
+#keys.big .k-d {
+  animation-delay: 0.24s;
+}
+#keys.big .k-q {
+  animation-delay: 0.34s;
+}
+#keys.big .k-e {
+  animation-delay: 0.42s;
+}
+#keys.big .k-m {
+  animation-delay: 0.5s;
+}
+@keyframes kdrop {
+  0% {
+    transform: translateY(-70vh) rotate(-25deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes kin {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #keys,
+  #keys .k {
+    animation: none !important;
+  }
+}
