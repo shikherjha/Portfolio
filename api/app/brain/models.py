@@ -1,6 +1,7 @@
 """Talks to the two models: Claude for the facts, a fast Sarvam model for the first sentence."""
 
 import json
+import logging
 import re
 from collections.abc import AsyncIterator
 from typing import Any
@@ -13,6 +14,8 @@ from app.brain.fixed_lines import Turn
 from app.brain.guards import DOES_NOT_KNOW, TALKS_ABOUT_NOTES
 from app.config import Settings
 from app.costs import Spending
+
+log = logging.getLogger("portfolio.call")
 
 Message = dict[str, str]
 
@@ -97,12 +100,29 @@ class Models:
                 "output_config": {"effort": "low"},
             },
         ) as stream:
-            async for text in stream.text_stream:
-                yield text
-            final = await stream.get_final_message()
-            self.spending.record(final.usage)
-            if final.stop_reason == "refusal":
-                yield REFUSAL
+            recorded = False
+            try:
+                async for text in stream.text_stream:
+                    yield text
+                final = await stream.get_final_message()
+                self.spending.record(final.usage)
+                recorded = True
+                if final.stop_reason == "refusal":
+                    yield REFUSAL
+            finally:
+                # A cancelled answer (the fast opening won, or the caller cut in) is billed too.
+                if not recorded:
+                    self._record_so_far(stream)
+
+    def _record_so_far(self, stream: Any) -> None:
+        try:
+            usage = stream.current_message_snapshot.usage
+        except Exception:  # noqa: BLE001  cancelled before the answer began: nothing to read
+            return
+        try:
+            self.spending.record(usage)
+        except Exception:  # noqa: BLE001  never let bookkeeping break a hang-up
+            log.warning("could not record the cost of a cancelled answer")
 
     async def write_opening(self, messages: list[Message]) -> str:
         """The first sentence from the fast model, whole, or an empty string."""

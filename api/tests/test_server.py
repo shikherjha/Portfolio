@@ -109,12 +109,13 @@ async def test_busy_is_429(client_for, make_settings) -> None:
     assert response.headers["Access-Control-Allow-Origin"] == "https://shikher.example"
 
 
-async def test_end_frees_a_place(client_for, make_settings) -> None:
+async def test_end_from_the_page_does_not_free_a_place(client_for, make_settings) -> None:
+    # Only the worker frees a place, when its call is really over (see CallLimits.end_call).
     client = await client_for(make_settings(CALLS_AT_ONCE="1"))
     room = (await (await client.post("/call", json={}, headers=SITE)).json())["room"]
     ended = await client.post("/call", json={"end": room}, headers=SITE)
     assert ended.status == 200 and await ended.json() == {}
-    assert (await client.post("/call", json={}, headers=SITE)).status == 200
+    assert (await client.post("/call", json={}, headers=SITE)).status == 429
 
 
 async def test_limits_survive_a_restart(client_for, make_settings) -> None:

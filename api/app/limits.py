@@ -38,9 +38,18 @@ class CallLimits:
         return room
 
     def end_call(self, room: str) -> None:
-        """Frees a place among the calls at once. The call still counts for the day."""
+        """Frees a place among the calls at once. The call still counts for the day.
+
+        Only the worker calls this, when its call is over. A browser saying "end" would let a script
+        start and "end" calls over and over while the rooms and agents kept running."""
         with self._database.transaction() as connection:
             connection.execute("UPDATE calls SET ended = 1 WHERE room = ?", (room,))
+
+    def is_open(self, room: str) -> bool:
+        """True for a room handed out by /call that has not ended yet. A token used a second time,
+        after its call ended, would otherwise start a new call without going through the limits."""
+        rows = self._database.read("SELECT ended FROM calls WHERE room = ?", (room,))
+        return bool(rows) and rows[0][0] == 0
 
     def delete_old(self) -> None:
         with self._database.transaction() as connection:

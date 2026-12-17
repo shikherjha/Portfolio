@@ -30,6 +30,8 @@ from app.brain.models import CLAUDE_MODEL, Models
 from app.brain.prompts import PERSONA
 from app.brain.reply import Notes, speak
 from app.config import ConfigError, Settings, load_settings
+from app.database import Database
+from app.limits import CallLimits
 from app.log_filter import keep_words_out_of_logs
 from app.speech_names import stream_for_voice
 from app.turn_holding import WholeTurnSTT
@@ -140,6 +142,16 @@ def prewarm(process: JobProcess) -> None:
 
 async def answer_call(ctx: JobContext) -> None:
     settings = load_settings("agent")
+    limits = CallLimits(Database(settings.database_path), settings)
+    if not limits.is_open(ctx.room.name):
+        log.info("call refused: room was not handed out, or has ended")
+        await ctx.delete_room()
+        return
+
+    async def free_place(*_: Any) -> None:
+        limits.end_call(ctx.room.name)
+
+    ctx.add_shutdown_callback(free_place)
     ears = _hearing(settings)
     session = AgentSession(
         llm=ClaudeLabel(),

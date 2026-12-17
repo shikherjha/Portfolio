@@ -29,6 +29,11 @@ COPY --from=build /opt/venv /opt/venv
 COPY --from=build /opt/models /opt/models
 WORKDIR /app
 COPY app ./app
+# What virtual me knows is not in the repository (see .gitignore). Without it the worker would talk with no
+# persona, so the image refuses to build. The time zone check keeps the daily limits on Indian midnight.
+RUN test -s app/content/persona.md && test -s app/content/memory.md \
+    || { echo "Copy persona.md and memory.md into app/content/ before building." >&2; exit 1; } \
+    && python -c "from zoneinfo import ZoneInfo; ZoneInfo('Asia/Kolkata')"
 ENV PATH=/opt/venv/bin:$PATH \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \

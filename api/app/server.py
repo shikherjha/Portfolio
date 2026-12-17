@@ -71,7 +71,7 @@ async def handle_call(request: web.Request) -> web.Response:
 
     limits = request.app[LIMITS]
     if body.end:
-        limits.end_call(body.end)
+        # Accepted so older pages don't see an error; the worker frees the place when the call is over.
         return web.json_response({}, headers=headers)
 
     room = limits.start_call(_client_ip(request))
@@ -137,6 +137,7 @@ def _client_ip(request: web.Request) -> str:
         address = request.headers.get(header, "").split(",")[-1].strip()
         if is_ip_address(address):
             return address
+        log.warning("no caller address in %s; every caller now shares one limit", header)
     return request.remote or "unknown"
 
 

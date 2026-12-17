@@ -172,3 +172,12 @@ def test_cache_prices(make_settings: Callable[..., Settings], clock: Clock) -> N
     )
     assert round(spending.record(cached), 6) == 2.60
     assert round(spending.today(), 6) == 2.60
+
+
+def test_only_a_handed_out_room_is_open(make_settings: Callable[..., Settings], clock: Clock) -> None:
+    limits = limits_for(make_settings(), clock)
+    room = limits.start_call("1.2.3.4")
+    assert room and limits.is_open(room)
+    assert not limits.is_open("portfolio-made-up")
+    limits.end_call(room)
+    assert not limits.is_open(room)
