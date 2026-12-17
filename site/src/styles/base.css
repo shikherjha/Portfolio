@@ -1,0 +1,48 @@
+/* Colours, fonts and the canvas. Everything else builds on these variables. */
+:root {
+  --ink: #f3ead8;
+  --dim: rgba(243, 234, 216, 0.6);
+  --glass: rgba(10, 12, 30, 0.62);
+  --line: rgba(243, 234, 216, 0.14);
+  --hot: #ffb04a;
+  --pink: #ff6f8f;
+  --sign: 'Yatra One', serif;
+  --ui: 'Baloo 2', 'Bricolage Grotesque', system-ui, sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #04061a;
+  color: var(--ink);
+  font-family: var(--ui);
+}
+canvas {
+  display: block;
+  touch-action: none;
+}
+a {
+  color: inherit;
+}
+/* a glow behind text that sits straight on the scene: dark at night, light by day */
+:root {
+  --halo: 0 1px 14px rgba(4, 6, 26, 0.75), 0 0 3px rgba(4, 6, 26, 0.6);
+}
+body.stage-day {
+  --halo: 0 0 10px rgba(214, 236, 240, 0.9), 0 0 22px rgba(214, 236, 240, 0.7);
+}
+/* painted over the roof model to fake a tilt-shift lens */
+#tilt {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  backdrop-filter: blur(3.5px);
+  -webkit-backdrop-filter: blur(3.5px);
+  mask-image: linear-gradient(to bottom, #000 0, transparent 24%, transparent 72%, #000 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, transparent 24%, transparent 72%, #000 100%);
+}

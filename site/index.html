@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Shikher Jha · The Roofs</title>
+    <meta name="description" content="Founder of Signal and storeOS. Come up to the roof in old Delhi, see what I build, or call the clay version of me.">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" id="fav" type="image/png" href="/icons/awake.png">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Shikher Jha">
+    <meta property="og:url" content="https://shikher.me/">
+    <meta property="og:title" content="Shikher Jha · The Roofs">
+    <meta property="og:description" content="Founder of Signal and storeOS. Come up to the roof.">
+    <meta property="og:image" content="https://shikher.me/og/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Clay figure of Shikher with a laptop, sitting between the clay letters of his name">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shikher.me/og/og.jpg">
+    <script>
+    /* The tab icon is my clay head. It blinks now and then, glances when you move, and falls asleep while you're on another tab, so the sleeping face is what you see in the tab bar. */
+    (() => {
+      const el = () => document.getElementById('fav'), Q = new URLSearchParams(location.search);
+      let tod = Q.get('stage'); try { tod = tod || sessionStorage.getItem('tod') } catch (e) {}
+      if (tod !== 'day' && tod !== 'night') { const h = new Date().getHours(); tod = h >= 6 && h < 18 ? 'day' : 'night' }
+      const night = tod === 'night', face = n => night ? (n === 'asleep' ? 'night_asleep' : 'night') : n;
+      ['awake', 'blink', 'half', 'glance', 'glance_blink', 'asleep', 'night', 'night_asleep'].forEach(n => { const i = new Image(); i.src = '/icons/' + n + '.png' });
+      const set = n => { const f = el(); if (f) f.href = '/icons/' + face(n) + '.png' };
+      let base = 'awake', busy = false;
+      const blink = () => { if (document.hidden || busy || night) return; busy = true; set(base === 'glance' ? 'glance_blink' : 'blink'); setTimeout(() => { set('half'); setTimeout(() => { set(base); busy = false }, 70) }, 110) };
+      (function loop() { setTimeout(() => { blink(); loop() }, 2600 + Math.random() * 3800) })();
+      let gl; addEventListener('pointermove', () => { if (document.hidden || night) return; if (base !== 'glance') { base = 'glance'; set('glance') } clearTimeout(gl); gl = setTimeout(() => { base = 'awake'; set('awake') }, 900) }, {passive: true});
+      document.addEventListener('visibilitychange', () => set(document.hidden ? 'asleep' : 'awake'));
+    })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Yatra+One&family=JetBrains+Mono:wght@400;700&family=Baloo+2:wght@500;700;800&family=VT323&family=Tiro+Devanagari+Hindi&family=Courier+Prime:wght@400;700&family=Unbounded:wght@600;800&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/index.css" />
+    <link rel="preload" as="image" href="/m/load/sculpt.webp" fetchpriority="high" />
+  </head>
+  <body>
+    <!-- the first screen -->
+    <div id="load">
+      <div>
+        <div class="sculpt" aria-hidden="true"><div class="clayme"></div></div>
+        <p class="cnt" aria-hidden="true"><i></i><b>FRAME 01</b><span> / 32</span></p>
+        <p class="who">Shikher Jha <span>Founder of Signal and storeOS</span></p>
+        <div class="kiln">
+          <div>
+            <p id="loadline">Still a lump. Give it a second.</p>
+            <button id="enter">Come up to the roof</button>
+          </div>
+        </div>
+      </div>
+      <div class="bot"><a id="litelink" href="/lite">No 3D, just the facts →</a></div>
+    </div>
+
+    <!-- the ride: caption, mark on the thing it is about, rail of stops -->
+    <div id="scrim"></div>
+    <div id="cap"><div class="in"></div></div>
+    <svg id="wire"><circle r="9" /></svg>
+    <div id="rail"></div>
+
+    <div id="brand">
+      <h1>SHIKHER<br />JHA</h1>
+      <p id="line"></p>
+      <p class="proof">
+        <span><b>500+</b>people use Signal</span><span><b>100</b>brands waiting for storeOS</span
+        ><span><b>YC W26</b>founding team, Samora AI</span
+        ><span><b>4th</b>of 70,000+ at HackOn with Amazon</span>
+      </p>
+    </div>
+
+    <nav id="nav">
+      <div class="mline">
+        <span class="coach"></span>
+        <button data-go="roofs" class="on"><i></i><span>Roof</span></button>
+        <b class="seg"></b>
+        <button data-go="room"><i></i><span>Room</span></button>
+        <b class="seg"></b>
+        <button data-go="metro"><i></i><span>Metro</span></button>
+      </div>
+      <div class="tools">
+        <button id="free" role="switch" aria-checked="false" aria-label="Walk around on your own">
+          <span class="m1"><img src="/m/board/ride.webp" alt="" />Ride</span>
+          <span class="m2"><img src="/m/board/walk.webp" alt="" />Walk</span>
+        </button>
+        <button class="count" id="count"></button>
+        <button id="snd" class="ico" aria-label="Turn sound on" title="Sound"></button>
+        <button id="tod" class="ico" aria-label="Switch day or night" title="Day or night"></button>
+        <button id="callme">
+          <img src="/m/board/face.webp" alt="" /><i></i><i></i><i></i><span>Talk to virtual me</span>
+        </button>
+      </div>
+    </nav>
+    <a id="nolite" href="/lite">No 3D →</a>
+    <nav id="tabbar" aria-label="Places">
+      <button data-tab="roofs" class="on"><i></i><span>Roof</span></button>
+      <button data-tab="room"><i></i><span>Room</span></button>
+      <button class="call" data-tab="call"><b></b><span>Call me</span></button>
+      <button data-tab="metro"><i></i><span>Metro</span></button>
+      <a href="/lite"><i></i><span>Flat</span></a>
+    </nav>
+    <button id="back">← Back to the roof</button>
+
+    <div id="spots"></div>
+    <!-- the card under a moment on the roof, and the card on the right -->
+    <div id="mo" role="dialog" aria-label="About this" aria-live="polite"></div>
+    <aside id="panel">
+      <button class="x" aria-label="Close">×</button>
+      <div class="card"></div>
+    </aside>
+    <div id="toast"></div>
+
+    <!-- travelling: black bars, and the name of the next place -->
+    <div id="bars"></div>
+    <div id="fade">
+      <div>
+        <h3></h3>
+        <small></small>
+      </div>
+    </div>
+
+    <!-- the station bar, on foot in the Metro -->
+    <div id="ride">
+      <span class="dot"></span>
+      <div class="txt"><b></b><small></small></div>
+      <button class="more">What happened here</button>
+      <button class="go"></button>
+    </div>
+    <div id="hint">Drag to look around · click anything · some things hide secrets</div>
+
+    <!-- filled in by keycaps.js, reader.js, pick.js and mode-switch.js -->
+    <div id="keys"></div>
+    <div id="reader"></div>
+    <div id="tip"></div>
+    <div id="mode"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
