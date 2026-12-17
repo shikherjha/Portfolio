@@ -195,11 +195,11 @@ footer{max-width:1280px;margin:0 auto;padding:40px var(--pad) 48px;display:flex;
 }
 
 /* the call works here too: a quiet screen with my clay head (it pulses with my voice), the call bar from the roof under it */
-#callroom{position:fixed;inset:0;z-index:8;display:none;place-items:center;text-align:center;background:radial-gradient(circle at 50% 36%,#4a2340,#1d0f22 62%,#120a18)}
+#callroom{position:fixed;inset:0;z-index:8;display:none;place-items:start center;text-align:center;background:radial-gradient(circle at 50% 36%,#4a2340,#1d0f22 62%,#120a18)}
 body.calling #callroom{display:grid}
 body.calling{overflow:hidden}
-#callroom>div{margin-top:-24vh}
-#callroom .face{position:relative;width:min(200px,42vw);aspect-ratio:1;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 40%,#ff9fb4,#ee5f9c)}
+#callroom>div{margin-top:max(7vh,calc(env(safe-area-inset-top) + 24px))} /* from the top: the call's words grow up from the bottom and must never reach the name */
+#callroom .face{position:relative;width:min(200px,42vw,24vh);aspect-ratio:1;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 40%,#ff9fb4,#ee5f9c)}
 #callroom .face:before{content:"";position:absolute;inset:-12%;border-radius:50%;border:3px solid #ff6f8f;transform:scale(calc(1 + var(--lv,0) * .3));opacity:calc(.3 + var(--lv,0) * .7)}
 #callroom .face i{position:absolute;inset:0;border-radius:50%;background:no-repeat 50% 28%/122%;transform-origin:50% 90%;transform:scaleY(calc(1 + var(--open,0) * .035)) translateY(calc(var(--open,0) * -3px))}
 #callroom p{color:#fff8ec;font:800 26px/1.1 var(--ui);margin:22px 0 0}#callroom p span{display:block;font:600 14px/1.3 var(--ui);opacity:.7;margin-top:6px}
@@ -211,3 +211,6 @@ body.calling #callfab{visibility:hidden}
 button.go{border:0;background:none;padding:0;font:inherit;font-weight:700;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){#callfab{transition:none}#callroom .face:before,#callroom .face i{transform:none}}
 a.go[hidden]{display:none}
+
+/* a long answer stays short enough to keep clear of the face and name on a phone */
+@media(max-width:700px){body.calling #call .say{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}body.calling #call .me{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
