@@ -1,6 +1,6 @@
 // Boot: connect the parts, load the roof, open the door. Everything else lives in its own module.
 import './styles/index.css';
-import {DEBUG, LOW, params} from './config.js';
+import {DEBUG, LOW, markOpened, params} from './config.js';
 import {ME} from './content.js';
 import {$} from './dom.js';
 import {SOUND} from './sound.js';
@@ -70,6 +70,7 @@ const loaderScreen = setUpLoaderScreen({onEnter: openTheDoor});
 async function openTheDoor(hideLoader) {
   await enterPlace('roofs');
   hideLoader();
+  markOpened();
   // ?go=metro and ?stop=4 jump ahead
   const place = params.get('go');
   arrive().then(() => {

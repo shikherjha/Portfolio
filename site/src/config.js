@@ -20,7 +20,25 @@ export const LOW =
       /2g/.test(connection.effectiveType || '') ||
       (navigator.deviceMemory || 8) <= 4));
 
-export const SKIP_INTRO = params.has('skip');
+/** True once this tab has opened the roof: the flat page and back, or a reload, shouldn't replay the opening. */
+const SEEN_KEY = 'roof-opened';
+const seenThisTab = () => {
+  try {
+    return sessionStorage.getItem(SEEN_KEY) === '1';
+  } catch {
+    return false; // storage blocked: the opening plays each time, as before
+  }
+};
+export function markOpened() {
+  try {
+    sessionStorage.setItem(SEEN_KEY, '1');
+  } catch {
+    // nothing to remember it in
+  }
+}
+
+// ?skip, or coming back in the same tab: no waiting for the clay face, no Enter, no growing block
+export const SKIP_INTRO = params.has('skip') || seenThisTab();
 
 // The roof is shown as a model on a plinth; ?world shows the raw block instead.
 export const STAGE = params.has('world') ? null : params.get('stage') || 'auto';
