@@ -51,12 +51,64 @@
   #tabbar [data-tab='room'] i { background-image: url('/icons/tab_room.png'); }
   #tabbar [data-tab='metro'] i { background-image: url('/icons/tab_metro.png'); }
   #tabbar a i { background-image: url('/icons/tab_flat.png'); }
+  /* where you are: the Metro line from the desktop runs along the top edge, and its coach stops over your place */
+  #tabbar:before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: -2px;
+    height: 4px;
+    border-radius: 2px;
+    background: #e85d9c;
+    opacity: 0.85;
+  }
+  #tabbar .coach {
+    position: absolute;
+    left: 0;
+    top: -6px;
+    width: 30px;
+    height: 12px;
+    border-radius: 4px;
+    /* three windows, like the coach on the desktop line */
+    background:
+      linear-gradient(90deg, transparent 4px, #2b2f5c 4px 9px, transparent 9px 12.5px, #2b2f5c 12.5px 17.5px, transparent 17.5px 21px, #2b2f5c 21px 26px, transparent 26px) 0 3px / 100% 4px no-repeat,
+      #f3ead8;
+    box-shadow:
+      0 0 10px #e85d9c,
+      inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+    transition: transform 0.9s cubic-bezier(0.6, 0, 0.3, 1);
+    text-decoration: none;
+    pointer-events: none;
+  }
+  #tabbar button:not(.on),
+  #tabbar a {
+    opacity: 0.7;
+  }
   #tabbar .on {
-    color: #8a3b22;
+    color: #3a2418;
   }
   #tabbar .on i {
-    filter: none;
-    transform: translateY(-3px) scale(1.12);
+    filter: drop-shadow(0 4px 0 rgba(138, 59, 34, 0.25));
+    transform: translateY(-3px) scale(1.14);
+  }
+  #tabbar .on span {
+    position: relative;
+  }
+  /* a short pink underline under the place's name, the same pink as the line */
+  #tabbar .on span:after {
+    content: '';
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    bottom: -3px;
+    height: 3px;
+    border-radius: 2px;
+    background: #e85d9c;
+  }
+  #tabbar .call {
+    position: relative;
+    z-index: 1;
   }
   #tabbar .call {
     flex: 0 0 auto;
@@ -100,6 +152,16 @@
   }
   #keys {
     display: none !important;
+  }
+  /* "← Roof": the full label ran under Ride/Walk and the other buttons on the right */
+  #back {
+    left: 10px;
+    top: 12px;
+    padding: 0 13px;
+    line-height: 36px;
+  }
+  #back .long {
+    display: none;
   }
   #panel {
     top: auto !important;

@@ -7,8 +7,14 @@ import {closePanel} from './panels.js';
 
 /** Moves the little coach to a station. */
 export function markStation(key) {
-  for (const button of document.querySelectorAll('#tabbar [data-tab]'))
-    button.classList.toggle('on', button.dataset.tab === key);
+  here = key;
+  for (const button of document.querySelectorAll('#tabbar [data-tab]')) {
+    const isHere = button.dataset.tab === key;
+    button.classList.toggle('on', isHere);
+    if (isHere) button.setAttribute('aria-current', 'location');
+    else button.removeAttribute('aria-current');
+  }
+  parkTabCoach();
   let left = 16;
   for (const button of document.querySelectorAll('#nav [data-go]')) {
     const isHere = button.dataset.go === key;
@@ -17,6 +23,17 @@ export function markStation(key) {
   }
   $('#nav .coach').style.left = left + 'px';
 }
+
+let here = 'roofs';
+
+/** Phones: the same little coach rides the line along the top of the tab bar and stops over where you are. */
+function parkTabCoach() {
+  const tab = document.querySelector(`#tabbar [data-tab="${here}"]`);
+  const coach = $('#tabbar .coach');
+  if (!tab || !coach || !tab.offsetWidth) return;
+  coach.style.transform = `translateX(${tab.offsetLeft + tab.offsetWidth / 2 - coach.offsetWidth / 2}px)`;
+}
+addEventListener('resize', parkTabCoach);
 
 const speakerIcon = on =>
   `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${
@@ -62,6 +79,7 @@ export function setUpNav() {
     button.onclick = () =>
       button.dataset.tab === 'call' ? actions.openPanel('virtual') : actions.enterPlace(button.dataset.tab);
   swipeDownToClose($('#panel'));
+  requestAnimationFrame(parkTabCoach);
   $('#tod').onclick = () => PLACES.roofs.setDay?.(!state.day);
 
   const speaker = $('#snd');

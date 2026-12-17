@@ -215,6 +215,14 @@
   cursor: pointer;
   backdrop-filter: blur(8px);
 }
+#back .short {
+  display: none;
+}
+@media (max-width: 700px) {
+  #back .short {
+    display: inline;
+  }
+}
 #back {
   position: fixed;
   left: 22px;
