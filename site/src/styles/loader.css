@@ -1,0 +1,238 @@
+/* The first screen: clay me being shaped while the roof loads, and the button up to it. */
+#load {
+  position: fixed;
+  inset: 0;
+  z-index: 11;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 24px;
+  transition: opacity 1s;
+  background: linear-gradient(#23255a, #171740 62%, #0c0c26);
+  color: #f3ead8;
+}
+#load.day {
+  background: linear-gradient(#ffe9c9, #ffd3a5 62%, #f6b488);
+  color: #2a1c14;
+}
+#load.open {
+  opacity: 0;
+  pointer-events: none;
+}
+#load .hello {
+  font:
+    400 clamp(64px, 13vw, 150px)/1.25 'Yatra One',
+    serif;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: up 1s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+#load .who {
+  font: 700 clamp(15px, 1.5vw, 19px)/1.3 var(--ui);
+  letter-spacing: 0.02em;
+  margin: 2px 0 34px;
+  opacity: 0;
+  animation: up 0.8s 0.7s forwards;
+}
+#load .who span {
+  opacity: 0.6;
+  font-weight: 500;
+}
+@keyframes up {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+#load .kiln {
+  height: 58px;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  animation: up 0.8s 1.1s forwards;
+}
+#load .bricks {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+#load .bricks i {
+  width: 26px;
+  height: 13px;
+  border-radius: 4px;
+  background: currentColor;
+  opacity: 0.16;
+  transition:
+    opacity 0.4s,
+    transform 0.5s cubic-bezier(0.3, 2.4, 0.5, 1),
+    background 0.4s;
+}
+#load .bricks i.on {
+  opacity: 1;
+  background: #c9694a;
+  transform: translateY(-3px);
+}
+#load #loadline {
+  font: 500 14px/1.3 var(--ui);
+  margin: 0;
+  opacity: 0.7;
+}
+#load #loadline b {
+  font-weight: 700;
+}
+#load button {
+  font: 800 19px/1 var(--ui);
+  background: #c9694a;
+  color: #fff7ea;
+  border: 0;
+  padding: 15px 30px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow:
+    0 5px 0 #8f4129,
+    0 14px 30px rgba(0, 0, 0, 0.25);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+  display: none;
+}
+#load button:hover {
+  transform: translateY(2px);
+  box-shadow:
+    0 3px 0 #8f4129,
+    0 10px 22px rgba(0, 0, 0, 0.25);
+}
+#load button:active {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 #8f4129;
+}
+#load.ready .bricks,
+#load.ready #loadline {
+  display: none;
+}
+#load.ready button {
+  display: inline-block;
+  animation: pop 0.5s cubic-bezier(0.3, 2.2, 0.5, 1);
+}
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+#load .bot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  font: 500 14px/1.3 var(--ui);
+  opacity: 0.75;
+}
+#load .bot a {
+  color: inherit;
+  display: inline;
+  margin: 0 9px;
+  font-size: 14px;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #load .hello,
+  #load .who,
+  #load .kiln {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+#litelink {
+  display: block;
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--dim);
+  text-decoration: none;
+}
+#litelink:hover {
+  color: var(--ink);
+}
+
+/* a lump of clay that becomes me, one stop-motion frame per slice loaded (blender/brand_shots.py, BRAND_ONLY=sculpt) */
+#load .sculpt {
+  position: relative;
+  width: min(320px, 40vh);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  opacity: 0;
+  animation: up 0.8s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+#load .sculpt:before {
+  content: '';
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 214, 160, 0.22), transparent 65%);
+}
+#load.day .sculpt:before {
+  background: radial-gradient(circle at 50% 45%, rgba(255, 250, 240, 0.85), rgba(255, 250, 240, 0.35) 45%, transparent 70%);
+}
+#load .clayme {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url('/m/load/lump.webp') center / 100% no-repeat;
+}
+#load .clayme.sheet {
+  background-size: 600% 600%;
+}
+#load .cnt {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0 0;
+  font: 600 12px/1 ui-monospace, Menlo, monospace;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  animation: up 0.8s 0.5s forwards;
+}
+#load .cnt i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e0303a;
+  animation: rec 1s steps(2) infinite;
+}
+#load.ready .cnt i {
+  background: #6b9b5b;
+  animation: none;
+}
+#load.ready .cnt span {
+  display: none;
+}
+@keyframes rec {
+  50% {
+    opacity: 0.25;
+  }
+}
+#load .sculpt + .cnt + .who {
+  font: 800 clamp(30px, 4.2vw, 46px)/1.05 var(--ui);
+  letter-spacing: -0.01em;
+  margin: 14px 0 26px;
+}
+#load .sculpt + .cnt + .who span {
+  display: block;
+  font: 600 clamp(15px, 1.5vw, 18px)/1.3 var(--ui);
+  letter-spacing: 0.01em;
+  margin-top: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #load .sculpt,
+  #load .cnt,
+  #load .cnt i {
+    animation: none;
+    opacity: 1;
+  }
+}
