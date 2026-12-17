@@ -17,6 +17,23 @@ const KEYS = {
 };
 const onRideCanvas = e => state.riding && e.target === canvas;
 
+// on the ride, the words over the world (titles, captions, the hero line) mustn't stop a scroll or a swipe
+const KEEPS_ITS_INPUT = '#panel, #reader, #load, #mo, dialog, a, button, input, textarea, select, label';
+const scrollsItself = element => {
+  for (let el = element; el && el !== document.body; el = el.parentElement) {
+    const {overflowY} = getComputedStyle(el);
+    if ((overflowY === 'auto' || overflowY === 'scroll') && el.scrollHeight > el.clientHeight + 1) return true;
+  }
+  return false;
+};
+const ridesFrom = (e, {buttonsToo = false} = {}) => {
+  if (!state.riding) return false;
+  if (e.target === canvas) return true;
+  if (!(e.target instanceof Element) || scrollsItself(e.target)) return false;
+  const keeper = e.target.closest(KEEPS_ITS_INPUT);
+  return !keeper || (buttonsToo && keeper.matches('a, button') && !keeper.closest('#panel, #reader, #load, #mo, dialog'));
+};
+
 /** One flick of a trackpad is a long tail of events; it should move one stop, not five. */
 function listenToWheel() {
   let scrolled = 0;
@@ -25,7 +42,7 @@ function listenToWheel() {
   addEventListener(
     'wheel',
     e => {
-      if (!onRideCanvas(e)) return;
+      if (!ridesFrom(e, {buttonsToo: true})) return;
       e.preventDefault();
       e.stopPropagation();
       const now = performance.now();
@@ -67,8 +84,8 @@ function listenToPointer() {
   addEventListener(
     'pointerdown',
     e => {
-      if (!onRideCanvas(e)) return;
-      e.stopPropagation();
+      if (!ridesFrom(e)) return;
+      if (e.target === canvas) e.stopPropagation();
       swipeFrom = e.pointerType === 'touch' ? e.clientY : null;
     },
     true,

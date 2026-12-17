@@ -191,3 +191,8 @@ body.tour #hint {
     transform: translate(-50%, 6px);
   }
 }
+
+/* on the ride a swipe that starts on the words still moves the ride, instead of being taken as a page pan */
+body.tour :is(#cap, #rail, #wire, #scrim, #hint, #line, #ride .txt) {
+  touch-action: none;
+}
