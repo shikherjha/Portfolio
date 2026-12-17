@@ -24,7 +24,8 @@ from livekit.agents import (
 )
 from livekit.agents.cli import run_app
 from livekit.agents.types import FlushSentinel
-from livekit.plugins import cartesia, silero
+from livekit.agents.voice import room_io
+from livekit.plugins import cartesia, noise_cancellation, silero
 
 from app.brain.models import CLAUDE_MODEL, Models
 from app.brain.prompts import PERSONA
@@ -174,7 +175,12 @@ async def answer_call(ctx: JobContext) -> None:
     )
     session.on("close", lambda event: ctx.shutdown(reason="call ended"))
 
-    await session.start(agent, room=ctx.room, record=False)
+    # Background voice cancellation keeps the caller and removes other people talking nearby (a TV,
+    # a room of friends) before the speech detector and the transcriber hear them.
+    hearing = room_io.RoomOptions(
+        audio_input=room_io.AudioInputOptions(noise_cancellation=noise_cancellation.BVC())
+    )
+    await session.start(agent, room=ctx.room, record=False, room_options=hearing)
     await ctx.wait_for_participant()
     session.say(HELLO)
     _end_on_time(ctx, session)

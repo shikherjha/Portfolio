@@ -10,6 +10,7 @@ dependencies = [
     "anthropic",
     "httpx",
     "aiohttp",
+    "livekit-plugins-noise-cancellation==0.3.3",
 ]
 
 [dependency-groups]
