@@ -28,8 +28,7 @@
   position: absolute;
   transform: translate(0, -50%);
   transition: opacity 0.25s;
-  pointer-events: auto;
-  cursor: pointer;
+  pointer-events: none; /* drags and scrolls go through to the world; ui/pick.js finds taps on a dot */
   display: flex;
   align-items: center;
   gap: 7px;
@@ -183,7 +182,7 @@ body.stage .spot span {
   opacity: 0;
   transition: opacity 0.2s;
 }
-body.stage .spot:hover span {
+body.stage .spot.over span {
   opacity: 1;
 }
 /* chat bubble toasts */

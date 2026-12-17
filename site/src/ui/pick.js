@@ -11,7 +11,7 @@ import {camera, canvas, pointerNdc} from '../scene/renderer.js';
 import {isVisible, vec} from '../scene/util.js';
 import {closePanel} from './panels.js';
 import {SPOTS} from './spot-list.js';
-import {useSpot} from './spots.js';
+import {spotAt, useSpot} from './spots.js';
 import {LID} from '../scene/laptop-lid.js';
 import {toast} from './toast.js';
 
@@ -99,6 +99,7 @@ export function setUpPicking() {
   const label = $('#tip');
   let pressed = null;
   let lastLook = 0;
+  let overDot = null;
 
   addEventListener(
     'pointerdown',
@@ -116,6 +117,8 @@ export function setUpPicking() {
       pressed = null;
       const wasDrag = Math.hypot(e.clientX - x, e.clientY - y) > 6 || e.timeStamp - time > 600;
       if (wasDrag) return;
+      const dot = spotAt(e.clientX, e.clientY);
+      if (dot) return dot.click();
       const thing = objectAt(e);
       // while the lid is shut only the stickers answer; tapping off it puts the lid back up
       if (!thing || (LID.shut() && thing.kind !== 'peel')) {
@@ -141,8 +144,15 @@ export function setUpPicking() {
       const now = performance.now();
       if (now - lastLook < 70) return; // a raycast per mouse event would be wasteful
       lastLook = now;
-      const thing = e.target === canvas && !e.buttons && canPick() ? objectAt(e) : null;
-      canvas.style.cursor = thing ? 'pointer' : '';
+      const onWorld = e.target === canvas && !e.buttons && canPick();
+      const dot = onWorld ? spotAt(e.clientX, e.clientY) : null;
+      if (dot !== overDot) {
+        overDot?.classList.remove('over');
+        dot?.classList.add('over');
+        overDot = dot;
+      }
+      const thing = onWorld && !dot ? objectAt(e) : null;
+      canvas.style.cursor = thing || dot ? 'pointer' : '';
       label.classList.toggle('on', !!thing);
       if (!thing) return;
       if (label.textContent !== thing.label) label.textContent = thing.label;

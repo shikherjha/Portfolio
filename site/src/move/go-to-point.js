@@ -5,6 +5,7 @@ import {PLACES} from '../scene/places.js';
 import {camera, canvas, controls, pointerNdc} from '../scene/renderer.js';
 import {hideHint} from '../ui/hint.js';
 import {objectAt} from '../ui/pick.js';
+import {spotAt} from '../ui/spots.js';
 import {fly, settle} from './camera.js';
 import {clampToPlace, firstHit} from './collisions.js';
 
@@ -96,7 +97,7 @@ function setUpClicks() {
     const busy = state.busy || state.flying || !controls.enabled;
     if (!start || !PLACES[state.place]?.look || busy) return;
     const moved = Math.hypot(e.clientX - start.x, e.clientY - start.y) > 6;
-    if (moved || performance.now() - start.time > 400 || objectAt(e)) return;
+    if (moved || performance.now() - start.time > 400 || spotAt(e.clientX, e.clientY) || objectAt(e)) return;
     walkToFloor(e);
   });
   canvas.addEventListener('dblclick', goCloser);

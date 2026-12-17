@@ -17,6 +17,21 @@ const SECRETS = {...EGGS, ...COACH_SECRETS};
 const ray = new THREE.Raycaster();
 let shown = []; // {element, point} of each dot on screen
 
+/**
+ * The dot under a point on screen, or null. The dots let every touch, drag and scroll through to the world
+ * (a drag that starts on one still turns the view), so a tap on one is found here instead.
+ */
+export function spotAt(x, y) {
+  for (let i = shown.length - 1; i >= 0; i--) {
+    const {element} = shown[i];
+    if (!element.offsetParent || element.classList.contains('hid')) continue;
+    if (getComputedStyle(element).visibility !== 'visible') continue;
+    const box = element.getBoundingClientRect();
+    if (x >= box.left && x <= box.right && y >= box.top && y <= box.bottom) return element;
+  }
+  return null;
+}
+
 export function hideSpots() {
   $('#spots').innerHTML = '';
   shown = [];
