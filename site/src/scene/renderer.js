@@ -43,6 +43,20 @@ composer.addPass(new OutputPass());
 
 export const render = () => composer.render();
 
+/**
+ * Compiles the shaders `object` will need, as the frame will draw it (into the effect buffer, lit by
+ * `scene`), so the first frame it is seen doesn't stall. Resolves when the GPU has finished.
+ */
+export function compileAhead(object, scene = object) {
+  const previous = renderer.getRenderTarget();
+  renderer.setRenderTarget(composer.readBuffer);
+  try {
+    return renderer.compileAsync(object, camera, scene);
+  } finally {
+    renderer.setRenderTarget(previous);
+  }
+}
+
 export function setSize(width, height) {
   renderer.setSize(width, height);
   composer.setSize(width, height);

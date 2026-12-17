@@ -10,7 +10,8 @@ import {dressRoofs} from './roofs.js';
 import {dressRoom} from './room.js';
 import {setUpStage} from './stage.js';
 import {skyTexture} from './textures.js';
-import {vec} from './util.js';
+import {compileAhead, renderer} from './renderer.js';
+import {sleep, vec} from './util.js';
 import {detachVirtualMe} from './virtual-me.js';
 
 // Every click, step and dot asks the scene what is in the way; a tree per mesh keeps that cheap.
@@ -105,6 +106,7 @@ async function load(key, place, onProgress) {
     place.move.box = place.coach.box;
     place.move.avoid = peopleToWalkAround(place.anchors);
   }
+  await warmUp(scene);
   if (place.unwanted) {
     // a phone left for the other place while this one was still building: never hold all three at once
     place.colliders = [];
@@ -113,6 +115,32 @@ async function load(key, place, onProgress) {
   }
   place.scene = scene;
   return place;
+}
+
+/**
+ * Compiles every shader and uploads every picture now, behind the loader or the fade, instead of the first
+ * time each thing is seen. The first visit used to stall on each new building as it appeared, so the
+ * opening came out in the wrong order; the browser keeps compiled shaders, so later visits never did.
+ */
+async function warmUp(scene) {
+  try {
+    await Promise.race([compileAhead(scene), sleep(5000)]);
+  } catch (error) {
+    console.warn('warm-up', error); // the place still works; it just compiles as it is first drawn
+  }
+  const pictures = new Set();
+  scene.traverse(o => {
+    for (const material of [].concat(o.material || []))
+      for (const value of Object.values(material)) if (value?.isTexture) pictures.add(value);
+  });
+  let since = performance.now();
+  for (const picture of pictures) {
+    renderer.initTexture(picture);
+    if (performance.now() - since > 12) {
+      await breathe();
+      since = performance.now();
+    }
+  }
 }
 
 const fileFor = place => (LOW ? place.file.replace('.glb', '.lo.glb') : place.file);
