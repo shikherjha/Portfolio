@@ -12,6 +12,7 @@ import {isVisible, vec} from '../scene/util.js';
 import {closePanel} from './panels.js';
 import {SPOTS} from './spot-list.js';
 import {spotAt, useSpot} from './spots.js';
+import {letKiteGo} from '../scene/roofs.js';
 import {LID} from '../scene/laptop-lid.js';
 import {toast} from './toast.js';
 
@@ -28,12 +29,7 @@ const GROUPS = {
     rule(/^char/, 'This guy', 'info', 'me'),
     rule(/^(metro|m_via)/, 'Ride the Metro', 'go', 'metro'),
     rule(/^f_roomx/, 'My room', 'go', 'room'),
-    rule(
-      /^lane_banner/,
-      'Banner',
-      'say',
-      visitor ? visitor.line : 'Put your name up here. Mail me and I will.',
-    ),
+    rule(/^lane_kite/, 'Kite', 'kite', visitor ? visitor.line : 'Put your name up here. Mail me and I will.'),
   ],
   room: [
     rule(/^screen/, 'The scoreboard', 'info', 'standings'),
@@ -124,6 +120,11 @@ export function setUpPicking() {
       if (!thing || (LID.shut() && thing.kind !== 'peel')) {
         if (!thing && LID.shut() && !$('#panel').classList.contains('open')) LID.open();
         return closePanel();
+      }
+      if (thing.kind === 'kite') {
+        letKiteGo();
+        SOUND.tap();
+        return toast(thing.what, '', true);
       }
       if (thing.kind === 'say') {
         SOUND.tap();

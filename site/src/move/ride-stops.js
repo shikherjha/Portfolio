@@ -9,9 +9,9 @@ import {homeShot, lensFov, shotFrom} from './camera.js';
 const from = (pos, tgt, lens) => () => ({pos: vec(pos), tgt: vec(tgt), lens});
 const coachCamera = name => () => shotFrom(PLACES.metro.meta.cameras[name], null, 6);
 
-/** Straight on to the banner across the lane, from the side the roof is on. */
-function bannerShot() {
-  const box = new THREE.Box3().setFromObject(PLACES.roofs.scene.getObjectByName('lane_banner'));
+/** Straight on to the kite in the lane wire, from the side the roof is on, with some wire either side. */
+function kiteShot() {
+  const box = new THREE.Box3().setFromObject(PLACES.roofs.scene.getObjectByName('lane_kite'));
   const tgt = box.getCenter(new THREE.Vector3());
   const size = box.getSize(new THREE.Vector3());
   const home = homeShot('roofs').pos;
@@ -20,18 +20,18 @@ function bannerShot() {
   toward[axis] = Math.sign(home[axis] - tgt[axis]) || 1;
   const halfView = Math.tan((lensFov(32) * Math.PI) / 360);
   const fit = Math.max(size.x, size.z) / 2 / halfView / Math.min(1, camera.aspect);
-  const distance = fit * 1.2 + 1;
+  const distance = fit * 1.6 + 2;
   const pos = tgt.clone().addScaledVector(toward, distance);
   pos.y -= distance * 0.12;
   return {pos, tgt, lens: 32};
 }
 
-/** A link made for someone (?for=) gets its own stop: the welcome banner, with their name on it. */
+/** A link made for someone (?for=) gets its own stop: the kite with their name on it. */
 const welcomeStop = visitor && {
   place: 'roofs',
   name: 'Welcome',
-  shot: bannerShot,
-  caption: {kicker: 'हार्दिक स्वागत', title: 'Welcome', line: visitor.line},
+  shot: kiteShot,
+  caption: {kicker: 'Caught in the wire', title: 'Welcome', line: visitor.line},
 };
 
 // caption: more = a card to open (moreLabel, else "How I built it"); call and mail add their buttons.

@@ -5,7 +5,7 @@ import {VISITORS} from './content.js';
 const slug = (params.get('for') || '').trim();
 
 export const visitor = slug
-  ? VISITORS[slug.toLowerCase()] || {name: slug, line: `You even got a banner. Make yourself at home.`}
+  ? VISITORS[slug.toLowerCase()] || {name: slug, line: `You even got a kite. Make yourself at home.`}
   : null;
 
 /** The name comes straight from the address bar, so it must never be read as HTML. */
