@@ -199,3 +199,14 @@
     padding-bottom: calc(28px + env(safe-area-inset-bottom));
   }
 }
+/* the card under a roof moment and the roof hint sat at the bottom, under this bar: lift them above it (the call button pokes up past the bar's top) */
+@media (max-width: 700px) {
+  #mo {
+    bottom: calc(100px + env(safe-area-inset-bottom));
+    max-height: calc(100% - 200px - env(safe-area-inset-bottom));
+    overflow: auto;
+  }
+  body[data-place='roofs'] #hint {
+    bottom: calc(100px + env(safe-area-inset-bottom));
+  }
+}
